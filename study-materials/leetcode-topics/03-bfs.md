@@ -46,6 +46,34 @@ def bfs_shortest(grid, start, goal):
                 q.append(((nr, nc), d+1))
     return -1
 ```
+```cpp
+#include <vector>
+#include <queue>
+
+int bfsShortest(std::vector<std::vector<int>>& grid,
+                std::pair<int,int> start, std::pair<int,int> goal) {
+    int R = grid.size(), C = grid[0].size();
+    std::queue<std::pair<std::pair<int,int>,int>> q;   // (cell, distance)
+    q.push({start, 0});
+    std::vector<std::vector<bool>> seen(R, std::vector<bool>(C, false));
+    seen[start.first][start.second] = true;
+    int dirs[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+    while (!q.empty()) {
+        auto [cell, d] = q.front(); q.pop();
+        auto [r, c] = cell;
+        if (cell == goal) return d;
+        for (auto& dir : dirs) {
+            int nr = r + dir[0], nc = c + dir[1];
+            if (nr >= 0 && nr < R && nc >= 0 && nc < C
+                && grid[nr][nc] == 0 && !seen[nr][nc]) {
+                seen[nr][nc] = true;    // mark on ENQUEUE, never on dequeue
+                q.push({{nr, nc}, d + 1});
+            }
+        }
+    }
+    return -1;
+}
+```
 
 Weighted edges break BFS's shortest-path guarantee → use **Dijkstra** (a heap-ordered BFS).
 0/1 weights → **0-1 BFS** with a deque.
@@ -95,6 +123,31 @@ def leveled_bfs(start):
         level += 1                      # one full sweep done → advance a level
     return level
 ```
+```cpp
+#include <queue>
+#include <unordered_set>
+
+int leveledBfs(int start) {
+    std::queue<int> q; q.push(start);
+    std::unordered_set<int> seen{start};
+    int level = 0;
+    while (!q.empty()) {
+        int n = q.size();               // freeze size = exactly this level's nodes
+        for (int i = 0; i < n; i++) {
+            int node = q.front(); q.pop();
+            // ... process node at depth `level` ...
+            for (int nb : neighbors(node)) {
+                if (!seen.count(nb)) {
+                    seen.insert(nb);     // mark on ENQUEUE
+                    q.push(nb);
+                }
+            }
+        }
+        level++;                        // one full sweep done → advance a level
+    }
+    return level;
+}
+```
 
 **Two ways to track distance — pick one, don't mix:**
 
@@ -126,6 +179,39 @@ def oranges_rotting(grid: list[list[int]]) -> int:
                     q.append((nr, nc))
         minutes += 1                                # advance only after a full ring rots
     return -1 if fresh else minutes
+```
+```cpp
+#include <vector>
+#include <queue>
+
+int orangesRotting(std::vector<std::vector<int>>& grid) {
+    int R = grid.size(), C = grid[0].size();
+    std::queue<std::pair<int,int>> q;
+    int fresh = 0;
+    for (int r = 0; r < R; r++)
+        for (int c = 0; c < C; c++) {
+            if (grid[r][c] == 2) q.push({r, c});    // all sources, level 0
+            else if (grid[r][c] == 1) fresh++;
+        }
+    int dirs[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+    int minutes = 0;
+    while (!q.empty() && fresh) {                    // guard avoids a trailing empty minute
+        int n = q.size();
+        for (int i = 0; i < n; i++) {                // one minute = one sweep
+            auto [r, c] = q.front(); q.pop();
+            for (auto& d : dirs) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2;
+                    fresh--;
+                    q.push({nr, nc});
+                }
+            }
+        }
+        minutes++;                                  // advance only after a full ring rots
+    }
+    return fresh ? -1 : minutes;
+}
 ```
 
 ---
