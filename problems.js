@@ -3355,5 +3355,386 @@ const PROBLEMS = [
       "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    ransom = data[0]; mag = data[1] if len(data) > 1 else ''\n    # TODO: count magazine letters; decrement per ransom letter; false if any runs out\n\nmain()\n",
       "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string ransom, mag; getline(cin, ransom); getline(cin, mag);\n    // TODO: count magazine letters; verify each ransom letter is available\n    return 0;\n}\n"
     }
+  },
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "diff": "Easy",
+    "pattern": "Stack",
+    "week": 1,
+    "statement": "<p>Given a string containing only <code>()[]{}</code>, decide whether it is valid: every bracket is closed by the same type, and brackets close in the correct order. This is the canonical <b>stack</b> tell \u2014 you must match the <i>most recent</i> unclosed opener, which is exactly LIFO.</p>",
+    "inputFormat": "Line 1: the string s (length >= 1, only the six bracket characters).",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "()[]{}\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "(]\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "([)]\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "{[]}\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "(((\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": ")\n",
+        "expected": "false\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    s = sys.stdin.readline().rstrip('\\n')\n    # TODO: push openers; on a closer, pop and check it matches\n    # valid only if the stack is empty at the end\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; getline(cin, s);\n    // TODO: push openers; on a closer, pop and check it matches\n    // print \"true\" only if the stack is empty at the end\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "implement-queue-using-stacks",
+    "title": "Implement Queue using Stacks",
+    "diff": "Easy",
+    "pattern": "Queue / Stack / Design",
+    "week": 1,
+    "statement": "<p>Build a FIFO queue using only stack operations (push/pop/peek/size on the end). The trick is two stacks \u2014 an <i>in</i> stack for pushes and an <i>out</i> stack for pops; you only pour <i>in</i> into <i>out</i> when <i>out</i> runs dry, which makes each element move at most twice and gives <b>amortized O(1)</b> per operation.</p><p>Process each op: <code>push x</code> enqueues; <code>pop</code> dequeues and prints the value; <code>peek</code> prints the front without removing; <code>empty</code> prints whether the queue is empty. <code>pop</code> and <code>peek</code> are never called on an empty queue.</p>",
+    "inputFormat": "Line 1: q. Next q lines: 'push x', 'pop', 'peek', or 'empty'.",
+    "outputFormat": "One line per 'pop'/'peek' (the value) and per 'empty' ('true'/'false').",
+    "tests": [
+      {
+        "input": "7\npush 1\npush 2\npeek\npop\nempty\npop\nempty\n",
+        "expected": "1\n1\nfalse\n2\ntrue\n",
+        "sample": true
+      },
+      {
+        "input": "4\nempty\npush 5\npeek\npop\n",
+        "expected": "true\n5\n5\n",
+        "sample": true
+      },
+      {
+        "input": "8\npush 1\npop\npush 2\npush 3\npop\npeek\npush 4\npop\n",
+        "expected": "1\n2\n3\n3\n",
+        "sample": false
+      },
+      {
+        "input": "6\npush 9\npush 8\npush 7\npop\npop\npop\n",
+        "expected": "9\n8\n7\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: keep two stacks (in_s, out_s); pour in_s -> out_s only when out_s is empty\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    // TODO: two stacks; pour in -> out only when out is empty (amortized O(1))\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "kth-largest-in-stream",
+    "title": "Kth Largest Element in a Stream",
+    "diff": "Easy",
+    "pattern": "Heap / Top-K",
+    "week": 1,
+    "statement": "<p>Track the kth largest value in a growing stream. After each new value, print the kth largest seen so far.</p><p>The point is <b>which</b> heap: keep a <i>min</i>-heap capped at size k, so its root is the kth largest and each add costs O(log k) instead of re-sorting everything. Guaranteed <code>n &gt;= k</code>, so an answer always exists.</p>",
+    "inputFormat": "Line 1: k, n, q. Line 2: the n initial integers. Line 3: the q integers added, in order.",
+    "outputFormat": "One line per added value: the kth largest at that point.",
+    "tests": [
+      {
+        "input": "3 4 5\n4 5 8 2\n3 5 10 9 4\n",
+        "expected": "4\n5\n5\n8\n8\n",
+        "sample": true
+      },
+      {
+        "input": "1 1 3\n7\n1 9 3\n",
+        "expected": "7\n9\n9\n",
+        "sample": true
+      },
+      {
+        "input": "2 3 2\n1 2 3\n0 6\n",
+        "expected": "2\n3\n",
+        "sample": false
+      },
+      {
+        "input": "4 4 4\n-5 -1 -3 -2\n-4 0 -6 2\n",
+        "expected": "-4\n-3\n-3\n-2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    k = int(data[0]); n = int(data[1]); q = int(data[2])\n    nums = list(map(int, data[3:3+n]))\n    adds = list(map(int, data[3+n:3+n+q]))\n    # TODO: min-heap capped at size k; after each add print heap[0]\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int k, n, q; cin >> k >> n >> q;\n    // TODO: priority_queue<int, vector<int>, greater<int>> capped at size k\n    // after each add, print the top\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "diff": "Easy",
+    "pattern": "Linked List",
+    "week": 1,
+    "statement": "<p>Reverse a singly linked list and print its values head-to-tail. The list is given as values in order, so build the nodes yourself, then reverse by <b>relinking pointers</b> \u2014 <code>prev</code>, <code>cur</code>, <code>nxt</code>, one pass, O(1) extra space. Reversing the array is not the exercise; the pointer surgery is.</p>",
+    "inputFormat": "Line 1: n (n >= 0). Line 2: the n node values in head-to-tail order (blank when n is 0).",
+    "outputFormat": "The reversed values, space-separated (a blank line when n is 0).",
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "expected": "5 4 3 2 1\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 2\n",
+        "expected": "2 1\n",
+        "sample": true
+      },
+      {
+        "input": "0\n\n",
+        "expected": "\n",
+        "sample": false
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "7\n",
+        "sample": false
+      },
+      {
+        "input": "6\n-1 0 4 4 -9 3\n",
+        "expected": "3 -9 4 4 0 -1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    vals = list(map(int, data[1:1+n]))\n    # TODO: build the linked list, then reverse it with prev/cur/nxt pointers\n    # print the values of the reversed list, space-separated\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (auto& x : vals) cin >> x;\n    // TODO: build nodes, reverse by relinking prev/cur/next, then print\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "validate-bst",
+    "title": "Validate Binary Search Tree",
+    "diff": "Medium",
+    "pattern": "BST / DFS",
+    "week": 1,
+    "statement": "<p>Decide whether a binary tree is a valid BST: <i>every</i> value in the left subtree is less than the node, and every value in the right subtree is greater \u2014 not just the immediate children. That is the classic trap; carry a <code>(lo, hi)</code> range down the recursion (or check that an in-order walk is strictly increasing).</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "2 1 3\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "5 1 4 null null 3 6\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "1\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "5 4 6 null null 3 7\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "10 5 15 null null 6 20\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "2 2 2\n",
+        "expected": "false\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: build the tree, then recurse carrying (lo, hi) bounds\n    # print 'true' / 'false'\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: parse the level-order tokens, then recurse carrying (lo, hi) bounds\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "kth-smallest-in-bst",
+    "title": "Kth Smallest Element in a BST",
+    "diff": "Medium",
+    "pattern": "BST / In-order",
+    "week": 1,
+    "statement": "<p>Return the kth smallest value (1-indexed) in a BST. The insight worth owning: an <b>in-order traversal of a BST visits values in sorted order</b>, so you just stop at the kth one. Use an explicit stack (or a generator) so you can stop early instead of materializing the whole sorted list.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child. Line 2: k (1 <= k <= number of nodes).",
+    "outputFormat": "The kth smallest value.",
+    "tests": [
+      {
+        "input": "3 1 4 null 2\n1\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "5 3 6 2 4 null null 1\n3\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2 1 3\n3\n",
+        "expected": "3\n",
+        "sample": false
+      },
+      {
+        "input": "5 3 6 2 4 null null 1\n6\n",
+        "expected": "6\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    tokens = lines[0].split(); k = int(lines[1])\n    # TODO: build the tree; in-order walk with an explicit stack, stop at the kth\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    long long k; cin >> k;\n    // TODO: parse the level-order tokens; in-order walk, stop at the kth node\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "implement-trie",
+    "title": "Implement Trie (Prefix Tree)",
+    "diff": "Medium",
+    "pattern": "Trie / Design",
+    "week": 1,
+    "statement": "<p>Build a prefix tree supporting <code>insert w</code>, <code>search w</code> (is <i>w</i> a stored word?) and <code>startsWith p</code> (is any stored word prefixed by <i>p</i>?). Each node holds a child map plus an end-of-word flag \u2014 that flag is the whole difference between <code>search</code> and <code>startsWith</code>. Every operation is <b>O(L)</b> in the length of the string, independent of how many words are stored.</p><p>Words are lowercase letters.</p>",
+    "inputFormat": "Line 1: q. Next q lines: 'insert w', 'search w', or 'startsWith p'.",
+    "outputFormat": "One line per 'search'/'startsWith': 'true' or 'false'.",
+    "tests": [
+      {
+        "input": "6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\n",
+        "expected": "true\nfalse\ntrue\ntrue\n",
+        "sample": true
+      },
+      {
+        "input": "4\ninsert a\nsearch a\nsearch ab\nstartsWith a\n",
+        "expected": "true\nfalse\ntrue\n",
+        "sample": true
+      },
+      {
+        "input": "5\nsearch x\nstartsWith x\ninsert xyz\nstartsWith xy\nsearch xy\n",
+        "expected": "false\nfalse\ntrue\nfalse\n",
+        "sample": false
+      },
+      {
+        "input": "7\ninsert car\ninsert card\ninsert care\nsearch car\nsearch ca\nstartsWith ca\nstartsWith cards\n",
+        "expected": "true\nfalse\ntrue\nfalse\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: nested dicts as trie nodes; mark end-of-word so search != startsWith\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    // TODO: trie nodes with 26 children + an end-of-word flag\n    // search requires the flag; startsWith does not\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "design-add-search-words",
+    "title": "Design Add and Search Words Data Structure",
+    "diff": "Medium",
+    "pattern": "Trie / Backtracking",
+    "week": 1,
+    "statement": "<p>Same trie as the previous problem, with one twist that changes the algorithm: a search pattern may contain <code>.</code>, matching any single letter. A literal character still walks one child, but a <code>.</code> forces you to <b>branch into every child and backtrack</b> \u2014 the search becomes DFS over the trie rather than a straight walk.</p><p>Words and patterns are lowercase letters (patterns may also contain <code>.</code>).</p>",
+    "inputFormat": "Line 1: q. Next q lines: 'addWord w' or 'search p'.",
+    "outputFormat": "One line per 'search': 'true' or 'false'.",
+    "tests": [
+      {
+        "input": "7\naddWord bad\naddWord dad\naddWord mad\nsearch pad\nsearch bad\nsearch .ad\nsearch b..\n",
+        "expected": "false\ntrue\ntrue\ntrue\n",
+        "sample": true
+      },
+      {
+        "input": "4\naddWord a\nsearch .\nsearch a.\nsearch ..\n",
+        "expected": "true\nfalse\nfalse\n",
+        "sample": true
+      },
+      {
+        "input": "5\naddWord abc\nsearch ...\nsearch ....\nsearch a.c\nsearch .b.\n",
+        "expected": "true\nfalse\ntrue\ntrue\n",
+        "sample": false
+      },
+      {
+        "input": "6\naddWord at\naddWord and\naddWord an\nsearch a.\nsearch a.d\nsearch ...\n",
+        "expected": "true\ntrue\ntrue\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: trie + recursive search; on '.', try every child and backtrack\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    // TODO: trie + recursive search; on '.', recurse into every child\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "diff": "Medium",
+    "pattern": "Stack / Design",
+    "week": 1,
+    "statement": "<p>A stack that also reports its minimum in <b>O(1)</b>. Scanning on every <code>getMin</code> is O(n); the trick is to store the running minimum <i>alongside</i> each pushed value (a parallel stack, or pairs), so popping restores the previous minimum for free.</p><p>Process each op: <code>push x</code>; <code>pop</code> (no output); <code>top</code> prints the top; <code>getMin</code> prints the minimum. <code>pop</code>, <code>top</code> and <code>getMin</code> are never called on an empty stack.</p>",
+    "inputFormat": "Line 1: q. Next q lines: 'push x', 'pop', 'top', or 'getMin'.",
+    "outputFormat": "One line per 'top'/'getMin'.",
+    "tests": [
+      {
+        "input": "7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin\n",
+        "expected": "-3\n0\n-2\n",
+        "sample": true
+      },
+      {
+        "input": "4\npush 5\ngetMin\npush 5\ngetMin\n",
+        "expected": "5\n5\n",
+        "sample": true
+      },
+      {
+        "input": "9\npush 3\npush 1\npush 4\ngetMin\npop\ngetMin\npop\ntop\ngetMin\n",
+        "expected": "1\n1\n3\n3\n",
+        "sample": false
+      },
+      {
+        "input": "6\npush 0\npush -1\ngetMin\npop\ngetMin\ntop\n",
+        "expected": "-1\n0\n0\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: main stack + parallel stack of running minimums\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    // TODO: stack of values + parallel stack of running minimums\n    return 0;\n}\n"
+    }
   }
 ];

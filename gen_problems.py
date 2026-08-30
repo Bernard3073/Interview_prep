@@ -2384,6 +2384,250 @@ P("ransom-note", "Ransom Note", "Easy", "Hash Table / Counting", 20,
   CPP_HEAD + "    string ransom, mag; getline(cin, ransom); getline(cin, mag);\n    // TODO: count magazine letters; verify each ransom letter is available\n    return 0;\n}\n"),
 
 # ----------------------------------------------------------------------------
+# Core Data Structures set (week 1). One problem per structure in the lecture:
+# stack, queue-from-stacks, heap, linked list, BST, trie. The design problems
+# are driven by an operation script on stdin so a single exact judge works.
+# (Week 1's LRU Cache reuses the week-9 `lru-cache` problem.)
+# ----------------------------------------------------------------------------
+def ref_valid_parentheses():
+    import sys
+    s = sys.stdin.readline().rstrip("\n")
+    pairs = {")": "(", "]": "[", "}": "{"}
+    st = []
+    for c in s:
+        if c in "([{":
+            st.append(c)
+        elif not st or st.pop() != pairs[c]:
+            print("false"); return
+    print("true" if not st else "false")
+
+P("valid-parentheses", "Valid Parentheses", "Easy", "Stack", 1,
+  "<p>Given a string containing only <code>()[]{}</code>, decide whether it is valid: every bracket is closed by the same type, and brackets close in the correct order. This is the canonical <b>stack</b> tell — you must match the <i>most recent</i> unclosed opener, which is exactly LIFO.</p>",
+  "Line 1: the string s (length >= 1, only the six bracket characters).",
+  "'true' or 'false'.",
+  ref_valid_parentheses,
+  [("()[]{}\n", True), ("(]\n", True), ("([)]\n", False), ("{[]}\n", False),
+   ("(((\n", False), (")\n", False)],
+  "import sys\n\ndef main():\n    s = sys.stdin.readline().rstrip('\\n')\n    # TODO: push openers; on a closer, pop and check it matches\n    # valid only if the stack is empty at the end\n\nmain()\n",
+  CPP_HEAD + "    string s; getline(cin, s);\n    // TODO: push openers; on a closer, pop and check it matches\n    // print \"true\" only if the stack is empty at the end\n    return 0;\n}\n"),
+
+def ref_queue_using_stacks():
+    import sys
+    data = sys.stdin.read().split("\n")
+    q = int(data[0].strip())
+    inb, outb, out = [], [], []
+    def shift():
+        if not outb:
+            while inb:
+                outb.append(inb.pop())
+    for i in range(1, q + 1):
+        parts = data[i].split(); op = parts[0]
+        if op == "push":
+            inb.append(int(parts[1]))
+        elif op == "pop":
+            shift(); out.append(str(outb.pop()))
+        elif op == "peek":
+            shift(); out.append(str(outb[-1]))
+        else:  # empty
+            out.append("true" if not inb and not outb else "false")
+    print("\n".join(out))
+
+P("implement-queue-using-stacks", "Implement Queue using Stacks", "Easy", "Queue / Stack / Design", 1,
+  "<p>Build a FIFO queue using only stack operations (push/pop/peek/size on the end). The trick is two stacks — an <i>in</i> stack for pushes and an <i>out</i> stack for pops; you only pour <i>in</i> into <i>out</i> when <i>out</i> runs dry, which makes each element move at most twice and gives <b>amortized O(1)</b> per operation.</p><p>Process each op: <code>push x</code> enqueues; <code>pop</code> dequeues and prints the value; <code>peek</code> prints the front without removing; <code>empty</code> prints whether the queue is empty. <code>pop</code> and <code>peek</code> are never called on an empty queue.</p>",
+  "Line 1: q. Next q lines: 'push x', 'pop', 'peek', or 'empty'.",
+  "One line per 'pop'/'peek' (the value) and per 'empty' ('true'/'false').",
+  ref_queue_using_stacks,
+  [("7\npush 1\npush 2\npeek\npop\nempty\npop\nempty\n", True),
+   ("4\nempty\npush 5\npeek\npop\n", True),
+   ("8\npush 1\npop\npush 2\npush 3\npop\npeek\npush 4\npop\n", False),
+   ("6\npush 9\npush 8\npush 7\npop\npop\npop\n", False)],
+  "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: keep two stacks (in_s, out_s); pour in_s -> out_s only when out_s is empty\n\nmain()\n",
+  CPP_HEAD + "    int q; cin >> q;\n    // TODO: two stacks; pour in -> out only when out is empty (amortized O(1))\n    return 0;\n}\n"),
+
+def ref_kth_largest_stream():
+    import sys, heapq
+    d = sys.stdin.read().split()
+    k = int(d[0]); n = int(d[1]); q = int(d[2])
+    nums = list(map(int, d[3:3 + n]))
+    adds = list(map(int, d[3 + n:3 + n + q]))
+    h = []
+    for x in nums:
+        heapq.heappush(h, x)
+        if len(h) > k: heapq.heappop(h)
+    out = []
+    for x in adds:
+        heapq.heappush(h, x)
+        if len(h) > k: heapq.heappop(h)
+        out.append(str(h[0]))
+    print("\n".join(out))
+
+P("kth-largest-in-stream", "Kth Largest Element in a Stream", "Easy", "Heap / Top-K", 1,
+  "<p>Track the kth largest value in a growing stream. After each new value, print the kth largest seen so far.</p><p>The point is <b>which</b> heap: keep a <i>min</i>-heap capped at size k, so its root is the kth largest and each add costs O(log k) instead of re-sorting everything. Guaranteed <code>n &gt;= k</code>, so an answer always exists.</p>",
+  "Line 1: k, n, q. Line 2: the n initial integers. Line 3: the q integers added, in order.",
+  "One line per added value: the kth largest at that point.",
+  ref_kth_largest_stream,
+  [("3 4 5\n4 5 8 2\n3 5 10 9 4\n", True), ("1 1 3\n7\n1 9 3\n", True),
+   ("2 3 2\n1 2 3\n0 6\n", False), ("4 4 4\n-5 -1 -3 -2\n-4 0 -6 2\n", False)],
+  PY_HEAD + "    k = int(data[0]); n = int(data[1]); q = int(data[2])\n    nums = list(map(int, data[3:3+n]))\n    adds = list(map(int, data[3+n:3+n+q]))\n    # TODO: min-heap capped at size k; after each add print heap[0]\n\nmain()\n",
+  CPP_HEAD + "    int k, n, q; cin >> k >> n >> q;\n    // TODO: priority_queue<int, vector<int>, greater<int>> capped at size k\n    // after each add, print the top\n    return 0;\n}\n"),
+
+def ref_reverse_linked_list():
+    import sys
+    d = sys.stdin.read().split()
+    n = int(d[0]); vals = list(map(int, d[1:1 + n]))
+    print(*vals[::-1])
+
+P("reverse-linked-list", "Reverse Linked List", "Easy", "Linked List", 1,
+  "<p>Reverse a singly linked list and print its values head-to-tail. The list is given as values in order, so build the nodes yourself, then reverse by <b>relinking pointers</b> — <code>prev</code>, <code>cur</code>, <code>nxt</code>, one pass, O(1) extra space. Reversing the array is not the exercise; the pointer surgery is.</p>",
+  "Line 1: n (n >= 0). Line 2: the n node values in head-to-tail order (blank when n is 0).",
+  "The reversed values, space-separated (a blank line when n is 0).",
+  ref_reverse_linked_list,
+  [("5\n1 2 3 4 5\n", True), ("2\n1 2\n", True),
+   ("0\n\n", False), ("1\n7\n", False), ("6\n-1 0 4 4 -9 3\n", False)],
+  PY_HEAD + "    n = int(data[0])\n    vals = list(map(int, data[1:1+n]))\n    # TODO: build the linked list, then reverse it with prev/cur/nxt pointers\n    # print the values of the reversed list, space-separated\n\nmain()\n",
+  CPP_HEAD + "    int n; cin >> n;\n    vector<int> vals(n);\n    for (auto& x : vals) cin >> x;\n    // TODO: build nodes, reverse by relinking prev/cur/next, then print\n    return 0;\n}\n"),
+
+def ref_validate_bst():
+    import sys
+    root = _build_tree(sys.stdin.read().split("\n")[0].split())
+    def ok(node, lo, hi):
+        if not node: return True
+        if not (lo < node.v < hi): return False
+        return ok(node.l, lo, node.v) and ok(node.r, node.v, hi)
+    print("true" if ok(root, float("-inf"), float("inf")) else "false")
+
+P("validate-bst", "Validate Binary Search Tree", "Medium", "BST / DFS", 1,
+  "<p>Decide whether a binary tree is a valid BST: <i>every</i> value in the left subtree is less than the node, and every value in the right subtree is greater — not just the immediate children. That is the classic trap; carry a <code>(lo, hi)</code> range down the recursion (or check that an in-order walk is strictly increasing).</p>",
+  "Line 1: level-order tree, space-separated, 'null' for a missing child.",
+  "'true' or 'false'.",
+  ref_validate_bst,
+  [("2 1 3\n", True), ("5 1 4 null null 3 6\n", True),
+   ("1\n", False), ("5 4 6 null null 3 7\n", False),
+   ("10 5 15 null null 6 20\n", False), ("2 2 2\n", False)],
+  "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: build the tree, then recurse carrying (lo, hi) bounds\n    # print 'true' / 'false'\n\nmain()\n",
+  CPP_HEAD + "    string line; getline(cin, line);\n    // TODO: parse the level-order tokens, then recurse carrying (lo, hi) bounds\n    return 0;\n}\n"),
+
+def ref_kth_smallest_bst():
+    import sys
+    lines = sys.stdin.read().split("\n")
+    root = _build_tree(lines[0].split()); k = int(lines[1])
+    st, cur = [], root
+    while st or cur:
+        while cur:
+            st.append(cur); cur = cur.l
+        cur = st.pop(); k -= 1
+        if k == 0:
+            print(cur.v); return
+        cur = cur.r
+
+P("kth-smallest-in-bst", "Kth Smallest Element in a BST", "Medium", "BST / In-order", 1,
+  "<p>Return the kth smallest value (1-indexed) in a BST. The insight worth owning: an <b>in-order traversal of a BST visits values in sorted order</b>, so you just stop at the kth one. Use an explicit stack (or a generator) so you can stop early instead of materializing the whole sorted list.</p>",
+  "Line 1: level-order tree, space-separated, 'null' for a missing child. Line 2: k (1 <= k <= number of nodes).",
+  "The kth smallest value.",
+  ref_kth_smallest_bst,
+  [("3 1 4 null 2\n1\n", True), ("5 3 6 2 4 null null 1\n3\n", True),
+   ("1\n1\n", False), ("2 1 3\n3\n", False), ("5 3 6 2 4 null null 1\n6\n", False)],
+  "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    tokens = lines[0].split(); k = int(lines[1])\n    # TODO: build the tree; in-order walk with an explicit stack, stop at the kth\n\nmain()\n",
+  CPP_HEAD + "    string line; getline(cin, line);\n    long long k; cin >> k;\n    // TODO: parse the level-order tokens; in-order walk, stop at the kth node\n    return 0;\n}\n"),
+
+def ref_implement_trie():
+    import sys
+    data = sys.stdin.read().split("\n")
+    q = int(data[0].strip()); root = {}; out = []
+    for i in range(1, q + 1):
+        op, w = data[i].split()
+        if op == "insert":
+            node = root
+            for c in w:
+                node = node.setdefault(c, {})
+            node["$"] = True
+        else:
+            node = root; ok = True
+            for c in w:
+                if c not in node:
+                    ok = False; break
+                node = node[c]
+            if op == "search":
+                ok = ok and "$" in node
+            out.append("true" if ok else "false")
+    print("\n".join(out))
+
+P("implement-trie", "Implement Trie (Prefix Tree)", "Medium", "Trie / Design", 1,
+  "<p>Build a prefix tree supporting <code>insert w</code>, <code>search w</code> (is <i>w</i> a stored word?) and <code>startsWith p</code> (is any stored word prefixed by <i>p</i>?). Each node holds a child map plus an end-of-word flag — that flag is the whole difference between <code>search</code> and <code>startsWith</code>. Every operation is <b>O(L)</b> in the length of the string, independent of how many words are stored.</p><p>Words are lowercase letters.</p>",
+  "Line 1: q. Next q lines: 'insert w', 'search w', or 'startsWith p'.",
+  "One line per 'search'/'startsWith': 'true' or 'false'.",
+  ref_implement_trie,
+  [("6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\n", True),
+   ("4\ninsert a\nsearch a\nsearch ab\nstartsWith a\n", True),
+   ("5\nsearch x\nstartsWith x\ninsert xyz\nstartsWith xy\nsearch xy\n", False),
+   ("7\ninsert car\ninsert card\ninsert care\nsearch car\nsearch ca\nstartsWith ca\nstartsWith cards\n", False)],
+  "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: nested dicts as trie nodes; mark end-of-word so search != startsWith\n\nmain()\n",
+  CPP_HEAD + "    int q; cin >> q;\n    // TODO: trie nodes with 26 children + an end-of-word flag\n    // search requires the flag; startsWith does not\n    return 0;\n}\n"),
+
+def ref_add_search_words():
+    import sys
+    data = sys.stdin.read().split("\n")
+    q = int(data[0].strip()); root = {}; out = []
+    def find(node, w, i):
+        if i == len(w):
+            return "$" in node
+        c = w[i]
+        if c == ".":
+            return any(find(ch, w, i + 1) for key, ch in node.items() if key != "$")
+        return c in node and find(node[c], w, i + 1)
+    for i in range(1, q + 1):
+        op, w = data[i].split()
+        if op == "addWord":
+            node = root
+            for c in w:
+                node = node.setdefault(c, {})
+            node["$"] = True
+        else:
+            out.append("true" if find(root, w, 0) else "false")
+    print("\n".join(out))
+
+P("design-add-search-words", "Design Add and Search Words Data Structure", "Medium", "Trie / Backtracking", 1,
+  "<p>Same trie as the previous problem, with one twist that changes the algorithm: a search pattern may contain <code>.</code>, matching any single letter. A literal character still walks one child, but a <code>.</code> forces you to <b>branch into every child and backtrack</b> — the search becomes DFS over the trie rather than a straight walk.</p><p>Words and patterns are lowercase letters (patterns may also contain <code>.</code>).</p>",
+  "Line 1: q. Next q lines: 'addWord w' or 'search p'.",
+  "One line per 'search': 'true' or 'false'.",
+  ref_add_search_words,
+  [("7\naddWord bad\naddWord dad\naddWord mad\nsearch pad\nsearch bad\nsearch .ad\nsearch b..\n", True),
+   ("4\naddWord a\nsearch .\nsearch a.\nsearch ..\n", True),
+   ("5\naddWord abc\nsearch ...\nsearch ....\nsearch a.c\nsearch .b.\n", False),
+   ("6\naddWord at\naddWord and\naddWord an\nsearch a.\nsearch a.d\nsearch ...\n", False)],
+  "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: trie + recursive search; on '.', try every child and backtrack\n\nmain()\n",
+  CPP_HEAD + "    int q; cin >> q;\n    // TODO: trie + recursive search; on '.', recurse into every child\n    return 0;\n}\n"),
+
+def ref_min_stack():
+    import sys
+    data = sys.stdin.read().split("\n")
+    q = int(data[0].strip()); st, mn, out = [], [], []
+    for i in range(1, q + 1):
+        parts = data[i].split(); op = parts[0]
+        if op == "push":
+            x = int(parts[1]); st.append(x)
+            mn.append(x if not mn else min(x, mn[-1]))
+        elif op == "pop":
+            st.pop(); mn.pop()
+        elif op == "top":
+            out.append(str(st[-1]))
+        else:  # getMin
+            out.append(str(mn[-1]))
+    print("\n".join(out))
+
+P("min-stack", "Min Stack", "Medium", "Stack / Design", 1,
+  "<p>A stack that also reports its minimum in <b>O(1)</b>. Scanning on every <code>getMin</code> is O(n); the trick is to store the running minimum <i>alongside</i> each pushed value (a parallel stack, or pairs), so popping restores the previous minimum for free.</p><p>Process each op: <code>push x</code>; <code>pop</code> (no output); <code>top</code> prints the top; <code>getMin</code> prints the minimum. <code>pop</code>, <code>top</code> and <code>getMin</code> are never called on an empty stack.</p>",
+  "Line 1: q. Next q lines: 'push x', 'pop', 'top', or 'getMin'.",
+  "One line per 'top'/'getMin'.",
+  ref_min_stack,
+  [("7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin\n", True),
+   ("4\npush 5\ngetMin\npush 5\ngetMin\n", True),
+   ("9\npush 3\npush 1\npush 4\ngetMin\npop\ngetMin\npop\ntop\ngetMin\n", False),
+   ("6\npush 0\npush -1\ngetMin\npop\ngetMin\ntop\n", False)],
+  "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: main stack + parallel stack of running minimums\n\nmain()\n",
+  CPP_HEAD + "    int q; cin >> q;\n    // TODO: stack of values + parallel stack of running minimums\n    return 0;\n}\n"),
+
+# ----------------------------------------------------------------------------
 # Compile-check every C++ starter so users never hit a template compile error
 # ----------------------------------------------------------------------------
 def _find_cxx():
