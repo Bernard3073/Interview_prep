@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="system-ui, sans-serif">
+  <rect width="640" height="340" fill="#0f1320"/>
+  <text x="20" y="28" fill="#e8ecf6" font-size="16" font-weight="bold">heapify — sift down from the last parent, backwards to the root: O(n)</text>
+
+  <!-- ================= left: the walk ================= -->
+  <text x="20" y="56" fill="#9aa6c2" font-size="12">build from [9, 4, 7, 1, 8, 3, 6]</text>
+
+  <!-- skipped-leaves band -->
+  <rect x="24" y="186" width="270" height="44" rx="6" fill="#171c2e" stroke="#2b3350" stroke-dasharray="4 3"/>
+  <text x="159" y="248" fill="#9aa6c2" font-size="11" text-anchor="middle">indices 3…6 are leaves — already valid heaps, skipped</text>
+
+  <g stroke="#2b3350" stroke-width="2">
+    <line x1="159" y1="96" x2="99"  y2="152"/>
+    <line x1="159" y1="96" x2="219" y2="152"/>
+    <line x1="99"  y1="152" x2="61"  y2="208"/>
+    <line x1="99"  y1="152" x2="137" y2="208"/>
+    <line x1="219" y1="152" x2="181" y2="208"/>
+    <line x1="219" y1="152" x2="257" y2="208"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="159" cy="96"  r="17" fill="#232b44" stroke="#ff8a4c" stroke-width="2"/><text x="159" y="101" fill="#e8ecf6">9</text>
+    <circle cx="99"  cy="152" r="17" fill="#232b44" stroke="#ff8a4c" stroke-width="2"/><text x="99"  y="157" fill="#e8ecf6">4</text>
+    <circle cx="219" cy="152" r="17" fill="#232b44" stroke="#ff8a4c" stroke-width="2"/><text x="219" y="157" fill="#e8ecf6">7</text>
+    <circle cx="61"  cy="208" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="2"/><text x="61"  y="213" fill="#9aa6c2">1</text>
+    <circle cx="137" cy="208" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="2"/><text x="137" y="213" fill="#9aa6c2">8</text>
+    <circle cx="181" cy="208" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="2"/><text x="181" y="213" fill="#9aa6c2">3</text>
+    <circle cx="257" cy="208" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="2"/><text x="257" y="213" fill="#9aa6c2">6</text>
+  </g>
+  <g font-size="11" fill="#ff8a4c">
+    <text x="182" y="84">3rd: i = 0</text>
+    <text x="20"  y="140">2nd: i = 1</text>
+    <text x="242" y="140">1st: i = 2</text>
+  </g>
+  <text x="159" y="278" fill="#e8ecf6" font-size="11" text-anchor="middle" font-family="ui-monospace, monospace">start at i = n/2 - 1 = 2, walk down to 0</text>
+  <text x="159" y="300" fill="#9aa6c2" font-size="11" text-anchor="middle" font-family="ui-monospace, monospace">result: [1, 4, 3, 9, 8, 7, 6]</text>
+  <text x="159" y="322" fill="#9aa6c2" font-size="11" text-anchor="middle">(a heap, not a sorted array)</text>
+
+  <line x1="315" y1="46" x2="315" y2="322" stroke="#2b3350" stroke-width="1"/>
+
+  <!-- ================= right: the cost ================= -->
+  <text x="340" y="56" fill="#e8ecf6" font-size="13" font-weight="bold">why it is O(n), not O(n log n)</text>
+  <text x="340" y="76" fill="#9aa6c2" font-size="11">sift-down cost = distance to the leaves, and</text>
+  <text x="340" y="92" fill="#9aa6c2" font-size="11">most nodes ARE the leaves:</text>
+
+  <g font-family="ui-monospace, monospace" font-size="11" fill="#9aa6c2">
+    <text x="340" y="120">level</text><text x="452" y="120" text-anchor="middle">nodes</text>
+    <text x="530" y="120" text-anchor="middle">each</text><text x="606" y="120" text-anchor="middle">total</text>
+  </g>
+  <line x1="338" y1="128" x2="626" y2="128" stroke="#2b3350"/>
+  <g font-family="ui-monospace, monospace" font-size="11" fill="#e8ecf6">
+    <text x="340" y="148">leaves</text><text x="452" y="148" text-anchor="middle">n/2</text>
+    <text x="530" y="148" text-anchor="middle">0</text><text x="606" y="148" text-anchor="middle">0</text>
+
+    <text x="340" y="170">one up</text><text x="452" y="170" text-anchor="middle">n/4</text>
+    <text x="530" y="170" text-anchor="middle">1</text><text x="606" y="170" text-anchor="middle">n/4</text>
+
+    <text x="340" y="192">two up</text><text x="452" y="192" text-anchor="middle">n/8</text>
+    <text x="530" y="192" text-anchor="middle">2</text><text x="606" y="192" text-anchor="middle">n/4</text>
+
+    <text x="340" y="212" fill="#9aa6c2">⋮</text><text x="452" y="212" fill="#9aa6c2" text-anchor="middle">⋮</text>
+    <text x="530" y="212" fill="#9aa6c2" text-anchor="middle">⋮</text><text x="606" y="212" fill="#9aa6c2" text-anchor="middle">⋮</text>
+
+    <text x="340" y="232">root</text><text x="452" y="232" text-anchor="middle">1</text>
+    <text x="530" y="232" text-anchor="middle">log n</text><text x="606" y="232" text-anchor="middle">log n</text>
+  </g>
+  <line x1="338" y1="240" x2="626" y2="240" stroke="#2b3350"/>
+  <text x="340" y="262" fill="#22d3a6" font-size="12" font-family="ui-monospace, monospace">Σ n·h/2^(h+1) = n · Σ h/2^h ≈ 2n</text>
+
+  <rect x="336" y="272" width="290" height="52" rx="6" fill="#171c2e" stroke="#2b3350"/>
+  <text x="348" y="292" fill="#e8ecf6" font-size="11">n pushes instead = O(n log n): sift-UP pays the</text>
+  <text x="348" y="310" fill="#e8ecf6" font-size="11">full depth for the n/2 leaves. Prefer heapify.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="system-ui, sans-serif">
+  <rect width="640" height="300" fill="#0f1320"/>
+  <text x="20" y="28" fill="#e8ecf6" font-size="16" font-weight="bold">Top-k with a size-k heap — keep a MIN-heap for the k LARGEST</text>
+  <text x="20" y="48" fill="#9aa6c2" font-size="12">k = 3, stream: 7 · 2 · 9 · 4 · 11 · 1 — the root is the weakest survivor, i.e. the gate</text>
+
+  <!-- trace -->
+  <g font-family="ui-monospace, monospace" font-size="11" fill="#9aa6c2">
+    <text x="24" y="78">incoming</text><text x="106" y="78">vs root</text>
+    <text x="184" y="78">heap after</text><text x="272" y="78">action</text>
+  </g>
+  <line x1="22" y1="86" x2="376" y2="86" stroke="#2b3350"/>
+  <g font-family="ui-monospace, monospace" font-size="11" fill="#e8ecf6">
+    <text x="24" y="108">7 2 9</text><text x="106" y="108" fill="#9aa6c2">—</text>
+    <text x="184" y="108">[2, 7, 9]</text><text x="272" y="108" fill="#9aa6c2">fill to k</text>
+
+    <text x="24" y="132">4</text><text x="106" y="132">4 &gt; 2</text>
+    <text x="184" y="132">[4, 7, 9]</text><text x="272" y="132" fill="#22d3a6">pop 2, push 4</text>
+
+    <text x="24" y="156">11</text><text x="106" y="156">11 &gt; 4</text>
+    <text x="184" y="156">[7, 9, 11]</text><text x="272" y="156" fill="#22d3a6">pop 4, push 11</text>
+
+    <text x="24" y="180">1</text><text x="106" y="180">1 &lt; 7</text>
+    <text x="184" y="180">[7, 9, 11]</text><text x="272" y="180" fill="#9aa6c2">discard, O(1)</text>
+  </g>
+  <line x1="22" y1="190" x2="376" y2="190" stroke="#2b3350"/>
+  <text x="24" y="214" fill="#22d3a6" font-size="12" font-weight="bold">n × O(log k) → O(n log k) time, O(k) memory</text>
+  <text x="24" y="240" fill="#9aa6c2" font-size="12">never holds the whole input, so it works</text>
+  <text x="24" y="256" fill="#9aa6c2" font-size="12">on a stream you could not sort</text>
+  <text x="24" y="282" fill="#9aa6c2" font-size="12">k <tspan fill="#ff8a4c">smallest</tspan>? flip it: max-heap, pop the largest</text>
+
+  <line x1="392" y1="66" x2="392" y2="272" stroke="#2b3350" stroke-width="1"/>
+
+  <!-- final heap -->
+  <text x="512" y="82" fill="#e8ecf6" font-size="12" text-anchor="middle" font-weight="bold">final heap (size k = 3)</text>
+  <g stroke="#2b3350" stroke-width="2">
+    <line x1="512" y1="120" x2="466" y2="176"/>
+    <line x1="512" y1="120" x2="558" y2="176"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="512" cy="120" r="18" fill="#232b44" stroke="#22d3a6" stroke-width="2"/><text x="512" y="125" fill="#22d3a6">7</text>
+    <circle cx="466" cy="176" r="18" fill="#232b44" stroke="#2b3350" stroke-width="2"/><text x="466" y="181" fill="#e8ecf6">9</text>
+    <circle cx="558" cy="176" r="18" fill="#232b44" stroke="#2b3350" stroke-width="2"/><text x="558" y="181" fill="#e8ecf6">11</text>
+  </g>
+  <text x="512" y="212" fill="#22d3a6" font-size="11" text-anchor="middle">root 7 = the k-th largest</text>
+  <text x="512" y="234" fill="#9aa6c2" font-size="11" text-anchor="middle">contents = the k largest,</text>
+  <text x="512" y="250" fill="#9aa6c2" font-size="11" text-anchor="middle">unsorted (sort at the end</text>
+  <text x="512" y="266" fill="#9aa6c2" font-size="11" text-anchor="middle">if order is required)</text>
+</svg>
