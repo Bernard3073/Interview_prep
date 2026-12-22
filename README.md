@@ -25,8 +25,9 @@ xdg-open index.html        # Linux
 - Click any of the **40 coding problems** (24 LeetCode + 16 robotics/perception) to
   solve it **inside the site** (`practice.html`): read the statement, write Python or
   C++ in the editor, and **Run / Submit** against test cases. Numeric (robotics)
-  problems use a float-tolerant judge. Code executes on real CPython 3.12 and g++ 13
-  via the Wandbox compile API, so the runner needs internet (the rest stays offline).
+  problems use a float-tolerant judge. Python runs in the browser itself
+  (Pyodide, real CPython 3.14; ~6 MB, downloaded on the first run and then cached). C++ runs on
+  g++ 13 via the Wandbox compile API, which needs internet.
 - Each **lecture page** ends with a "Practice for this week" panel linking straight
   to that week's problems, and each problem links back to its lecture.
 - Progress (checkboxes) and the dark/light theme are saved automatically in the
@@ -46,6 +47,7 @@ Interview_prep/
 ├── lecture.html / lecture.js    # in-site lecture reader
 ├── lectures-data.js             # lecture content as rendered HTML  ← what the site shows
 ├── practice.html / practice.js  # in-site LeetCode editor + test runner
+├── py-runner.js                 # runs Python in the browser (Pyodide in a worker)
 ├── problems.js                  # 40 problems w/ verified test cases  ← what practice shows
 ├── curriculum.js                # the curriculum data (single source of truth)
 ├── i18n.js                      # EN / 中 toggle and translation lookup, used by every page

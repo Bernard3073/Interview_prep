@@ -1,5 +1,5 @@
-/* In-site coding practice: editor + runner. Executes real Python (CPython) and
-   C++ (g++) through the Wandbox compile API, judges against verified test cases,
+/* In-site coding practice: editor + runner. Python runs in the browser
+   (py-runner.js), C++ (g++) through the Wandbox compile API. Judges against verified test cases,
    and tracks solved problems in localStorage. */
 (function () {
   const { t: tr } = I18N;
@@ -159,6 +159,7 @@
 
   const persist = () => localStorage.setItem(codeKey(pid, lang), codeEl.value);
   codeEl.addEventListener("input", () => { persist(); renderHL(); ensureCaretVisible(); });
+  codeEl.addEventListener("focus", () => { if (lang === "python") PyRunner.warm(); });   // ready by the time you hit Run
   codeEl.addEventListener("keyup", ensureCaretVisible);
   codeEl.addEventListener("click", ensureCaretVisible);
 
@@ -289,6 +290,15 @@
   // ---------- runner ----------
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Python runs in this browser; Wandbox is only its backup if Python cannot be loaded.
+  async function runCode(code, stdin) {
+    if (lang === "python") {
+      try { return await PyRunner.run(code, stdin); }
+      catch (err) { if (!err.unavailable) throw err; }
+    }
+    return runWandbox(code, stdin);
+  }
+
   async function runWandbox(code, stdin) {
     const body = { compiler: COMPILER[lang], code, stdin, save: false };
     if (lang === "cpp") body["compiler-option-raw"] = "-std=c++17\n-O2";
@@ -305,10 +315,11 @@
       const json = await resp.json();
       const transient = /temporarily unavailable|OCI runtime|Resource/i.test(
         (json.compiler_error || "") + (json.program_error || "") + (json.compiler_message || ""));
-      if (transient && attempt < 2) { await sleep(2000); continue; }
-      return json;
+      if (!transient) return json;
+      last = new Error(tr("runner overloaded — try again in a moment", "執行服務忙碌中，請稍後再試"));
+      if (attempt < 2) await sleep(2000);
     }
-    throw (last || new Error(tr("runner temporarily unavailable — try again", "執行服務暫時無法使用，請再試一次")));
+    throw last;
   }
 
   const resultsEl = document.getElementById("results");
@@ -321,10 +332,11 @@
     const cases = all ? p.tests : p.tests.filter((t) => t.sample);
     const code = codeEl.value;
     setButtons(true);
-    const tool = lang === "cpp" ? "g++" : "Python";
-    resultsEl.innerHTML = `<div class="run-status">⏳ ${tr(
-      `Compiling &amp; running ${cases.length} test${cases.length > 1 ? "s" : ""} (${tool})…`,
-      `正在編譯並執行 ${cases.length} 筆測資（${tool}）…`)}</div>`;
+    const plural = cases.length > 1 ? "s" : "";
+    resultsEl.innerHTML = `<div class="run-status">⏳ ${lang === "cpp"
+      ? tr(`Compiling &amp; running ${cases.length} test${plural} (g++)…`, `正在編譯並執行 ${cases.length} 筆測資（g++）…`)
+      : tr(`Running ${cases.length} test${plural} (Python)… the first run downloads Python and takes a few seconds.`,
+           `正在執行 ${cases.length} 筆測資（Python）… 第一次執行需下載 Python，會花幾秒鐘。`)}</div>`;
 
     let passed = 0;
     const rows = [];
@@ -333,11 +345,11 @@
         const t = cases[i];
         let r;
         try {
-          r = await runWandbox(code, t.input);
+          r = await runCode(code, t.input);
         } catch (err) {
           resultsEl.innerHTML = `<div class="run-status err">⚠ ${tr(
-            `Could not reach the code runner (${escapeHtml(err.message)}).<br>Check your internet connection — execution uses the Wandbox API.`,
-            `無法連線到程式執行服務（${escapeHtml(err.message)}）。<br>請檢查網路連線，執行程式需使用 Wandbox API。`)}</div>`;
+            `Could not reach the code runner (${escapeHtml(err.message)}).<br>Check your internet connection, or try again in a moment.`,
+            `無法連線到程式執行服務（${escapeHtml(err.message)}）。<br>請檢查網路連線，或稍後再試。`)}</div>`;
           running = false; setButtons(false); return;
         }
         const compileErr = (r.compiler_error || "").trim();
@@ -350,6 +362,7 @@
         const ok = checkOutput(p, got, t.expected);
         if (ok) passed++;
         rows.push({ i, ok, t, got: norm(got), runtimeErr: (r.program_error || "").trim() });
+        if (r.timedOut) break;   // the remaining tests would most likely hang as well
       }
     } finally {
       setButtons(false); running = false;
