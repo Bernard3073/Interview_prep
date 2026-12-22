@@ -3,6 +3,7 @@
    Run: node build_lectures.cjs   */
 const fs = require("fs");
 const path = require("path");
+const { loadZh } = require("./zh_source.cjs");
 
 const SRC = path.join(__dirname, "study-materials");
 const files = fs.readdirSync(SRC).filter(f => /^\d\d-.*\.md$/.test(f)).sort();
@@ -11,31 +12,32 @@ function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Inline formatting. Split on inline-code spans so code is escaped once and never
-// touched by the bold/italic/link rules (and placeholders can't collide with text).
+// Inline formatting. Code spans are set aside first and put back last, so their content
+// is never formatted, while bold / italic / links can still wrap around them.
 function inline(text) {
-  const parts = text.split(/(`[^`]+`)/);
-  return parts.map(p => {
-    if (p.length >= 2 && p[0] === "`" && p[p.length - 1] === "`") {
-      return `<code>${esc(p.slice(1, -1))}</code>`;
-    }
-    let s = esc(p);
-    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
-      if (src.startsWith("images/")) src = "study-materials/" + src;
-      return `<img class="lec-img" src="${src}" alt="${alt}" loading="lazy">`;
-    });
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    return s;
-  }).join("");
+  const codes = [];
+  let s = text.replace(/`([^`]+)`/g, (_, c) => `\x00${codes.push(`<code>${esc(c)}</code>`) - 1}\x00`);
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+    if (src.startsWith("images/")) src = "study-materials/" + src;
+    return `<img class="lec-img" src="${src}" alt="${alt}" loading="lazy">`;
+  });
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return s.replace(/\x00(\d+)\x00/g, (_, n) => codes[n]);
 }
 
 let slugCount = {};
+let ids = [];          // heading ids of the current document, in order
+let reuseIds = null;   // set while rendering the Chinese version: it takes over the English ids
 function slug(text) {
+  if (reuseIds) return reuseIds.shift();
   let base = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  if (slugCount[base] == null) { slugCount[base] = 0; return base; }
-  slugCount[base]++; return `${base}-${slugCount[base]}`;
+  if (slugCount[base] == null) slugCount[base] = 0;
+  else base += `-${++slugCount[base]}`;
+  ids.push(base);
+  return base;
 }
 
 // Pull a single ```lang fenced block out of `lines` starting at index i.
@@ -200,8 +202,10 @@ function renderBlocks(lines, toc, titleRef) {
   return out.join("\n");
 }
 
-function convert(md) {
+function convert(md, enIds = null) {
   slugCount = {};
+  ids = [];
+  reuseIds = enIds;
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const toc = [];
   const titleRef = {};
@@ -215,6 +219,8 @@ for (const f of files) {
   const md = fs.readFileSync(path.join(SRC, f), "utf8");
   const { title, html, toc } = convert(md);
   data[week] = { title, html, toc };
+  const zh = loadZh(SRC, f);
+  if (zh) data[week].zh = convert(zh, ids);
   console.log(`converted week ${week}: "${title}" (${toc.length} toc, ${(html.match(/<details/g) || []).length} Q&A)`);
 }
 

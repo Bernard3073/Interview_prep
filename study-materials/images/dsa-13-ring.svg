@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420" font-family="system-ui, sans-serif">
+  <rect width="740" height="420" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Consistent hashing — keys go clockwise to the next node</text>
+  <circle cx="220.0" cy="225.0" r="150" fill="none" stroke="#2b3350" stroke-width="3"/>
+  <text x="220.0" y="63.0" fill="#9aa6c2" font-size="11" text-anchor="middle">0 / 2³²</text>
+  <circle cx="271.3" cy="84.0" r="9" fill="#22d3a6" stroke="#22d3a6" stroke-width="1.5"/>
+  <text x="280.2" y="63.6" fill="#22d3a6" font-size="12" text-anchor="middle" font-weight="bold">A#0</text>
+  <circle cx="364.9" cy="186.2" r="9" fill="#5b9dff" stroke="#5b9dff" stroke-width="1.5"/>
+  <text x="390.0" y="183.4" fill="#5b9dff" font-size="12" text-anchor="middle" font-weight="bold">B#0</text>
+  <circle cx="316.4" cy="339.9" r="9" fill="#ff8a4c" stroke="#ff8a4c" stroke-width="1.5"/>
+  <text x="333.1" y="363.8" fill="#ff8a4c" font-size="12" text-anchor="middle" font-weight="bold">C#0</text>
+  <circle cx="168.7" cy="366.0" r="9" fill="#22d3a6" stroke="#22d3a6" stroke-width="1.5"/>
+  <text x="159.8" y="394.4" fill="#22d3a6" font-size="12" text-anchor="middle" font-weight="bold">A#1</text>
+  <circle cx="75.1" cy="263.8" r="9" fill="#ff8a4c" stroke="#ff8a4c" stroke-width="1.5"/>
+  <text x="50.0" y="274.6" fill="#ff8a4c" font-size="12" text-anchor="middle" font-weight="bold">C#1</text>
+  <circle cx="105.1" cy="128.6" r="9" fill="#5b9dff" stroke="#5b9dff" stroke-width="1.5"/>
+  <text x="85.2" y="115.9" fill="#5b9dff" font-size="12" text-anchor="middle" font-weight="bold">B#1</text>
+  <circle cx="316.4" cy="110.1" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="301.0" y="132.5" fill="#e8ecf6" font-size="11" text-anchor="middle">k1</text>
+  <path d="M316.8,121.1 A142,142 0 0 1 353.4,176.4" fill="none" stroke="#5b9dff" stroke-width="1.8"/>
+  <circle cx="361.0" cy="276.3" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="338.4" y="272.1" fill="#e8ecf6" font-size="11" text-anchor="middle">k2</text>
+  <path d="M350.7,280.5 A142,142 0 0 1 320.4,325.4" fill="none" stroke="#ff8a4c" stroke-width="1.8"/>
+  <circle cx="246.0" cy="372.7" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="241.9" y="353.1" fill="#e8ecf6" font-size="11" text-anchor="middle">k3</text>
+  <path d="M237.3,365.9 A142,142 0 0 1 183.2,362.2" fill="none" stroke="#22d3a6" stroke-width="1.8"/>
+  <circle cx="105.1" cy="321.4" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="123.5" y="310.0" fill="#e8ecf6" font-size="11" text-anchor="middle">k4</text>
+  <path d="M106.6,310.5 A142,142 0 0 1 86.6,273.6" fill="none" stroke="#ff8a4c" stroke-width="1.8"/>
+  <circle cx="79.0" cy="173.7" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="101.6" y="185.9" fill="#e8ecf6" font-size="11" text-anchor="middle">k5</text>
+  <path d="M89.3,169.5 A142,142 0 0 1 103.7,143.6" fill="none" stroke="#5b9dff" stroke-width="1.8"/>
+  <circle cx="168.7" cy="84.0" r="5" fill="#e8ecf6" stroke="#e8ecf6" stroke-width="1.5"/>
+  <text x="176.9" y="110.6" fill="#e8ecf6" font-size="11" text-anchor="middle">k6</text>
+  <path d="M178.5,89.2 A142,142 0 0 1 256.8,87.8" fill="none" stroke="#22d3a6" stroke-width="1.8"/>
+  <text x="420.0" y="80.0" fill="#e8ecf6" font-size="12" text-anchor="start">• hash(server#i) places each virtual node</text>
+  <text x="420.0" y="100.0" fill="#e8ecf6" font-size="12" text-anchor="start">  on a ring of 0 … 2³² − 1</text>
+  <text x="420.0" y="124.0" fill="#e8ecf6" font-size="12" text-anchor="start">• hash(key), then walk clockwise to the</text>
+  <text x="420.0" y="144.0" fill="#e8ecf6" font-size="12" text-anchor="start">  first node: map.lower_bound(h)</text>
+  <text x="420.0" y="168.0" fill="#e8ecf6" font-size="12" text-anchor="start">• past the end → wrap to map.begin()</text>
+  <text x="420.0" y="210.0" fill="#ff8a4c" font-size="13" text-anchor="start" font-weight="bold">Remove server C:</text>
+  <text x="420.0" y="230.0" fill="#e8ecf6" font-size="12" text-anchor="start">only the keys C owned (k2, k4) move</text>
+  <text x="420.0" y="250.0" fill="#e8ecf6" font-size="12" text-anchor="start">to the next node — not ~all keys as</text>
+  <text x="420.0" y="270.0" fill="#e8ecf6" font-size="12" text-anchor="start">with hash % N.</text>
+  <text x="420.0" y="310.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">Virtual nodes (100–200 per server)</text>
+  <text x="420.0" y="330.0" fill="#e8ecf6" font-size="12" text-anchor="start">spread each server around the ring</text>
+  <text x="420.0" y="350.0" fill="#e8ecf6" font-size="12" text-anchor="start">→ even load, and a removed server's</text>
+  <text x="420.0" y="370.0" fill="#e8ecf6" font-size="12" text-anchor="start">keys spread over many servers.</text>
+</svg>

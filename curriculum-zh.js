@@ -1,0 +1,53 @@
+/* Traditional Chinese text for curriculum.js (hand-maintained): week titles and goals,
+   plus the words used in problem tags. Check coverage with: node check_i18n.cjs */
+const CURRICULUM_ZH = {
+  1: { title: "核心資料結構 — Blind 75 第 1 部分", goal: "每一輪程式面試都預設你已經具備的容器工具箱：陣列/雜湊表、堆疊與佇列、堆積/優先佇列、鏈結串列、樹（BST）、字典樹與圖。針對每一種，學會它維護的不變量、各操作的複雜度、實作它的 STL/Python 型別，以及「該用這一個」的線索。題組是 Blind 75 中以結構為主的一半（外加四道設計經典題），讓你直接在公司真正會考的題目上練習這些結構。先掌握結構，下週它們就會變成解題模式（BFS 需要佇列、top-k 需要堆積、自動完成需要字典樹）。" },
+  2: { title: "LeetCode 解題模式與核心技巧 — Blind 75 第 2 部分", goal: "程式面試的模式速查表：雙指標、滑動視窗、BFS、DFS、二分搜尋、分治、動態規劃、回溯、貪婪/區間與並查集，包含各自的使用時機、可重複使用的範本與複雜度。題組是 Blind 75 中以演算法為主的一半，依模式而非主題分組，訓練面試真正要考的反射：辨識模式，而不是辨識題目。" },
+  3: { title: "C++ 複習 — 指標、智慧指標、記憶體與 STL", goal: "面試當天的複習，涵蓋一定會出現的四個 C++ 主題：原始指標與參考、智慧指標與所有權（unique/shared/weak、循環參考）、記憶體管理（堆疊/堆積、RAII、洩漏/懸空/UB、0/3/5 法則、移動），以及常用 STL（容器複雜度、迭代器失效、演算法與慣用法）。每一節最後都附上面試官期待聽到的反射答案。是第 12 週機器人 C++ 的濃縮搭配。" },
+  4: { title: "數學基礎", goal: "重新鍛鍊每個感知演算法都依賴的線性代數、機率與最佳化能力。" },
+  5: { title: "3D 幾何與剛體變換", goal: "掌握旋轉、四元數與 SE(3)，也就是描述所有機器人位姿的語言。" },
+  6: { title: "相機模型與傳統影像處理", goal: "理解 3D 如何變成像素，以及建立在其上的濾波/特徵工具。" },
+  7: { title: "特徵與多視角幾何", goal: "偵測、描述並匹配特徵；還原視角之間的幾何關係。" },
+  8: { title: "狀態估計與濾波", goal: "隨時間融合帶雜訊的感測器：貝氏濾波器、KF/EKF/UKF、粒子濾波器。" },
+  9: { title: "SLAM、里程計與感測器融合", goal: "把幾何與估計結合成建圖與定位系統。" },
+  10: { title: "感知的深度學習", goal: "現代神經網路感知：偵測、分割、3D 與點雲。" },
+  11: { title: "系統、ROS 與模擬面試", goal: "把所學接進真實系統，並演練面試本身。" },
+  12: { title: "機器人 C++", goal: "你應該能流利使用的 C++ 慣用法：RAII、所有權、移動語意、即時記憶體與並行。另附一道即時系統題；也請用 C++ 頁籤重解先前的題目。" },
+  13: { title: "Zipline — 空拍感知與 3D 重建", goal: "針對 Zipline Droid 團隊的職位準備：雲端感知，從衛星/空拍影像建立 3D + 語意世界模型、預測可投遞性，並將先驗資訊交付給機上系統。包含題庫、深入解說（光束法平差、DSM vs DTM、語意到 3D 的融合、可投遞性校準、座標系、沒有真值時的評估）與程式題解答。" },
+  14: { title: "Zipline — 空拍感知：詳細解答", goal: "第 13 週題庫每一題的完整解答，是「優秀的 senior/staff 答案實際上會怎麼說」的搭配讀物。涵蓋 SfM/MVS 取捨、帶位姿先驗的 BA、DSM/DTM、語意到 3D 的融合、標註資料很少時的起步方式、領域偏移、納入管線與機上信任契約、量產 MLE 判斷，以及具逐危害閘門的安全關鍵評估。" },
+  15: { title: "BEV Transformer 與注意力機制", goal: "從零建立 transformer：token、縮放點積注意力、自注意力 vs. 交叉注意力 vs. 多頭、位置編碼，再看 BEVFormer/DETR3D 如何將它用於多相機 3D 感知。包含圖解、PyTorch/NumPy 程式碼，以及面試官真正會問的注意力問題。" },
+  16: { title: "機器人的並行處理（async/await + 感測器串流）", goal: "在資料/感知基礎設施中正確使用 Python async/await：診斷 I/O 密集與 CPU 密集、以依序的步驟執行並行任務、用號誌與背壓限制並行。再將同樣的推理應用到多頻率感測器串流、時間同步與 ROS2 執行器，並了解 async 不適用的地方（硬即時控制迴圈）。" },
+  17: { title: "感測器融合與多目標追蹤（自駕卡車）", goal: "為高速公路速度的卡車，把逐感測器的偵測轉成穩定且經評估的軌跡。完整的先偵測後追蹤：融合架構（早期 vs 後期）、資料關聯（閘控、GNN/匈牙利、JPDA、MHT）、軌跡生命週期（誕生、M-of-N 確認、遮擋期間滑行、死亡），以及依互補的失效模式融合相機/雷達/LiDAR/熱像儀/IMU。另有學習式 + 傳統融合、追蹤指標（MOTA/IDF1/HOTA）及其盲點，以及卡車領域（長煞車距離、遠距離、鉸接）。為 Kodiak — Senior Autonomy Engineer, Perception 準備。" },
+  18: { title: "感知程式練習（KF · IoU/NMS · 關聯 · SORT）", goal: "狀態估計與多目標追蹤講義的動手寫程式搭配。感測器融合/MOT 面試中一再出現的六道感知程式題，每題都有思路、乾淨的參考解答、複雜度與面試官會追問的延伸：一維 + 等速度卡爾曼濾波器、IoU + NMS、貪婪 vs 匈牙利資料關聯、最小 SORT 追蹤器、馬氏閘控，以及感測器串流的雙指標時間同步。為 Kodiak — Senior Autonomy Engineer, Perception 準備。" },
+  19: { title: "Applied Intuition — 公司題組", goal: "Applied Intuition 面試中被回報過的程式題（來源為 interviewsolver.com），全部可在站內編輯器解題（Python 或 C++）。組合廣泛：樹、回溯、DP、二分搜尋、貪婪/堆積、字串、數學與設計，反映的是通才型自駕軟體標準，而非單一模式。其中三題（重新排列字串、插入/刪除/隨機取得、貪吃蛇）改編為確定性輸入輸出，讓精確比對的評測能運作；每題敘述都會註明改編之處。" },
+  20: { title: "Aurora — 公司題組", goal: "Aurora（自駕卡車）面試中被回報過的程式題，來源為 interviewsolver.com，可在站內編輯器解題（Python 或 C++）。通才型標準，偏重堆疊/單調堆疊、堆積、網格 BFS、回溯與 DP：4 道簡單熱身題、廣泛的中等核心，以及困難等級（最大矩形、N 皇后、單字接龍 II、最大堆疊、K 個逆序對）。其中四題（N 皇后、單字接龍 II、最大堆疊、插入/刪除/隨機取得）改編為確定性輸入輸出，讓精確比對的評測能運作；每題敘述都會註明改編之處。" },
+};
+
+/* Tags are translated word by word: "Tree / BFS" → "樹 / BFS". Acronyms stay as they are. */
+const TERMS_ZH = {
+  "Easy": "簡單", "Medium": "中等", "Hard": "困難",
+  "3D Geometry": "3D 幾何", "3D Perception": "3D 感知", "Array": "陣列", "Arrays": "陣列",
+  "Backtracking": "回溯", "BFS (multi-source)": "BFS（多源）", "Binary Search": "二分搜尋",
+  "Bit Manipulation": "位元運算", "Bits": "位元運算", "Camera Model": "相機模型",
+  "Combinatorics": "組合數學", "Conv": "卷積", "Convolution": "卷積", "Counting": "計數",
+  "D&C": "分治", "Deque": "雙端佇列", "Design": "設計", "Detection": "偵測",
+  "Detection Metrics": "偵測指標", "Divide & Conquer": "分治", "DP (2D)": "DP（二維）",
+  "Dynamic Programming": "動態規劃", "Elimination": "消去", "Expand Center": "中心擴展",
+  "Fast": "快", "Slow": "慢指標", "Geometry": "幾何", "Graph": "圖", "Greedy": "貪婪",
+  "Grid BFS": "網格 BFS", "Grid DFS": "網格 DFS", "Grid Dijkstra": "網格 Dijkstra", "Grid": "網格",
+  "Hash": "雜湊", "Hashing": "雜湊", "Hash Set": "雜湊集合", "Hash Table": "雜湊表",
+  "Hash + DLL": "雜湊 + 雙向串列", "Hash + List": "雜湊 + 串列", "Heap": "堆積",
+  "Image Processing": "影像處理", "In-order": "中序", "Intervals": "區間",
+  "Linear Algebra": "線性代數", "Linked List": "鏈結串列", "Math": "數學", "Matrix": "矩陣",
+  "Monotonic Deque": "單調雙端佇列", "Monotonic Stack": "單調堆疊", "Multi-source BFS": "多源 BFS",
+  "Number Theory": "數論", "Optimization": "最佳化", "Ordered Window": "有序視窗",
+  "Parsing": "解析", "Prefix": "前綴", "Probability": "機率", "Queue": "佇列",
+  "Real-Time": "即時", "Registration": "配準", "Ring Buffer": "環形緩衝區", "Ring buffer": "環形緩衝區",
+  "Robust Fitting": "穩健擬合", "Scan": "掃描", "Sensor Fusion": "感測器融合",
+  "Sliding Window": "滑動視窗", "Sorting": "排序", "Stack": "堆疊", "State Estimation": "狀態估計",
+  "Stream": "串流", "String": "字串", "Strings": "字串", "Sweep": "掃描", "Sync": "同步",
+  "Systems": "系統", "Topo Sort": "拓撲排序", "Topological Sort": "拓撲排序", "Tree": "樹",
+  "Top-K": "Top-K", "Trie": "字典樹", "Two Heaps": "雙堆積", "Two Pointers": "雙指標", "Union-Find": "並查集",
+};
+
+if (typeof module !== "undefined") module.exports = { CURRICULUM_ZH, TERMS_ZH };

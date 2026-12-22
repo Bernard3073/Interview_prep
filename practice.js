@@ -2,11 +2,12 @@
    C++ (g++) through the Wandbox compile API, judges against verified test cases,
    and tracks solved problems in localStorage. */
 (function () {
+  const { t: tr } = I18N;
   const THEME_KEY = "rp_prep_theme";
   const SOLVED_KEY = "rp_prep_solved";
   const SCROLL_KEY = "rp_prac_scroll";   // sidebar scroll position, preserved across selects
   const WANDBOX = "https://wandbox.org/api/compile.json";
-  const COMPILER = { python: "cpython-3.12.7", cpp: "gcc-13.2.0" };
+  const COMPILER = { python: "cpython-3.12.16", cpp: "gcc-13.2.0" };
 
   const byId = (id) => PROBLEMS.find((p) => p.id === id);
   const params = new URLSearchParams(location.search);
@@ -44,7 +45,7 @@
           curWeek = p.week;
           const h = document.createElement("div");
           h.className = "prob-week";
-          h.textContent = "Week " + p.week;
+          h.textContent = I18N.week(p.week);
           nav.appendChild(h);
         }
         const cat = p.category || "leetcode";
@@ -53,8 +54,8 @@
         a.href = "practice.html?p=" + p.id;
         a.innerHTML = `<span class="pi-check">${solved[p.id] ? "✓" : "○"}</span>
           <span class="pi-cat ${cat}">${cat === "robotics" ? "ROB" : "LC"}</span>
-          <span class="pi-title">${p.title}</span>
-          <span class="badge ${p.diff}">${p.diff}</span>`;
+          <span class="pi-title" title="${p.title}">${I18N.problemTitle(p.id, p.title)}</span>
+          <span class="badge ${p.diff}">${I18N.tag(p.diff)}</span>`;
         nav.appendChild(a);
       });
     placeSidebar();
@@ -224,31 +225,38 @@
   // ---------- render problem ----------
   function renderProblem() {
     const p = byId(pid);
-    document.title = `${p.title} — Practice`;
-    document.getElementById("prob-title").textContent = p.title;
+    const text = I18N.problem(p);
+    document.title = `${text.title} — ${tr("Practice", "練習")}`;
+    const titleEl = document.getElementById("prob-title");
+    titleEl.textContent = text.title;
+    if (text.title !== p.title) {          // keep the English name visible: it is what people search for
+      const en = document.createElement("span");
+      en.className = "prob-title-en"; en.lang = "en"; en.textContent = p.title;
+      titleEl.append(" ", en);
+    }
     const diff = document.getElementById("prob-diff");
-    diff.textContent = p.diff; diff.className = "badge " + p.diff;
-    document.getElementById("prob-pattern").textContent = p.pattern;
+    diff.textContent = I18N.tag(p.diff); diff.className = "badge " + p.diff;
+    document.getElementById("prob-pattern").textContent = I18N.tag(p.pattern);
     const catEl = document.getElementById("prob-cat");
     const cat = p.category || "leetcode";
-    catEl.textContent = cat === "robotics" ? "Robotics" : "LeetCode";
+    catEl.textContent = cat === "robotics" ? tr("Robotics", "機器人") : "LeetCode";
     catEl.className = "cat-chip " + cat;
     const lecEl = document.getElementById("prob-lecture");
     lecEl.href = `lecture.html?week=${p.week}`;
-    lecEl.textContent = `📖 Week ${p.week} lecture`;
+    lecEl.textContent = tr(`📖 Week ${p.week} lecture`, `📖 第 ${p.week} 週講義`);
     document.getElementById("prob-solved").hidden = !solved[p.id];
-    document.getElementById("prob-statement").innerHTML = p.statement;
-    document.getElementById("prob-in").textContent = p.inputFormat;
-    document.getElementById("prob-out").textContent = p.outputFormat;
+    document.getElementById("prob-statement").innerHTML = text.statement;
+    document.getElementById("prob-in").textContent = text.inputFormat;
+    document.getElementById("prob-out").textContent = text.outputFormat;
     const ex = document.getElementById("prob-examples");
     ex.innerHTML = "";
     p.tests.filter((t) => t.sample).forEach((t, i) => {
       const d = document.createElement("div");
       d.className = "example";
-      d.innerHTML = `<div class="ex-label">Example ${i + 1}</div>
+      d.innerHTML = `<div class="ex-label">${tr("Example", "範例")} ${i + 1}</div>
         <div class="ex-grid">
-          <div><span>Input</span><pre>${escapeHtml(t.input)}</pre></div>
-          <div><span>Output</span><pre>${escapeHtml(t.expected)}</pre></div>
+          <div><span>${tr("Input", "輸入")}</span><pre>${escapeHtml(t.input)}</pre></div>
+          <div><span>${tr("Output", "輸出")}</span><pre>${escapeHtml(t.expected)}</pre></div>
         </div>`;
       ex.appendChild(d);
     });
@@ -300,7 +308,7 @@
       if (transient && attempt < 2) { await sleep(2000); continue; }
       return json;
     }
-    throw (last || new Error("runner temporarily unavailable — try again"));
+    throw (last || new Error(tr("runner temporarily unavailable — try again", "執行服務暫時無法使用，請再試一次")));
   }
 
   const resultsEl = document.getElementById("results");
@@ -313,7 +321,10 @@
     const cases = all ? p.tests : p.tests.filter((t) => t.sample);
     const code = codeEl.value;
     setButtons(true);
-    resultsEl.innerHTML = `<div class="run-status">⏳ Compiling &amp; running ${cases.length} test${cases.length > 1 ? "s" : ""} (${lang === "cpp" ? "g++" : "Python"})…</div>`;
+    const tool = lang === "cpp" ? "g++" : "Python";
+    resultsEl.innerHTML = `<div class="run-status">⏳ ${tr(
+      `Compiling &amp; running ${cases.length} test${cases.length > 1 ? "s" : ""} (${tool})…`,
+      `正在編譯並執行 ${cases.length} 筆測資（${tool}）…`)}</div>`;
 
     let passed = 0;
     const rows = [];
@@ -324,13 +335,15 @@
         try {
           r = await runWandbox(code, t.input);
         } catch (err) {
-          resultsEl.innerHTML = `<div class="run-status err">⚠ Could not reach the code runner (${escapeHtml(err.message)}).<br>Check your internet connection — execution uses the Wandbox API.</div>`;
+          resultsEl.innerHTML = `<div class="run-status err">⚠ ${tr(
+            `Could not reach the code runner (${escapeHtml(err.message)}).<br>Check your internet connection — execution uses the Wandbox API.`,
+            `無法連線到程式執行服務（${escapeHtml(err.message)}）。<br>請檢查網路連線，執行程式需使用 Wandbox API。`)}</div>`;
           running = false; setButtons(false); return;
         }
         const compileErr = (r.compiler_error || "").trim();
         if (compileErr && (r.status !== "0" || (r.program_output == null && !r.program_error))) {
           // compile failure: stop and show
-          resultsEl.innerHTML = `<div class="run-status err">❌ Compile error</div><pre class="err-out">${escapeHtml(compileErr)}</pre>`;
+          resultsEl.innerHTML = `<div class="run-status err">❌ ${tr("Compile error", "編譯錯誤")}</div><pre class="err-out">${escapeHtml(compileErr)}</pre>`;
           running = false; setButtons(false); return;
         }
         const got = r.program_output || "";
@@ -345,16 +358,17 @@
     // summary + per-case
     const total = cases.length;
     const allPass = passed === total;
-    let html = `<div class="run-status ${allPass ? "ok" : "fail"}">${allPass ? "✅" : "❌"} ${passed}/${total} ${all ? "test cases" : "examples"} passed</div>`;
+    let html = `<div class="run-status ${allPass ? "ok" : "fail"}">${allPass ? "✅" : "❌"} ${passed}/${total} ${
+      all ? tr("test cases passed", "筆測資通過") : tr("examples passed", "個範例通過")}</div>`;
     rows.forEach((row) => {
       const t = row.t;
       html += `<details class="case ${row.ok ? "pass" : "failcase"}" ${row.ok ? "" : "open"}>
-        <summary>${row.ok ? "✓" : "✗"} ${t.sample ? "Example" : "Test"} ${row.i + 1}</summary>
+        <summary>${row.ok ? "✓" : "✗"} ${t.sample ? tr("Example", "範例") : tr("Test", "測資")} ${row.i + 1}</summary>
         <div class="case-body">
-          <div><span>Input</span><pre>${escapeHtml(t.input)}</pre></div>
-          <div><span>Expected</span><pre>${escapeHtml(t.expected)}</pre></div>
-          <div><span>Your output</span><pre>${escapeHtml(row.got || "(empty)")}</pre></div>
-          ${row.runtimeErr ? `<div><span>Stderr</span><pre class="err-out">${escapeHtml(row.runtimeErr)}</pre></div>` : ""}
+          <div><span>${tr("Input", "輸入")}</span><pre>${escapeHtml(t.input)}</pre></div>
+          <div><span>${tr("Expected", "預期輸出")}</span><pre>${escapeHtml(t.expected)}</pre></div>
+          <div><span>${tr("Your output", "你的輸出")}</span><pre>${escapeHtml(row.got || tr("(empty)", "（空）"))}</pre></div>
+          ${row.runtimeErr ? `<div><span>${tr("Stderr", "錯誤輸出")}</span><pre class="err-out">${escapeHtml(row.runtimeErr)}</pre></div>` : ""}
         </div></details>`;
     });
     resultsEl.innerHTML = html;
@@ -365,7 +379,9 @@
       updateSolnBtn();
       document.getElementById("prob-solved").hidden = false;
       buildNav();
-      resultsEl.insertAdjacentHTML("afterbegin", `<div class="run-status ok">🎉 Marked as solved! Your accepted solution is saved — restore it anytime with “✓ My solution”.</div>`);
+      resultsEl.insertAdjacentHTML("afterbegin", `<div class="run-status ok">🎉 ${tr(
+        "Marked as solved! Your accepted solution is saved — restore it anytime with “✓ My solution”.",
+        "已標記為解出！通過的解答已儲存，隨時可用「✓ 我的解答」還原。")}</div>`);
       autoExport();   // persist all solutions to the linked file (or download) for cross-device / git sync
     }
   }
@@ -378,7 +394,7 @@
   document.getElementById("run-btn").addEventListener("click", () => judge(false));
   document.getElementById("submit-btn").addEventListener("click", () => judge(true));
   document.getElementById("reset-code").addEventListener("click", () => {
-    if (confirm("Reset your code to the starter template?")) {
+    if (confirm(tr("Reset your code to the starter template?", "要將程式碼重設為起始範本嗎？"))) {
       codeEl.value = byId(pid).starter[lang];
       localStorage.setItem(codeKey(pid, lang), codeEl.value);
       renderHL();
@@ -386,12 +402,12 @@
   });
 
   // language toggle
-  document.querySelectorAll(".lang-btn").forEach((b) => {
+  document.querySelectorAll(".editor-bar .lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === lang);
     b.addEventListener("click", () => {
       lang = b.dataset.lang;
       localStorage.setItem("rp_prac_lang", lang);
-      document.querySelectorAll(".lang-btn").forEach((x) => x.classList.toggle("active", x.dataset.lang === lang));
+      document.querySelectorAll(".editor-bar .lang-btn").forEach((x) => x.classList.toggle("active", x.dataset.lang === lang));
       loadCode();
     });
   });
@@ -421,7 +437,7 @@
   const signature = () => { const d = collectData(); return JSON.stringify({ s: d.solved, c: d.solutions }); };
 
   function applyData(data, overwrite) {
-    if (!data || typeof data !== "object" || !data.solutions) throw new Error("not a solutions file");
+    if (!data || typeof data !== "object" || !data.solutions) throw new Error(tr("not a solutions file", "不是解答檔"));
     let n = 0;
     for (const [k, v] of Object.entries(data.solutions)) {
       if (!k.startsWith("rp_soln_") || typeof v !== "string") continue;
@@ -467,16 +483,18 @@
   }
 
   const linkBtn = document.getElementById("sync-link");
-  function refreshLinkBtn() { if (linkBtn && window.showSaveFilePicker) linkBtn.textContent = fileHandle ? "🔗 Auto-save: on" : "🔗 Auto-save: off"; }
+  function refreshLinkBtn() { if (linkBtn && window.showSaveFilePicker) linkBtn.textContent = fileHandle ? tr("🔗 Auto-save: on", "🔗 自動儲存：開") : tr("🔗 Auto-save: off", "🔗 自動儲存：關"); }
 
   async function autoExport() {
     try {
-      if (fileHandle && (await writeToHandle())) { note("💾 Saved to your linked file — <code>git add · commit · push</code> to sync."); return; }
+      if (fileHandle && (await writeToHandle())) { note(tr("💾 Saved to your linked file — <code>git add · commit · push</code> to sync.",
+        "💾 已存入連結的檔案，執行 <code>git add · commit · push</code> 即可同步。")); return; }
       const sig = signature();
       if (sig === lastExportSig) return;                 // nothing changed since last export
       lastExportSig = sig; localStorage.setItem("rp_sync_last", sig);
       downloadFile(JSON.stringify(collectData(), null, 2), "my-solutions.json");
-      note("💾 Exported <code>my-solutions.json</code> → move it into the repo, commit &amp; push. Tip: click <b>🔗 Auto-save</b> to write the file directly.");
+      note(tr("💾 Exported <code>my-solutions.json</code> → move it into the repo, commit &amp; push. Tip: click <b>🔗 Auto-save</b> to write the file directly.",
+        "💾 已匯出 <code>my-solutions.json</code> → 移到 repo 中再 commit 並 push。提示：點 <b>🔗 自動儲存</b> 可直接寫入檔案。"));
     } catch { /* never let sync break the run */ }
   }
 
@@ -493,8 +511,8 @@
       try {
         const n = applyData(JSON.parse(await file.text()), true);
         solved = loadSolved(); buildNav(); renderProblem();
-        alert(`Imported ${n} solution${n === 1 ? "" : "s"} into this browser.`);
-      } catch (err) { alert("Import failed: " + err.message); }
+        alert(tr(`Imported ${n} solution${n === 1 ? "" : "s"} into this browser.`, `已匯入 ${n} 份解答到此瀏覽器。`));
+      } catch (err) { alert(tr("Import failed: ", "匯入失敗：") + err.message); }
     }
     e.target.value = "";
   });
@@ -509,7 +527,8 @@
         await idbSet(HANDLE_KEY, fileHandle);
         await writeToHandle();
         refreshLinkBtn();
-        alert("Linked. Every accepted submit now writes to that file automatically — commit & push it to sync across devices.");
+        alert(tr("Linked. Every accepted submit now writes to that file automatically — commit & push it to sync across devices.",
+          "已連結。之後每次通過的提交都會自動寫入該檔案，commit 並 push 即可跨裝置同步。"));
       } catch { /* user cancelled the picker */ }
     });
     // restore a previously linked handle

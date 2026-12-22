@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="330" viewBox="0 0 700 330" font-family="system-ui, sans-serif">
+  <rect width="700" height="330" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Dynamic array — insert in the middle and grow when full</text>
+  <text x="20.0" y="62.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">① insert(2, 99): shift arr[2..] right by one, then write  → O(n)</text>
+  <rect x="60.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="82.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">10</text>
+  <text x="82.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">0</text>
+  <rect x="104.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="126.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">20</text>
+  <text x="126.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">1</text>
+  <rect x="148.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="170.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">30</text>
+  <text x="170.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">2</text>
+  <rect x="192.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="214.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">40</text>
+  <text x="214.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">3</text>
+  <rect x="236.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="258.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">50</text>
+  <text x="258.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">4</text>
+  <rect x="280.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="2"/>
+  <text x="302.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <text x="302.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">5</text>
+  <path d="M258.0,76.0 Q280.0,56.0 302.0,76.0" fill="none" stroke="#ff8a4c" stroke-width="1.4"/>
+  <polygon points="302.0,76.0 299.6,69.7 295.5,74.2" fill="#ff8a4c"/>
+  <path d="M214.0,76.0 Q236.0,56.0 258.0,76.0" fill="none" stroke="#ff8a4c" stroke-width="1.4"/>
+  <polygon points="258.0,76.0 255.6,69.7 251.5,74.2" fill="#ff8a4c"/>
+  <path d="M170.0,76.0 Q192.0,56.0 214.0,76.0" fill="none" stroke="#ff8a4c" stroke-width="1.4"/>
+  <polygon points="214.0,76.0 211.6,69.7 207.5,74.2" fill="#ff8a4c"/>
+  <text x="360.0" y="102.0" fill="#9aa6c2" font-size="20" text-anchor="start">→</text>
+  <rect x="400.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="422.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">10</text>
+  <text x="422.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">0</text>
+  <rect x="444.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="466.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">20</text>
+  <text x="466.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">1</text>
+  <rect x="488.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1d3b33" stroke="#22d3a6" stroke-width="2"/>
+  <text x="510.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">99</text>
+  <text x="510.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">2</text>
+  <rect x="532.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="554.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">30</text>
+  <text x="554.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">3</text>
+  <rect x="576.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="598.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">40</text>
+  <text x="598.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">4</text>
+  <rect x="620.0" y="76.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="642.0" y="101.4" fill="#e8ecf6" font-size="15" text-anchor="middle">50</text>
+  <text x="642.0" y="131.0" fill="#9aa6c2" font-size="11" text-anchor="middle">5</text>
+  <text x="20.0" y="170.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">② push_back when size == capacity: allocate 2× capacity, copy, free the old block</text>
+  <rect x="60.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="82.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">1</text>
+  <rect x="104.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="126.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">2</text>
+  <rect x="148.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="170.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">3</text>
+  <rect x="192.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="214.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">4</text>
+  <text x="60.0" y="246.0" fill="#9aa6c2" font-size="12" text-anchor="start">old: capacity 4 (full)</text>
+  <rect x="330.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="352.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">1</text>
+  <rect x="374.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="396.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">2</text>
+  <rect x="418.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="440.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">3</text>
+  <rect x="462.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="484.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">4</text>
+  <rect x="506.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#1d3b33" stroke="#22d3a6" stroke-width="2"/>
+  <text x="528.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle">5</text>
+  <rect x="550.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="2"/>
+  <text x="572.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <rect x="594.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="2"/>
+  <text x="616.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <rect x="638.0" y="186.0" width="44.0" height="40.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="2"/>
+  <text x="660.0" y="211.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <text x="330.0" y="246.0" fill="#9aa6c2" font-size="12" text-anchor="start">new: capacity 8, then write 5</text>
+  <line x1="250.0" y1="206.0" x2="315.6" y2="206.0" stroke="#ff8a4c" stroke-width="1.6"/>
+  <polygon points="322.0,206.0 314.0,202.0 314.0,210.0" fill="#ff8a4c"/>
+  <text x="286.0" y="198.0" fill="#ff8a4c" font-size="11" text-anchor="middle">copy</text>
+  <text x="20.0" y="290.0" fill="#e8ecf6" font-size="13" text-anchor="start">Address of arr[i] = base + i × sizeof(T)  → random access is O(1)</text>
+  <text x="20.0" y="312.0" fill="#9aa6c2" font-size="12" text-anchor="start">Doubling makes push_back amortized O(1): each element is copied O(1) times on average.</text>
+</svg>

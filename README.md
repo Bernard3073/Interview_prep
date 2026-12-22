@@ -32,6 +32,9 @@ xdg-open index.html        # Linux
 - Progress (checkboxes) and the dark/light theme are saved automatically in the
   browser via `localStorage` and shared across both pages.
 
+- The **EN / 中** toggle in the header switches the whole site between English and
+  Traditional Chinese (interface, lectures, patterns, problem statements). Code stays the same.
+
 Everything works offline straight from the filesystem (`file://`) — no server, no
 internet, no build step required to use it.
 
@@ -45,8 +48,13 @@ Interview_prep/
 ├── practice.html / practice.js  # in-site LeetCode editor + test runner
 ├── problems.js                  # 40 problems w/ verified test cases  ← what practice shows
 ├── curriculum.js                # the curriculum data (single source of truth)
+├── i18n.js                      # EN / 中 toggle and translation lookup, used by every page
+├── curriculum-zh.js             # Traditional Chinese week titles, goals and tag words
+├── problems-zh.js               # Traditional Chinese problem titles and statements
 ├── style.css                    # shared theme for all pages
 ├── build_lectures.cjs           # regenerates lectures-data.js from markdown source
+├── zh_source.cjs                # loads zh/*.md for the builds (shares the English code blocks)
+├── check_i18n.cjs               # checks that every page and problem has a translation
 ├── gen_problems.py              # regenerates problems.js (verifies test cases locally)
 ├── study-materials/
 │   ├── *.md                     # editable SOURCE for the notes (not shown raw)
@@ -70,6 +78,13 @@ Interview_prep/
 > `study-materials/**/*.md` and rebuilds the matching data file on save (~150ms),
 > so a browser refresh always shows your latest change. The pre-commit hook runs
 > the same builds, so committed output is never stale.
+
+> **Data-structure pages come from Obsidian.** `study-materials/data-structure-topics/` is
+> generated from the Obsidian vault's **C++ DSA Course** notes (28 chapters + overview, EN / 中).
+> Edit the notes in Obsidian, then run `node sync_dsa_from_obsidian.cjs` (optionally pass the
+> path to the `C++ DSA Course` folder). It rewrites the topic markdown, copies the diagrams into
+> `study-materials/images/`, rebuilds `ds-topics-data.js`, and regenerates the Week 1 chapter
+> table. The previous hand-written pages are kept in `study-materials/archive/ds-topics-v1/`.
 
 ## 🗓️ The plan at a glance (8 weeks + a C++ deep-dive)
 
@@ -130,6 +145,12 @@ for f in w*.py; do echo "=== $f ==="; python "$f" || break; done
   from a reference solution and compile-checks the C++ starters, then writes
   `problems.js`. All 40 problems (24 LeetCode + 16 robotics/perception) are solvable
   in-site, in Python or C++.
+- **Traditional Chinese:** lecture and pattern translations live in a `zh/` folder next to
+  the English `.md`, under the same file name. `{{code N}}` pulls in the Nth code block of the
+  English file, so code is never copied. The build warns when the English has changed since the
+  translation was made: update the `zh/` file, run `node zh_source.cjs --stamp`, rebuild, then
+  `node check_i18n.cjs`. New problems and weeks need an entry in `problems-zh.js` /
+  `curriculum-zh.js`; until then they show in English.
 - **Look & feel:** edit `style.css` (theme variables live at the top in `:root`).
 
 ---

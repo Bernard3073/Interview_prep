@@ -4,7 +4,7 @@
    Run: node watch.cjs
 
    Mirrors the pre-commit hook's source -> build -> output mapping:
-     study-materials/*.md (top level)           -> build_lectures.cjs  -> lectures-data.js
+     study-materials/*.md and zh/*.md           -> build_lectures.cjs  -> lectures-data.js
      study-materials/leetcode-topics/*.md       -> build_topics.cjs    -> topics-data.js
      study-materials/data-structure-topics/*.md -> build_ds_topics.cjs -> ds-topics-data.js
    Leave it running in a terminal while you edit; save a .md and the matching
@@ -31,7 +31,7 @@ const TARGETS = [
   },
   {
     name: "lectures",
-    dir: SM, // top-level *.md only; subdirs are handled above
+    dir: SM, // top-level *.md and zh/*.md; other subdirs are handled above
     script: "build_lectures.cjs",
     matches: f => /\.md$/.test(f),
     topLevelOnly: true,
@@ -63,10 +63,10 @@ function schedule(target) {
 
 for (const target of TARGETS) {
   if (!fs.existsSync(target.dir)) continue;
-  fs.watch(target.dir, { recursive: !target.topLevelOnly }, (_event, filename) => {
+  fs.watch(target.dir, { recursive: true }, (_event, filename) => {
     if (!filename) return;
     // For the lectures target, ignore nested files (subdir trees own those).
-    if (target.topLevelOnly && filename.includes(path.sep)) return;
+    if (target.topLevelOnly && filename.replace("zh" + path.sep, "").includes(path.sep)) return;
     if (!target.matches(filename)) return;
     schedule(target);
   });

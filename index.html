@@ -12,13 +12,13 @@
     <div class="brand">
       <span class="logo">◎</span>
       <div>
-        <h1>Robotics &amp; Perception — Interview Prep</h1>
-        <p class="subtitle">8 weeks + C++ deep-dive · Python + C++ · trackable</p>
+        <h1 data-zh="機器人與感知 — 面試準備">Robotics &amp; Perception — Interview Prep</h1>
+        <p class="subtitle" data-zh="8 週課程 + C++ 深入 · Python + C++ · 可追蹤進度">8 weeks + C++ deep-dive · Python + C++ · trackable</p>
       </div>
     </div>
     <div class="header-actions">
-      <button id="theme-btn" class="ghost-btn" title="Toggle theme">🌙</button>
-      <button id="reset-btn" class="ghost-btn danger" title="Reset all progress">Reset</button>
+      <button id="theme-btn" class="ghost-btn" title="Toggle theme" data-zh-title="切換主題">🌙</button>
+      <button id="reset-btn" class="ghost-btn danger" title="Reset all progress" data-zh-title="重設所有進度" data-zh="重設">Reset</button>
     </div>
   </header>
 
@@ -26,17 +26,17 @@
     <div class="overall-card">
       <div class="overall-text">
         <span class="big-pct" id="overall-pct">0%</span>
-        <span class="overall-label">Overall progress</span>
+        <span class="overall-label" data-zh="整體進度">Overall progress</span>
       </div>
       <div class="progress-track big"><div class="progress-fill" id="overall-fill"></div></div>
       <div class="stat-row">
-        <div class="stat"><span id="done-count">0</span><label>problems solved</label></div>
-        <div class="stat"><span id="total-count">0</span><label>total problems</label></div>
-        <div class="stat"><span id="streak">0</span><label>weeks complete</label></div>
+        <div class="stat"><span id="done-count">0</span><label data-zh="已解題數">problems solved</label></div>
+        <div class="stat"><span id="total-count">0</span><label data-zh="總題數">total problems</label></div>
+        <div class="stat"><span id="streak">0</span><label data-zh="完成週數">weeks complete</label></div>
       </div>
     </div>
     <div class="legend">
-      <span class="hint">Pick a week to open its lecture notes. Progress tracks problems solved in the
+      <span class="hint" data-zh="選擇一週即可開啟該週講義。進度依站內編輯器中解出的題數計算，並自動儲存在此瀏覽器（localStorage）。">Pick a week to open its lecture notes. Progress tracks problems solved in the
         in-site editor and is saved automatically in this browser (localStorage).</span>
     </div>
   </section>
@@ -44,11 +44,13 @@
   <main id="weeks"></main>
 
   <footer>
-    <p>Lecture notes open in the in-site reader · code in <code>coding-practice/</code>.
+    <p data-zh="講義在站內閱讀器開啟 · 程式碼位於 <code>coding-practice/</code>。編輯 <code>curriculum.js</code> 即可自訂計畫。">Lecture notes open in the in-site reader · code in <code>coding-practice/</code>.
        Edit <code>curriculum.js</code> to customize the plan.</p>
   </footer>
 
   <script src="curriculum.js"></script>
+  <script src="curriculum-zh.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

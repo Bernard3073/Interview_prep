@@ -19,11 +19,13 @@ function inline(text) {
       return `<code>${esc(p.slice(1, -1))}</code>`;
     }
     let s = esc(p);
-    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+    s = s.replace(/!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)]+)\)/g, (_, alt, src) => {   // alt may contain [x]
       if (src.startsWith("images/")) src = "study-materials/" + src;
       return `<img class="lec-img" src="${src}" alt="${alt}" loading="lazy">`;
     });
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => /^https?:/.test(u)
+      ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>`
+      : `<a href="${u}">${t}</a>`);                       // in-site links stay in this tab
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
     return s;
@@ -31,8 +33,10 @@ function inline(text) {
 }
 
 let slugCount = {};
+let slugPrefix = "";                                     // "zh-" while rendering the Chinese half
 function slug(text) {
-  let base = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // unicode-aware so Chinese headings get real ids (must match sync_dsa_from_obsidian.cjs)
+  let base = slugPrefix + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
   if (slugCount[base] == null) { slugCount[base] = 0; return base; }
   slugCount[base]++; return `${base}-${slugCount[base]}`;
 }
@@ -200,8 +204,9 @@ function renderBlocks(lines, toc, titleRef) {
   return out.join("\n");
 }
 
-function convert(md) {
+function convert(md, prefix = "") {
   slugCount = {};
+  slugPrefix = prefix;
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const toc = [];
   const titleRef = {};
@@ -209,13 +214,41 @@ function convert(md) {
   return { title: titleRef.value, html, toc };
 }
 
+// Optional YAML-ish frontmatter (num / label_en / label_zh from the Obsidian sync).
+function frontmatter(md) {
+  const m = md.match(/^---\n([\s\S]*?)\n---\n/);
+  const meta = {};
+  if (m) for (const ln of m[1].split("\n")) {
+    const kv = ln.match(/^(\w+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2].replace(/^"|"$/g, "");
+  }
+  return { meta, body: m ? md.slice(m[0].length) : md };
+}
+
+// Bilingual sources wrap each language in <div class="lang-en"> / <div class="lang-zh">.
+function splitLang(body) {
+  const en = body.indexOf('<div class="lang-en">'), zh = body.indexOf('<div class="lang-zh">');
+  if (en < 0) return { en: body, zh: null };
+  const end = (s) => s.replace(/<\/div>\s*$/, "");
+  return zh < 0 ? { en: end(body.slice(en + 21).trim()), zh: null }
+                : { en: end(body.slice(en + 21, zh).trim()), zh: end(body.slice(zh + 21).trim()) };
+}
+
 const topics = [];
 for (const f of files) {
   const s = f.replace(/^\d\d-/, "").replace(/\.md$/, "");
-  const md = fs.readFileSync(path.join(SRC, f), "utf8");
-  const { title, html, toc } = convert(md);
-  topics.push({ slug: s, title, html, toc });
-  console.log(`converted ${s}: "${title}" (${toc.length} toc, ${(html.match(/sol-tabs/g) || []).length} solutions)`);
+  const { meta, body } = frontmatter(fs.readFileSync(path.join(SRC, f), "utf8"));
+  const parts = splitLang(body);
+  const { title, html, toc } = convert(parts.en);
+  const t = { slug: s, title, html, toc };
+  if (meta.num) t.num = meta.num;
+  if (meta.label_en) t.label = meta.label_en;
+  if (parts.zh) {
+    const z = convert(parts.zh, "zh-");
+    t.zh = { title: z.title, label: meta.label_zh || z.title, html: z.html, toc: z.toc };
+  }
+  topics.push(t);
+  console.log(`converted ${s}: "${title}" (${toc.length} toc${t.zh ? ", +zh" : ""}, ${(html.match(/sol-tabs/g) || []).length} solutions)`);
 }
 
 const banner = "/* AUTO-GENERATED from study-materials/data-structure-topics/*.md by build_ds_topics.cjs.\n" +

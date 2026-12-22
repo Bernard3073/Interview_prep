@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" font-family="system-ui, sans-serif">
+  <rect width="660" height="300" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Queue from two stacks — amortized O(1)</text>
+  <rect x="80.0" y="230.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="110.0" y="253.4" fill="#e8ecf6" font-size="15" text-anchor="middle">1</text>
+  <rect x="80.0" y="194.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="110.0" y="217.4" fill="#e8ecf6" font-size="15" text-anchor="middle">2</text>
+  <rect x="80.0" y="158.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="110.0" y="181.4" fill="#e8ecf6" font-size="15" text-anchor="middle">3</text>
+  <rect x="80.0" y="122.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="110.0" y="145.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <text x="110.0" y="290.0" fill="#ff8a4c" font-size="13" text-anchor="middle" font-weight="bold">in (push here)</text>
+  <rect x="340.0" y="230.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="370.0" y="253.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <rect x="340.0" y="194.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="370.0" y="217.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <rect x="340.0" y="158.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="370.0" y="181.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <rect x="340.0" y="122.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="370.0" y="145.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <text x="370.0" y="290.0" fill="#22d3a6" font-size="13" text-anchor="middle" font-weight="bold">out (pop here)</text>
+  <line x1="150.0" y1="150.0" x2="323.6" y2="150.0" stroke="#5b9dff" stroke-width="2"/>
+  <polygon points="330.0,150.0 322.0,146.0 322.0,154.0" fill="#5b9dff"/>
+  <text x="240.0" y="138.0" fill="#5b9dff" font-size="12" text-anchor="middle">when out is empty:</text>
+  <text x="240.0" y="172.0" fill="#5b9dff" font-size="12" text-anchor="middle">pop all of in → push to out</text>
+  <rect x="500.0" y="230.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="530.0" y="253.4" fill="#e8ecf6" font-size="15" text-anchor="middle">3</text>
+  <rect x="500.0" y="194.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="530.0" y="217.4" fill="#e8ecf6" font-size="15" text-anchor="middle">2</text>
+  <rect x="500.0" y="158.0" width="60.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="530.0" y="181.4" fill="#e8ecf6" font-size="15" text-anchor="middle">1</text>
+  <rect x="500.0" y="122.0" width="60.0" height="36.0" rx="0" fill="#0f1320" stroke="#4a5270" stroke-width="1"/>
+  <text x="530.0" y="145.4" fill="#e8ecf6" font-size="15" text-anchor="middle"></text>
+  <text x="530.0" y="290.0" fill="#22d3a6" font-size="13" text-anchor="middle" font-weight="bold">out after transfer</text>
+  <text x="530.0" y="100.0" fill="#22d3a6" font-size="12" text-anchor="middle" font-weight="bold">front = 1 ✓</text>
+  <text x="20.0" y="60.0" fill="#9aa6c2" font-size="12" text-anchor="start">push(x): in.push(x).   pop()/peek(): if out empty, move everything; then use out.top().</text>
+  <text x="20.0" y="78.0" fill="#9aa6c2" font-size="12" text-anchor="start">Each element moves at most once from in to out → amortized O(1).</text>
+</svg>

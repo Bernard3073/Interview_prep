@@ -9,29 +9,29 @@
 <body class="practice">
   <header class="topbar">
     <div class="brand">
-      <a class="logo" href="index.html" title="Back to tracker">◎</a>
+      <a class="logo" href="index.html" title="Back to tracker" data-zh-title="回到進度追蹤">◎</a>
       <div>
-        <h1>Coding Practice</h1>
-        <p class="subtitle"><a href="index.html" class="back-link">← Back to progress tracker</a></p>
+        <h1 data-zh="程式練習">Coding Practice</h1>
+        <p class="subtitle"><a href="index.html" class="back-link" data-zh="← 回到進度追蹤">← Back to progress tracker</a></p>
       </div>
     </div>
     <div class="header-actions">
-      <button id="sync-link" class="ghost-btn" title="Link a file so solutions auto-save to it on every submit" hidden>🔗 Auto-save: off</button>
-      <button id="sync-export" class="ghost-btn" title="Save all your solutions to a JSON file">⤓ Export</button>
-      <button id="sync-import" class="ghost-btn" title="Load solutions from a JSON file">⤒ Import</button>
+      <button id="sync-link" class="ghost-btn" title="Link a file so solutions auto-save to it on every submit" data-zh-title="連結一個檔案，每次提交後自動把解答存入其中" data-zh="🔗 自動儲存：關" hidden>🔗 Auto-save: off</button>
+      <button id="sync-export" class="ghost-btn" title="Save all your solutions to a JSON file" data-zh-title="將你的所有解答存成 JSON 檔" data-zh="⤓ 匯出">⤓ Export</button>
+      <button id="sync-import" class="ghost-btn" title="Load solutions from a JSON file" data-zh-title="從 JSON 檔載入解答" data-zh="⤒ 匯入">⤒ Import</button>
       <input id="sync-file" type="file" accept="application/json,.json" hidden>
-      <button id="theme-btn" class="ghost-btn" title="Toggle theme">🌙</button>
+      <button id="theme-btn" class="ghost-btn" title="Toggle theme" data-zh-title="切換主題">🌙</button>
     </div>
   </header>
 
   <div class="practice-layout">
     <!-- problem list -->
     <aside class="prob-sidebar">
-      <div class="sidebar-title">Problems</div>
+      <div class="sidebar-title" data-zh="題目">Problems</div>
       <div class="prob-filter" id="prob-filter">
-        <button class="filt-btn active" data-filt="all">All</button>
+        <button class="filt-btn active" data-filt="all" data-zh="全部">All</button>
         <button class="filt-btn" data-filt="leetcode">LeetCode</button>
-        <button class="filt-btn" data-filt="robotics">Robotics</button>
+        <button class="filt-btn" data-filt="robotics" data-zh="機器人">Robotics</button>
       </div>
       <nav id="prob-nav"></nav>
     </aside>
@@ -45,13 +45,13 @@
           <span id="prob-pattern" class="tag"></span>
           <span id="prob-cat" class="cat-chip"></span>
           <a id="prob-lecture" class="lecture-chip" href="#">📖 Lecture</a>
-          <span id="prob-solved" class="solved-flag" hidden>✓ Solved</span>
+          <span id="prob-solved" class="solved-flag" data-zh="✓ 已解出" hidden>✓ Solved</span>
         </div>
       </div>
       <div id="prob-statement"></div>
-      <h3 class="io-h">Input</h3>  <pre id="prob-in" class="io-spec"></pre>
-      <h3 class="io-h">Output</h3> <pre id="prob-out" class="io-spec"></pre>
-      <h3 class="io-h">Examples</h3>
+      <h3 class="io-h" data-zh="輸入">Input</h3>  <pre id="prob-in" class="io-spec"></pre>
+      <h3 class="io-h" data-zh="輸出">Output</h3> <pre id="prob-out" class="io-spec"></pre>
+      <h3 class="io-h" data-zh="範例">Examples</h3>
       <div id="prob-examples"></div>
     </section>
 
@@ -63,10 +63,10 @@
           <button class="lang-btn" data-lang="cpp">C++</button>
         </div>
         <div class="editor-actions">
-          <button id="load-soln" class="ghost-btn" title="Load the solution you submitted" hidden>✓ My solution</button>
-          <button id="reset-code" class="ghost-btn" title="Reset to starter code">Reset</button>
-          <button id="run-btn" class="ghost-btn">▶ Run examples</button>
-          <button id="submit-btn" class="primary-btn">✓ Submit</button>
+          <button id="load-soln" class="ghost-btn" title="Load the solution you submitted" data-zh-title="載入你提交過的解答" data-zh="✓ 我的解答" hidden>✓ My solution</button>
+          <button id="reset-code" class="ghost-btn" title="Reset to starter code" data-zh-title="重設為起始程式碼" data-zh="重設">Reset</button>
+          <button id="run-btn" class="ghost-btn" data-zh="▶ 執行範例">▶ Run examples</button>
+          <button id="submit-btn" class="primary-btn" data-zh="✓ 提交">✓ Submit</button>
         </div>
       </div>
       <div class="editor-wrap">
@@ -77,8 +77,8 @@
       </div>
       <div class="console" id="console">
         <div class="console-head">
-          <span>Results</span>
-          <span class="console-hint">runs real Python / g++ via the Wandbox API — needs internet</span>
+          <span data-zh="結果">Results</span>
+          <span class="console-hint" data-zh="透過 Wandbox API 執行真正的 Python / g++，需要網路連線">runs real Python / g++ via the Wandbox API — needs internet</span>
         </div>
         <div id="results"></div>
       </div>
@@ -87,6 +87,9 @@
 
   <script src="curriculum.js"></script>
   <script src="problems.js"></script>
+  <script src="curriculum-zh.js"></script>
+  <script src="problems-zh.js"></script>
+  <script src="i18n.js"></script>
   <script src="highlight.js"></script>
   <script src="practice.js"></script>
 </body>

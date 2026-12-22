@@ -2,6 +2,7 @@
    builds the sidebar (from curriculum.js), an auto table-of-contents,
    prev/next navigation, and syncs the theme with the tracker. */
 (function () {
+  const { t } = I18N;
   const THEME_KEY = "rp_prep_theme";
   const params = new URLSearchParams(location.search);
   let week = parseInt(params.get("week"), 10);
@@ -26,26 +27,29 @@
     const a = document.createElement("a");
     a.className = "lec-nav-item" + (w.week === week ? " active" : "");
     a.href = `lecture.html?week=${w.week}`;
-    a.innerHTML = `<span class="lec-nav-num">W${w.week}</span><span>${w.title}</span>`;
+    a.innerHTML = `<span class="lec-nav-num">W${w.week}</span><span>${I18N.weekText(w).title}</span>`;
     nav.appendChild(a);
   });
 
   // ---- main content ----
-  const data = LECTURES[week] || LECTURES[String(week)];
+  const lecture = LECTURES[week];
+  const data = (I18N.zh && lecture.zh) || lecture;
   const cur = CURRICULUM.find((w) => w.week === week);
-  document.title = `Week ${week}: ${cur.title} — Prep`;
+  const curTitle = I18N.weekText(cur).title;
+  document.title = `${I18N.week(week)}${t(": ", "：")}${curTitle} — ${t("Prep", "面試準備")}`;
   // Title: drop the "Week N — " prefix if present (we show the week badge separately)
-  const cleanTitle = (data.title || cur.title).replace(/^Week\s*\d+\s*[—-]\s*/, "");
+  const cleanTitle = (data.title || curTitle).replace(/^(Week\s*\d+|第\s*\d+\s*週)\s*[—-]\s*/, "");
   document.getElementById("lec-title").innerHTML =
-    `<span class="lec-week-badge">Week ${week}</span>${cleanTitle}`;
+    `<span class="lec-week-badge">${I18N.week(week)}</span>${cleanTitle}`;
   document.getElementById("lec-body").innerHTML = data.html;
 
   // ---- VS Code-style code blocks (window chrome + Dark+ syntax highlighting) ----
   (function styleCodeBlocks() {
+    const pseudo = t("pseudocode", "虛擬碼");
     const LABELS = {
       python: "Python", py: "Python",
       cpp: "C++", "c++": "C++", cc: "C++", cxx: "C++", c: "C",
-      text: "pseudocode", plaintext: "pseudocode", pseudocode: "pseudocode",
+      text: pseudo, plaintext: pseudo, pseudocode: pseudo,
       bash: "bash", sh: "shell", js: "JavaScript", javascript: "JavaScript",
     };
     const HL = { python: "python", py: "python", cpp: "cpp", "c++": "cpp", cc: "cpp", cxx: "cpp" };
@@ -62,8 +66,8 @@
       bar.className = "code-titlebar";
       bar.innerHTML =
         `<span class="code-dots"><i></i><i></i><i></i></span>` +
-        `<span class="code-lang">${LABELS[lang] || lang || "code"}</span>` +
-        `<button class="code-copy" type="button" title="Copy code">Copy</button>`;
+        `<span class="code-lang">${LABELS[lang] || lang || t("code", "程式碼")}</span>` +
+        `<button class="code-copy" type="button" title="${t("Copy code", "複製程式碼")}">${t("Copy", "複製")}</button>`;
       pre.parentNode.insertBefore(win, pre);
       win.appendChild(bar);
       win.appendChild(pre);
@@ -71,8 +75,8 @@
         const btn = e.currentTarget;
         if (!navigator.clipboard) return;
         navigator.clipboard.writeText(raw).then(() => {
-          btn.textContent = "Copied ✓";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          btn.textContent = t("Copied ✓", "已複製 ✓");
+          setTimeout(() => { btn.textContent = t("Copy", "複製"); }, 1200);
         });
       });
     });
@@ -116,38 +120,40 @@
     const all = [].concat(cur.leetcode || [], cur.robotics || []).filter((p) => p.pid);
     if (!all.length) return;
     const solved = (() => { try { return JSON.parse(localStorage.getItem("rp_prep_solved")) || {}; } catch { return {}; } })();
+    const practiceTitle = t("Practice for this week", "本週練習");
     const panel = document.createElement("div");
     panel.className = "lec-practice";
-    panel.innerHTML = `<h2 id="practice-this-week">💻 Practice for this week</h2>
-      <p>Solve these in the in-site editor (Python or C++), no setup needed.</p>`;
+    panel.innerHTML = `<h2 id="practice-this-week">💻 ${practiceTitle}</h2>
+      <p>${t("Solve these in the in-site editor (Python or C++), no setup needed.",
+             "直接在站內編輯器解題（Python 或 C++），不需任何設定。")}</p>`;
     const ul = document.createElement("ul");
     ul.className = "lec-practice-list";
     all.forEach((p) => {
       const li = document.createElement("li");
       const done = solved[p.pid] ? `<span class="mini-solved">✓</span>` : "";
-      li.innerHTML = `${done}<a href="practice.html?p=${p.pid}">${p.name}</a>
-        <span class="badge ${p.diff}">${p.diff}</span>
-        <span class="tag">${p.tag || ""}</span>`;
+      li.innerHTML = `${done}<a href="practice.html?p=${p.pid}">${I18N.problemTitle(p.pid, p.name)}</a>
+        <span class="badge ${p.diff}">${I18N.tag(p.diff)}</span>
+        <span class="tag">${I18N.tag(p.tag)}</span>`;
       ul.appendChild(li);
     });
     panel.appendChild(ul);
     document.getElementById("lec-body").appendChild(panel);
     // include in the TOC
-    (data.toc || []).push({ level: 2, txt: "Practice for this week", id: "practice-this-week" });
+    (data.toc || []).push({ level: 2, txt: practiceTitle, id: "practice-this-week" });
   })();
 
   // ---- right TOC ----
   const tocNav = document.getElementById("toc-nav");
-  (data.toc || []).forEach((t) => {
+  (data.toc || []).forEach((h) => {
     const a = document.createElement("a");
-    a.className = "toc-item lvl" + t.level;
-    a.href = "#" + t.id;
-    a.textContent = t.txt.replace(/^\d+\.\s*/, "");
+    a.className = "toc-item lvl" + h.level;
+    a.href = "#" + h.id;
+    a.textContent = h.txt.replace(/^\d+\.\s*/, "").replace(/`/g, "");
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      const el = document.getElementById(t.id);
+      const el = document.getElementById(h.id);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "#" + t.id);
+      history.replaceState(null, "", "#" + h.id);
       closeTocMobile();
     });
     tocNav.appendChild(a);
@@ -173,12 +179,12 @@
   if (idx > 0) {
     const pw = CURRICULUM[idx - 1];
     prev.href = `lecture.html?week=${pw.week}`;
-    prev.innerHTML = `← Week ${pw.week}: ${pw.title}`;
+    prev.innerHTML = `← ${I18N.week(pw.week)}${t(": ", "：")}${I18N.weekText(pw).title}`;
   } else { prev.classList.add("disabled"); prev.textContent = ""; }
   if (idx < weeks.length - 1) {
     const nw = CURRICULUM[idx + 1];
     next.href = `lecture.html?week=${nw.week}`;
-    next.innerHTML = `Week ${nw.week}: ${nw.title} →`;
+    next.innerHTML = `${I18N.week(nw.week)}${t(": ", "：")}${I18N.weekText(nw).title} →`;
   } else { next.classList.add("disabled"); next.textContent = ""; }
 
   // ---- mobile TOC toggle ----
@@ -188,8 +194,8 @@
     tocAside.classList.toggle("open");
   });
 
-  // jump to hash if present
-  if (location.hash) {
+  // return to the same section after a language switch, else jump to the hash if present
+  if (!I18N.restorePosition() && location.hash) {
     const el = document.getElementById(location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView(), 50);
   }

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" font-family="system-ui, sans-serif">
+  <rect width="700" height="350" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Circular queue (capacity 8, one slot kept empty)</text>
+  <path d="M144.5,78.6 A125,125 0 0 1 235.5,78.6 L215.5,129.8 A70,70 0 0 0 164.5,129.8 Z" fill="#0f1320" stroke="#4a5270" stroke-width="1.5"/>
+  <text x="190.0" y="102.0" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold"></text>
+  <text x="190.0" y="59.0" fill="#9aa6c2" font-size="11" text-anchor="middle">0</text>
+  <path d="M240.1,80.5 A125,125 0 0 1 304.5,144.9 L254.1,166.9 A70,70 0 0 0 218.1,130.9 Z" fill="#0f1320" stroke="#4a5270" stroke-width="1.5"/>
+  <text x="259.3" y="130.7" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold"></text>
+  <text x="289.0" y="100.0" fill="#9aa6c2" font-size="11" text-anchor="middle">1</text>
+  <path d="M306.4,149.5 A125,125 0 0 1 306.4,240.5 L255.2,220.5 A70,70 0 0 0 255.2,169.5 Z" fill="#1d3b33" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="288.0" y="200.0" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold">A</text>
+  <text x="330.0" y="199.0" fill="#9aa6c2" font-size="11" text-anchor="middle">2</text>
+  <path d="M304.5,245.1 A125,125 0 0 1 240.1,309.5 L218.1,259.1 A70,70 0 0 0 254.1,223.1 Z" fill="#1d3b33" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="259.3" y="269.3" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold">B</text>
+  <text x="289.0" y="298.0" fill="#9aa6c2" font-size="11" text-anchor="middle">3</text>
+  <path d="M235.5,311.4 A125,125 0 0 1 144.5,311.4 L164.5,260.2 A70,70 0 0 0 215.5,260.2 Z" fill="#1d3b33" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="190.0" y="298.0" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold">C</text>
+  <text x="190.0" y="339.0" fill="#9aa6c2" font-size="11" text-anchor="middle">4</text>
+  <path d="M139.9,309.5 A125,125 0 0 1 75.5,245.1 L125.9,223.1 A70,70 0 0 0 161.9,259.1 Z" fill="#1d3b33" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="120.7" y="269.3" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold">D</text>
+  <text x="91.0" y="298.0" fill="#9aa6c2" font-size="11" text-anchor="middle">5</text>
+  <path d="M73.6,240.5 A125,125 0 0 1 73.6,149.5 L124.8,169.5 A70,70 0 0 0 124.8,220.5 Z" fill="#1d3b33" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="92.0" y="200.0" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold">E</text>
+  <text x="50.0" y="199.0" fill="#9aa6c2" font-size="11" text-anchor="middle">6</text>
+  <path d="M75.5,144.9 A125,125 0 0 1 139.9,80.5 L161.9,130.9 A70,70 0 0 0 125.9,166.9 Z" fill="#0f1320" stroke="#4a5270" stroke-width="1.5"/>
+  <text x="120.7" y="130.7" fill="#e8ecf6" font-size="15" text-anchor="middle" font-weight="bold"></text>
+  <text x="91.0" y="100.0" fill="#9aa6c2" font-size="11" text-anchor="middle">7</text>
+  <line x1="220.0" y1="195.0" x2="249.6" y2="195.0" stroke="#22d3a6" stroke-width="2"/>
+  <polygon points="256.0,195.0 248.0,191.0 248.0,199.0" fill="#22d3a6"/>
+  <text x="208.0" y="199.0" fill="#22d3a6" font-size="11" text-anchor="middle" font-weight="bold">front</text>
+  <line x1="168.8" y1="173.8" x2="147.9" y2="152.9" stroke="#ff8a4c" stroke-width="2"/>
+  <polygon points="143.3,148.3 146.2,156.8 151.8,151.2" fill="#ff8a4c"/>
+  <text x="177.3" y="186.3" fill="#ff8a4c" font-size="11" text-anchor="middle" font-weight="bold">rear</text>
+  <text x="380.0" y="80.0" fill="#ff8a4c" font-size="12" text-anchor="start">enqueue: arr[rear] = v; rear = (rear+1) % cap</text>
+  <text x="380.0" y="102.0" fill="#22d3a6" font-size="12" text-anchor="start">dequeue: front = (front+1) % cap</text>
+  <text x="380.0" y="140.0" fill="#e8ecf6" font-size="13" text-anchor="start" font-weight="bold">empty:  front == rear</text>
+  <text x="380.0" y="162.0" fill="#e8ecf6" font-size="13" text-anchor="start" font-weight="bold">full:   (rear+1) % cap == front</text>
+  <text x="380.0" y="184.0" fill="#e8ecf6" font-size="13" text-anchor="start" font-weight="bold">size:   (rear − front + cap) % cap</text>
+  <text x="380.0" y="222.0" fill="#9aa6c2" font-size="12" text-anchor="start">The empty slot keeps "full" and "empty"</text>
+  <text x="380.0" y="240.0" fill="#9aa6c2" font-size="12" text-anchor="start">distinguishable without a separate count.</text>
+  <text x="380.0" y="270.0" fill="#9aa6c2" font-size="12" text-anchor="start">Indices wrap around instead of shifting</text>
+  <text x="380.0" y="288.0" fill="#9aa6c2" font-size="12" text-anchor="start">elements → every operation is O(1).</text>
+</svg>

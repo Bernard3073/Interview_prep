@@ -7,7 +7,7 @@ const PROBLEMS = [
     "title": "Two Sum",
     "diff": "Easy",
     "pattern": "Arrays / Hashing",
-    "week": 3,
+    "week": 1,
     "statement": "<p>Given an array of integers and a target, return the <b>indices</b> (0-based) of the two numbers that add up to the target. Exactly one solution exists; return the indices in ascending order.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers. Line 3: target.",
     "outputFormat": "The two indices, space-separated, ascending.",
@@ -46,7 +46,7 @@ const PROBLEMS = [
     "title": "Maximum Subarray",
     "diff": "Medium",
     "pattern": "DP / Kadane",
-    "week": 3,
+    "week": 2,
     "statement": "<p>Find the contiguous subarray with the largest sum and return that sum.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers.",
     "outputFormat": "The maximum subarray sum.",
@@ -85,7 +85,7 @@ const PROBLEMS = [
     "title": "Product of Array Except Self",
     "diff": "Medium",
     "pattern": "Arrays / Prefix",
-    "week": 3,
+    "week": 1,
     "statement": "<p>Return an array where each element is the product of all the others, <b>without using division</b>. O(n) time.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers.",
     "outputFormat": "n integers (the answer), space-separated.",
@@ -119,7 +119,7 @@ const PROBLEMS = [
     "title": "Rotate Image",
     "diff": "Medium",
     "pattern": "Matrix",
-    "week": 4,
+    "week": 1,
     "statement": "<p>Rotate an n\u00d7n matrix by 90\u00b0 <b>clockwise</b> and print the result.</p>",
     "inputFormat": "Line 1: n. Next n lines: n integers each.",
     "outputFormat": "The rotated matrix, n lines of n integers.",
@@ -153,7 +153,7 @@ const PROBLEMS = [
     "title": "Spiral Matrix",
     "diff": "Medium",
     "pattern": "Matrix",
-    "week": 4,
+    "week": 1,
     "statement": "<p>Return all elements of the matrix in <b>spiral order</b> (clockwise from top-left).</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
     "outputFormat": "All elements in spiral order, space-separated on one line.",
@@ -187,7 +187,7 @@ const PROBLEMS = [
     "title": "Number of Islands",
     "diff": "Medium",
     "pattern": "Grid BFS/DFS",
-    "week": 5,
+    "week": 2,
     "statement": "<p>Count the islands in a grid of <code>'1'</code> (land) and <code>'0'</code> (water). Cells connect 4-directionally.</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: a string of cols characters ('0'/'1').",
     "outputFormat": "The number of islands.",
@@ -221,7 +221,7 @@ const PROBLEMS = [
     "title": "Path With Minimum Effort",
     "diff": "Medium",
     "pattern": "Grid Dijkstra",
-    "week": 12,
+    "week": 13,
     "statement": "<p>Given a <code>rows x cols</code> grid of integer heights, find a path from the top-left to the bottom-right cell moving <b>4-directionally</b>. A path's <b>effort</b> is the maximum absolute height difference between any two consecutive cells on it. Return the minimum possible effort.</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
     "outputFormat": "The minimum effort (an integer).",
@@ -260,7 +260,7 @@ const PROBLEMS = [
     "title": "Shortest Path in Binary Matrix",
     "diff": "Medium",
     "pattern": "Grid BFS/A*",
-    "week": 12,
+    "week": 13,
     "statement": "<p>In an <code>n x n</code> grid of <code>'0'</code> (clear) and <code>'1'</code> (blocked), find the length of the shortest <b>clear path</b> from the top-left to the bottom-right cell, moving <b>8-directionally</b> between clear cells. Path length is the number of visited cells. Return <code>-1</code> if no path exists.</p>",
     "inputFormat": "Line 1: n. Next n lines: a string of n characters ('0'/'1').",
     "outputFormat": "The shortest clear-path length (number of cells), or -1.",
@@ -299,7 +299,7 @@ const PROBLEMS = [
     "title": "Image Smoother",
     "diff": "Easy",
     "pattern": "Matrix / Convolution",
-    "week": 5,
+    "week": 6,
     "statement": "<p>For each cell output the floor of the average of itself and its (up to 8) neighbors \u2014 a 3\u00d73 box filter.</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
     "outputFormat": "The smoothed matrix, rows lines of cols integers.",
@@ -333,7 +333,7 @@ const PROBLEMS = [
     "title": "K Closest Points to Origin",
     "diff": "Medium",
     "pattern": "Heap / Sorting",
-    "week": 6,
+    "week": 7,
     "statement": "<p>Return the k points closest to the origin (Euclidean). Break ties by x then y so the answer is deterministic; print sorted by (distance, x, y).</p>",
     "inputFormat": "Line 1: n. Next n lines: x y. Last line: k.",
     "outputFormat": "k lines, each 'x y', ordered by distance then x then y.",
@@ -367,7 +367,7 @@ const PROBLEMS = [
     "title": "Max Points on a Line",
     "diff": "Hard",
     "pattern": "Geometry",
-    "week": 6,
+    "week": 7,
     "statement": "<p>Given n points on a plane, return the maximum number of points that lie on the same straight line.</p>",
     "inputFormat": "Line 1: n. Next n lines: x y.",
     "outputFormat": "The maximum number of collinear points.",
@@ -406,7 +406,7 @@ const PROBLEMS = [
     "title": "Moving Average from Data Stream",
     "diff": "Easy",
     "pattern": "Stream / Sliding Window",
-    "week": 7,
+    "week": 8,
     "statement": "<p>Maintain a moving average over a sliding window of the given size. For each incoming value, print the current average (5 decimals).</p>",
     "inputFormat": "Line 1: window size. Line 2: m (count). Line 3: m integers (the stream).",
     "outputFormat": "m lines, each the moving average formatted to 5 decimals.",
@@ -440,7 +440,7 @@ const PROBLEMS = [
     "title": "Sliding Window Maximum",
     "diff": "Hard",
     "pattern": "Monotonic Deque",
-    "week": 7,
+    "week": 8,
     "statement": "<p>Given an array and window size k, output the maximum of each contiguous window.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers. Line 3: k.",
     "outputFormat": "The window maxima, space-separated.",
@@ -474,7 +474,7 @@ const PROBLEMS = [
     "title": "Course Schedule",
     "diff": "Medium",
     "pattern": "Graph / Topo Sort",
-    "week": 8,
+    "week": 2,
     "statement": "<p>There are numCourses courses. Each edge 'a b' means course a depends on course b. Determine if all courses can be finished (no cycle).</p>",
     "inputFormat": "Line 1: numCourses. Line 2: e (edges). Next e lines: a b.",
     "outputFormat": "'true' or 'false'.",
@@ -508,7 +508,7 @@ const PROBLEMS = [
     "title": "Network Delay Time",
     "diff": "Medium",
     "pattern": "Dijkstra",
-    "week": 8,
+    "week": 9,
     "statement": "<p>A signal starts at node k in a network of n nodes (1-indexed). Each directed edge 'u v w' has travel time w. Return the time for all nodes to receive the signal, or -1 if impossible.</p>",
     "inputFormat": "Line 1: n m k. Next m lines: u v w.",
     "outputFormat": "The delay time, or -1.",
@@ -542,7 +542,7 @@ const PROBLEMS = [
     "title": "Maximal Square",
     "diff": "Medium",
     "pattern": "DP / Grid",
-    "week": 9,
+    "week": 10,
     "statement": "<p>In a binary grid, find the largest square containing only 1s and return its <b>area</b>.</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: a string of cols characters ('0'/'1').",
     "outputFormat": "The area of the largest all-ones square.",
@@ -576,7 +576,7 @@ const PROBLEMS = [
     "title": "Word Ladder",
     "diff": "Hard",
     "pattern": "BFS",
-    "week": 9,
+    "week": 10,
     "statement": "<p>Return the number of words in the shortest transformation sequence from beginWord to endWord, changing one letter at a time, where each intermediate word must be in the word list. Return 0 if impossible. (Length counts both endpoints.)</p>",
     "inputFormat": "Line 1: beginWord. Line 2: endWord. Line 3: count. Next count lines: the word list.",
     "outputFormat": "The length of the shortest sequence, or 0.",
@@ -610,7 +610,7 @@ const PROBLEMS = [
     "title": "Merge Intervals",
     "diff": "Medium",
     "pattern": "Intervals",
-    "week": 10,
+    "week": 2,
     "statement": "<p>Merge all overlapping intervals and print them sorted by start.</p>",
     "inputFormat": "Line 1: n. Next n lines: start end.",
     "outputFormat": "The merged intervals, one 'start end' per line, sorted by start.",
@@ -644,7 +644,7 @@ const PROBLEMS = [
     "title": "Set Matrix Zeroes",
     "diff": "Medium",
     "pattern": "Matrix",
-    "week": 4,
+    "week": 1,
     "statement": "<p>If an element is 0, set its entire row and column to 0 \u2014 and print the result. (Classic follow-up: do it in O(1) extra space.)</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
     "outputFormat": "The modified matrix, rows lines of cols integers.",
@@ -678,7 +678,7 @@ const PROBLEMS = [
     "title": "Pacific Atlantic Water Flow",
     "diff": "Medium",
     "pattern": "Grid DFS/BFS",
-    "week": 5,
+    "week": 2,
     "statement": "<p>Water flows from a cell to a 4-neighbor with height <b>less than or equal</b> to it. The Pacific touches the top and left edges; the Atlantic touches the bottom and right edges. Print all cells from which water can reach <b>both</b> oceans.</p>",
     "inputFormat": "Line 1: m n. Next m lines: n integers (heights).",
     "outputFormat": "Each qualifying cell as 'row col' (0-indexed), one per line, sorted by row then col.",
@@ -712,7 +712,7 @@ const PROBLEMS = [
     "title": "Find K Closest Elements",
     "diff": "Medium",
     "pattern": "Binary Search",
-    "week": 6,
+    "week": 20,
     "statement": "<p>Given a <b>sorted</b> array, return the k elements closest to x, in ascending order. Closeness is |a-x|; ties prefer the smaller value.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers (ascending). Line 3: k x.",
     "outputFormat": "The k closest elements, ascending, space-separated.",
@@ -746,7 +746,7 @@ const PROBLEMS = [
     "title": "Find Median from Data Stream",
     "diff": "Hard",
     "pattern": "Two Heaps",
-    "week": 7,
+    "week": 1,
     "statement": "<p>Process a stream of operations. <code>add x</code> inserts a number; <code>median</code> queries the current median. For each <code>median</code>, print the median formatted to <b>one decimal</b> (e.g. <code>2.0</code>, <code>2.5</code>).</p>",
     "inputFormat": "Line 1: q (operations). Next q lines: 'add x' or 'median'.",
     "outputFormat": "One line per 'median' query: the median to 1 decimal.",
@@ -780,7 +780,7 @@ const PROBLEMS = [
     "title": "Graph Valid Tree",
     "diff": "Medium",
     "pattern": "Union-Find",
-    "week": 8,
+    "week": 2,
     "statement": "<p>Given n nodes (0..n-1) and an undirected edge list, decide whether the graph forms a <b>valid tree</b> (fully connected and acyclic).</p>",
     "inputFormat": "Line 1: n m. Next m lines: u v.",
     "outputFormat": "'true' or 'false'.",
@@ -814,7 +814,7 @@ const PROBLEMS = [
     "title": "LRU Cache",
     "diff": "Medium",
     "pattern": "Design / Hash + List",
-    "week": 9,
+    "week": 1,
     "statement": "<p>Implement an LRU cache with the given capacity. <code>put k v</code> inserts/updates; <code>get k</code> returns the value or -1 and marks it most-recently-used. Evict the least-recently-used item when over capacity. Print the result of every <code>get</code>.</p>",
     "inputFormat": "Line 1: capacity. Line 2: q. Next q lines: 'put k v' or 'get k'.",
     "outputFormat": "One line per 'get': the value, or -1.",
@@ -848,7 +848,7 @@ const PROBLEMS = [
     "title": "Design Circular Queue",
     "diff": "Medium",
     "pattern": "Design / Ring Buffer",
-    "week": 10,
+    "week": 11,
     "statement": "<p>Implement a circular queue of capacity k. Operations: <code>enQueue x</code>, <code>deQueue</code>, <code>Front</code>, <code>Rear</code>, <code>isEmpty</code>, <code>isFull</code>. enQueue/deQueue print <code>true</code>/<code>false</code>; Front/Rear print the value or -1; isEmpty/isFull print <code>true</code>/<code>false</code>. Print the result of every operation.</p>",
     "inputFormat": "Line 1: k (capacity). Line 2: q. Next q lines: an operation (with an arg for enQueue).",
     "outputFormat": "One line per operation: its return value.",
@@ -882,7 +882,7 @@ const PROBLEMS = [
     "title": "Time-Based Key-Value Store",
     "diff": "Medium",
     "pattern": "Design / Binary Search",
-    "week": 10,
+    "week": 11,
     "statement": "<p>Implement a store where <code>set key value ts</code> stores a value at timestamp ts (timestamps strictly increase per key), and <code>get key ts</code> returns the value with the largest timestamp \u2264 ts, or an empty string if none. Print every <code>get</code> result.</p>",
     "inputFormat": "Line 1: q. Next q lines: 'set key value ts' or 'get key ts'. (key/value are single tokens.)",
     "outputFormat": "One line per 'get': the value, or an empty line if none.",
@@ -916,7 +916,7 @@ const PROBLEMS = [
     "title": "Least-Squares Line Fit",
     "diff": "Easy",
     "pattern": "Linear Algebra",
-    "week": 3,
+    "week": 4,
     "statement": "<p>Fit the best line <code>y = m\u00b7x + b</code> to noisy points by ordinary least squares (closed-form normal equations). Print the slope and intercept.</p>",
     "inputFormat": "Line 1: n. Next n lines: x y (floats).",
     "outputFormat": "'m b' (slope, intercept) to ~4 decimals.",
@@ -950,7 +950,7 @@ const PROBLEMS = [
     "title": "Covariance & Mahalanobis Distance",
     "diff": "Medium",
     "pattern": "Probability",
-    "week": 3,
+    "week": 4,
     "statement": "<p>From a set of 2D points compute the (sample, divided by n-1) covariance matrix, then the Mahalanobis distance of a query point to the mean.</p>",
     "inputFormat": "Line 1: n. Next n lines: x y. Last line: qx qy (the query point).",
     "outputFormat": "Line 1: covariance 'c00 c01 c10 c11'. Line 2: Mahalanobis distance.",
@@ -984,7 +984,7 @@ const PROBLEMS = [
     "title": "Rotate a Vector by a Quaternion",
     "diff": "Easy",
     "pattern": "3D Geometry",
-    "week": 4,
+    "week": 5,
     "statement": "<p>Given a (possibly unnormalized) quaternion [w x y z] and a 3D vector, return the rotated vector. Normalize the quaternion first.</p>",
     "inputFormat": "Line 1: w x y z. Line 2: vx vy vz.",
     "outputFormat": "The rotated vector 'rx ry rz'.",
@@ -1018,7 +1018,7 @@ const PROBLEMS = [
     "title": "Compose SE(3) and Transform a Point",
     "diff": "Medium",
     "pattern": "3D Geometry",
-    "week": 4,
+    "week": 5,
     "statement": "<p>Given two rigid transforms T1=(R1,t1) and T2=(R2,t2) (rotations are 3\u00d73 row-major), apply the composition <code>T1 \u2218 T2</code> to a point p, i.e. compute <code>R1\u00b7(R2\u00b7p + t2) + t1</code>.</p>",
     "inputFormat": "Line 1: R1 (9 numbers, row-major). Line 2: t1 (3). Line 3: R2 (9). Line 4: t2 (3). Line 5: p (3).",
     "outputFormat": "The transformed point 'x y z'.",
@@ -1052,7 +1052,7 @@ const PROBLEMS = [
     "title": "2D Cross-Correlation",
     "diff": "Easy",
     "pattern": "Image Processing",
-    "week": 5,
+    "week": 6,
     "statement": "<p>Apply a 3\u00d73 kernel to an image by <b>cross-correlation</b> (slide the kernel as-is, no flip) with zero padding. Output the result (same size). Integer arithmetic \u2014 e.g. feed a Sobel kernel to get edges.</p>",
     "inputFormat": "Line 1: H W. Next H lines: W integers (image). Next 3 lines: 3 integers each (kernel).",
     "outputFormat": "The H\u00d7W result, integers.",
@@ -1086,7 +1086,7 @@ const PROBLEMS = [
     "title": "Project a 3D Point to a Pixel",
     "diff": "Easy",
     "pattern": "Camera Model",
-    "week": 5,
+    "week": 6,
     "statement": "<p>Project a world point to pixel coordinates with the pinhole model: transform to the camera frame with (R,t), then apply intrinsics. <code>u = fx\u00b7X/Z + cx</code>, <code>v = fy\u00b7Y/Z + cy</code>.</p>",
     "inputFormat": "Line 1: fx fy cx cy. Line 2: R (9, row-major). Line 3: t (3). Line 4: world point (3).",
     "outputFormat": "The pixel 'u v'.",
@@ -1120,7 +1120,7 @@ const PROBLEMS = [
     "title": "RANSAC Line \u2014 Max Inliers",
     "diff": "Medium",
     "pattern": "Robust Fitting",
-    "week": 6,
+    "week": 7,
     "statement": "<p>Find the line (through some pair of the given points) that has the most inliers, where a point is an inlier if its perpendicular distance to the line is \u2264 threshold. Print the maximum inlier count. (Deterministic version of RANSAC's scoring \u2014 try every pair.)</p>",
     "inputFormat": "Line 1: n. Next n lines: x y. Last line: threshold (float).",
     "outputFormat": "The maximum number of inliers (an integer).",
@@ -1154,7 +1154,7 @@ const PROBLEMS = [
     "title": "2D Rigid Point-Set Alignment (Kabsch)",
     "diff": "Medium",
     "pattern": "Registration",
-    "week": 6,
+    "week": 7,
     "statement": "<p>Given corresponding 2D point pairs (a_i \u2194 b_i), find the rotation \u03b8 and translation (tx,ty) that best maps A onto B in the least-squares sense (closed-form 2D Kabsch). Print \u03b8 (radians), tx, ty.</p>",
     "inputFormat": "Line 1: n. Next n lines: ax ay bx by.",
     "outputFormat": "'theta tx ty' (theta in radians).",
@@ -1188,7 +1188,7 @@ const PROBLEMS = [
     "title": "1D Kalman Filter (scalar)",
     "diff": "Medium",
     "pattern": "State Estimation",
-    "week": 7,
+    "week": 8,
     "statement": "<p>Filter a noisy 1D signal with a scalar (random-walk) Kalman filter. Use <b>x\u2080 = 0, P\u2080 = 1</b>; per step: predict <code>P += q</code>; update <code>K = P/(P+r)</code>, <code>x += K\u00b7(z\u2212x)</code>, <code>P = (1\u2212K)\u00b7P</code>. Print the estimate after each measurement.</p>",
     "inputFormat": "Line 1: q r (process var, measurement var). Line 2: n. Line 3: n measurements.",
     "outputFormat": "n lines: the filtered estimate after each measurement.",
@@ -1222,7 +1222,7 @@ const PROBLEMS = [
     "title": "Inverse-Variance Sensor Fusion",
     "diff": "Easy",
     "pattern": "Sensor Fusion",
-    "week": 7,
+    "week": 8,
     "statement": "<p>Fuse N independent Gaussian measurements of the same quantity into one estimate by inverse-variance weighting: <code>1/\u03c3\u00b2 = \u03a3 1/\u03c3\u1d62\u00b2</code>, <code>\u03bc = (\u03a3 \u03bc\u1d62/\u03c3\u1d62\u00b2)\u00b7\u03c3\u00b2</code>. Print the fused mean and variance.</p>",
     "inputFormat": "Line 1: n. Next n lines: mean variance.",
     "outputFormat": "'mean variance' (fused).",
@@ -1256,7 +1256,7 @@ const PROBLEMS = [
     "title": "ICP \u2014 One Iteration (2D)",
     "diff": "Hard",
     "pattern": "SLAM / Registration",
-    "week": 8,
+    "week": 9,
     "statement": "<p>Perform one ICP iteration: for each source point find its nearest target point (Euclidean; ties \u2192 smallest index), then solve the best rigid transform over those correspondences (2D Kabsch). Print \u03b8, tx, ty.</p>",
     "inputFormat": "Line 1: ns. Next ns lines: x y (source). Then nt. Next nt lines: x y (target).",
     "outputFormat": "'theta tx ty' for the one-step alignment.",
@@ -1290,7 +1290,7 @@ const PROBLEMS = [
     "title": "1D Pose-Graph Optimization",
     "diff": "Hard",
     "pattern": "SLAM / Optimization",
-    "week": 8,
+    "week": 9,
     "statement": "<p>Optimize 1D poses given relative measurements. Each edge (i, j, d, w) says x_j \u2212 x_i \u2248 d with weight w. Minimize \u03a3 w\u00b7((x_j\u2212x_i)\u2212d)\u00b2 with the anchor pose fixed to 0. Print the optimized poses x\u2080\u2026x\u208d\u2099\u208b\u2081\u208e.</p>",
     "inputFormat": "Line 1: n m anchor. Next m lines: i j d w (the edges).",
     "outputFormat": "n optimized poses, space-separated.",
@@ -1324,7 +1324,7 @@ const PROBLEMS = [
     "title": "IoU + Non-Max Suppression",
     "diff": "Medium",
     "pattern": "Detection",
-    "week": 9,
+    "week": 10,
     "statement": "<p>Run greedy NMS on detection boxes. Sort by score descending (ties \u2192 smaller index); repeatedly keep the top box and suppress any remaining box whose IoU with it exceeds the threshold. Print the kept indices in the order kept.</p>",
     "inputFormat": "Line 1: n. Next n lines: x1 y1 x2 y2 score. Last line: iou_threshold.",
     "outputFormat": "The kept original indices, space-separated, in NMS order.",
@@ -1358,7 +1358,7 @@ const PROBLEMS = [
     "title": "Average Precision (detection)",
     "diff": "Hard",
     "pattern": "Detection Metrics",
-    "week": 9,
+    "week": 10,
     "statement": "<p>Compute Average Precision for one class. Match detections (high score first) to ground-truth boxes by IoU \u2265 threshold (each GT once); build the precision\u2013recall curve and return the all-points AP (area under the monotonic-interpolated curve).</p>",
     "inputFormat": "Line 1: nd ng. Next nd lines: x1 y1 x2 y2 score. Next ng lines: x1 y1 x2 y2. Last line: iou_threshold.",
     "outputFormat": "The AP value.",
@@ -1392,7 +1392,7 @@ const PROBLEMS = [
     "title": "Sensor Ring Buffer",
     "diff": "Easy",
     "pattern": "Systems / Design",
-    "week": 10,
+    "week": 11,
     "statement": "<p>Implement a fixed-capacity ring buffer for sensor messages. <code>push x</code> appends (dropping the oldest when full); <code>latest</code> prints the most recent value (or <code>empty</code>); <code>size</code> prints the current count.</p>",
     "inputFormat": "Line 1: capacity. Line 2: q. Next q lines: 'push x', 'latest', or 'size'.",
     "outputFormat": "One line per 'latest' / 'size' query.",
@@ -1426,7 +1426,7 @@ const PROBLEMS = [
     "title": "Nearest-Timestamp Sensor Sync",
     "diff": "Medium",
     "pattern": "Systems / Sync",
-    "week": 10,
+    "week": 11,
     "statement": "<p>Two sensors publish timestamps (ascending). For each timestamp in stream A, find the nearest timestamp in stream B; if it's within max_dt, output the matched pair of indices. Use an O(n+m) two-pointer sweep.</p>",
     "inputFormat": "Line 1: na. Line 2: na floats (A). Line 3: nb. Line 4: nb floats (B). Line 5: max_dt.",
     "outputFormat": "One 'i j' per matched A index (0-based), in A order.",
@@ -1460,7 +1460,7 @@ const PROBLEMS = [
     "title": "Real-Time Frame Ingest Buffer",
     "diff": "Medium",
     "pattern": "Systems / Real-Time",
-    "week": 11,
+    "week": 12,
     "statement": "<p>On a drone, a camera callback ingests frames at 30&nbsp;Hz while a slower perception model consumes them asynchronously. Implement the <b>fixed-capacity ring buffer</b> between them: bounded memory (no growth in flight) with a <b>keep-latest</b> policy \u2014 when full, a <code>push</code> drops the <i>oldest</i> frame so the freshest data survives and latency stays bounded.</p><p>Support: <code>push x</code> (ingest frame id x; if full, drop the oldest and count it), <code>pop</code> (consumer takes the oldest buffered frame \u2014 print its id or <code>none</code>), <code>latest</code> (newest buffered id or <code>none</code>), <code>dropped</code> (how many were dropped on overflow), <code>size</code> (current count).</p>",
     "inputFormat": "Line 1: capacity. Line 2: q. Next q lines: 'push x', 'pop', 'latest', 'dropped', or 'size'.",
     "outputFormat": "One line per pop / latest / dropped / size query.",
@@ -1494,7 +1494,7 @@ const PROBLEMS = [
     "title": "Lift-Splat BEV Pooling",
     "diff": "Medium",
     "pattern": "BEV / 3D Perception",
-    "week": 14,
+    "week": 15,
     "statement": "<p>The \u201csplat\u201d step of Lift-Splat-Shoot: scatter lifted 3D points into a top-down BEV grid by <strong>sum-pooling</strong> their features. The grid spans <code>[x_min,x_max) x [y_min,y_max)</code> in cells of side <code>cell</code> (so <code>W=(x_max-x_min)/cell</code> columns, <code>H=(y_max-y_min)/cell</code> rows). Point (x,y) lands in column <code>floor((x-x_min)/cell)</code>, row <code>floor((y-y_min)/cell)</code>; add its feature to that cell. Drop points outside the grid.</p>",
     "inputFormat": "Line 1: x_min x_max y_min y_max cell. Line 2: n. Next n lines: x y f.",
     "outputFormat": "H rows (row 0 = lowest y first), each W summed features formatted to one decimal, space-separated.",
@@ -1528,7 +1528,7 @@ const PROBLEMS = [
     "title": "Project 3D Points to Camera",
     "diff": "Medium",
     "pattern": "BEV / 3D Perception",
-    "week": 14,
+    "week": 15,
     "statement": "<p>The backward-projection core of BEVFormer/DETR3D: sample image features by projecting 3D reference points into a camera. Given a 3x4 projection matrix <code>P</code> (row-major), compute <code>h = P*[X,Y,Z,1]</code>. The point is <strong>visible</strong> only if its camera depth <code>h[2] &gt; 0</code> and the pixel <code>(u,v) = (h[0]/h[2], h[1]/h[2])</code> lies inside the image (<code>0 &lt;= u &lt; W</code>, <code>0 &lt;= v &lt; H</code>). Print the visible points in input order.</p>",
     "inputFormat": "Line 1: W H. Line 2: 12 floats = P row-major (3 rows of 4). Line 3: n. Next n lines: X Y Z.",
     "outputFormat": "For each visible point: '<index> <u> <v>' with u,v to two decimals, one per line.",
@@ -1694,7 +1694,7 @@ const PROBLEMS = [
     "title": "Course Schedule II",
     "diff": "Medium",
     "pattern": "DFS / Topological Sort",
-    "week": 2,
+    "week": 9,
     "statement": "<p>There are <code>n</code> courses (0..n-1). Each prerequisite pair <code>a b</code> means course <code>b</code> must be taken before course <code>a</code>. Return a valid order to finish all courses; if several exist, return the <b>lexicographically smallest</b> (always take the available course with the smallest index next). Print <code>-1</code> if it is impossible (a cycle).</p>",
     "inputFormat": "Line 1: n m (courses, number of prerequisite pairs). Next m lines: 'a b' (take b before a).",
     "outputFormat": "The order on one line (space-separated), or -1.",
@@ -1782,7 +1782,7 @@ const PROBLEMS = [
     "title": "Merge k Sorted Lists",
     "diff": "Hard",
     "pattern": "Divide & Conquer / Heap",
-    "week": 2,
+    "week": 1,
     "statement": "<p>Merge <code>k</code> ascending-sorted lists into one ascending-sorted sequence. Print the merged values on one line; print nothing if every list is empty.</p>",
     "inputFormat": "Line 1: k. Next k lines: 'L v1 v2 ... vL' (length then L sorted integers).",
     "outputFormat": "The merged sorted values, space-separated on one line.",
@@ -1909,7 +1909,7 @@ const PROBLEMS = [
     "title": "Top K Frequent Elements",
     "diff": "Medium",
     "pattern": "Heap / Top-K",
-    "week": 2,
+    "week": 1,
     "statement": "<p>Given an integer array and <code>k</code>, return the <code>k</code> most frequent values. Break frequency ties by the <b>smaller value</b> first, and print the result in order of <b>decreasing frequency</b>, then increasing value.</p>",
     "inputFormat": "Line 1: n k. Line 2: n integers.",
     "outputFormat": "The k values, space-separated on one line.",
@@ -2031,7 +2031,7 @@ const PROBLEMS = [
     "title": "All Nodes Distance K in Binary Tree",
     "diff": "Medium",
     "pattern": "Tree / BFS",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given the root of a binary tree (values are unique), a <code>target</code> value, and an integer <code>k</code>, return all node values that are distance <code>k</code> from the target node, in <b>ascending order</b>.</p>",
     "inputFormat": "Line 1: level-order tree, space-separated, 'null' for missing. Line 2: target value. Line 3: k.",
     "outputFormat": "The values at distance k, ascending and space-separated (blank line if none).",
@@ -2070,7 +2070,7 @@ const PROBLEMS = [
     "title": "Diameter of Binary Tree",
     "diff": "Easy",
     "pattern": "Tree / DFS",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Return the length of the <b>diameter</b> of a binary tree: the number of edges on the longest path between any two nodes (it need not pass through the root).</p>",
     "inputFormat": "Line 1: level-order tree, space-separated, 'null' for missing.",
     "outputFormat": "The diameter (edge count).",
@@ -2109,7 +2109,7 @@ const PROBLEMS = [
     "title": "Combination Sum",
     "diff": "Medium",
     "pattern": "Backtracking",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given distinct positive integers and a target, return every combination (each number may be reused unlimited times) that sums to the target. Print each combination in non-decreasing order, one per line, with combinations sorted lexicographically.</p>",
     "inputFormat": "Line 1: n. Line 2: n distinct integers. Line 3: target.",
     "outputFormat": "Each combination on its own line, numbers ascending, combinations sorted (blank if none).",
@@ -2148,7 +2148,7 @@ const PROBLEMS = [
     "title": "Insert Delete GetRandom O(1) - Duplicates Allowed",
     "diff": "Hard",
     "pattern": "Hash Table / Design",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Design a multiset supporting O(1) <code>insert</code>, <code>remove</code>, and membership counts. <i>Adapted for deterministic judging:</i> the random draw is replaced by a <code>count</code> query, so only the O(1) bookkeeping is tested.</p><p>Process each op: <code>insert x</code> prints 1 if x was newly added (absent before) else 0, and always inserts one copy; <code>remove x</code> prints 1 if a copy was present (and removes one) else 0; <code>count x</code> prints x's current multiplicity.</p>",
     "inputFormat": "Line 1: q. Next q lines: 'insert x', 'remove x', or 'count x'.",
     "outputFormat": "One line per op (the value described above).",
@@ -2182,7 +2182,7 @@ const PROBLEMS = [
     "title": "Check if One String Swap Can Make Strings Equal",
     "diff": "Easy",
     "pattern": "Hash Table / String",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Two equal-length strings. Return <code>true</code> if you can make them equal with <b>at most one</b> swap of two characters within a single string, else <code>false</code>.</p>",
     "inputFormat": "Line 1: s1. Line 2: s2.",
     "outputFormat": "'true' or 'false'.",
@@ -2221,7 +2221,7 @@ const PROBLEMS = [
     "title": "Unique Paths II",
     "diff": "Medium",
     "pattern": "Dynamic Programming",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Count paths from the top-left to the bottom-right of a grid, moving only <b>right</b> or <b>down</b>. Cells marked <code>1</code> are obstacles and cannot be entered.</p>",
     "inputFormat": "Line 1: rows cols. Next rows lines: cols integers (0 = open, 1 = obstacle).",
     "outputFormat": "The number of unique paths.",
@@ -2260,7 +2260,7 @@ const PROBLEMS = [
     "title": "Nested List Weight Sum II",
     "diff": "Medium",
     "pattern": "DFS / Stack",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Each integer in a nested list has a weight based on its depth, but <b>reversed</b>: leaf-level integers weigh the least. Weight = <code>maxDepth - depth + 1</code>. Return the sum of each integer times its weight.</p>",
     "inputFormat": "Line 1: a nested list in JSON bracket notation, e.g. [1,[4,[6]]].",
     "outputFormat": "The weighted sum.",
@@ -2299,7 +2299,7 @@ const PROBLEMS = [
     "title": "String Compression",
     "diff": "Medium",
     "pattern": "Two Pointers / String",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Run-length compress a string: each maximal run of a repeated character becomes the character followed by the run length (length omitted when it is 1). Print the compressed string. E.g. <code>aabbbcccc</code> &rarr; <code>a2b3c4</code>.</p>",
     "inputFormat": "Line 1: the string (no spaces).",
     "outputFormat": "The compressed string.",
@@ -2338,7 +2338,7 @@ const PROBLEMS = [
     "title": "Minimum Absolute Difference",
     "diff": "Easy",
     "pattern": "Array / Sorting",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given an array of distinct integers, find every pair (a, b) with a &lt; b whose absolute difference equals the <b>minimum</b> absolute difference of any pair. Print pairs in ascending order of the smaller element.</p>",
     "inputFormat": "Line 1: n. Line 2: n distinct integers.",
     "outputFormat": "Each qualifying pair 'a b' on its own line, ascending.",
@@ -2372,7 +2372,7 @@ const PROBLEMS = [
     "title": "Search Insert Position",
     "diff": "Easy",
     "pattern": "Binary Search",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given a sorted array of distinct integers and a target, return the index where it is found, or the index where it would be inserted to keep the array sorted. O(log n).</p>",
     "inputFormat": "Line 1: n. Line 2: n sorted distinct integers. Line 3: target.",
     "outputFormat": "The index (0-based).",
@@ -2411,7 +2411,7 @@ const PROBLEMS = [
     "title": "Design Snake Game",
     "diff": "Medium",
     "pattern": "Array / Queue / Design",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Simulate the Snake game on a <code>width x height</code> board. The snake starts length 1 at cell (0,0). Food appears at given cells <b>in order</b>; eating one grows the snake and scores a point. Moving into a wall or into the snake's own body ends the game. Print the score after each move; on game over print <code>-1</code> and stop.</p>",
     "inputFormat": "Line 1: width height. Line 2: F. Next F lines: 'r c' food cells (in order). Next line: M. Next M lines: a move (U/D/L/R).",
     "outputFormat": "Score after each move, space-separated; ends with -1 if the game is lost.",
@@ -2445,7 +2445,7 @@ const PROBLEMS = [
     "title": "Reorganize String",
     "diff": "Medium",
     "pattern": "Greedy / Heap",
-    "week": 18,
+    "week": 19,
     "statement": "<p><i>Adapted for deterministic judging:</i> report whether the string <b>can</b> be rearranged so that no two adjacent characters are the same. (The construction is the natural follow-up; feasibility is the key insight: it is possible iff the most frequent character appears at most &lceil;n/2&rceil; times.)</p>",
     "inputFormat": "Line 1: the string.",
     "outputFormat": "'true' if a valid rearrangement exists, else 'false'.",
@@ -2484,7 +2484,7 @@ const PROBLEMS = [
     "title": "Construct String With Repeat Limit",
     "diff": "Medium",
     "pattern": "Greedy / Heap",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Using all the characters of <code>s</code>, build the <b>lexicographically largest</b> string in which no character is used more than <code>repeatLimit</code> times in a row.</p>",
     "inputFormat": "Line 1: s. Line 2: repeatLimit.",
     "outputFormat": "The lexicographically largest valid string.",
@@ -2523,7 +2523,7 @@ const PROBLEMS = [
     "title": "Koko Eating Bananas",
     "diff": "Medium",
     "pattern": "Binary Search",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Koko eats at <code>k</code> bananas/hour, finishing at most one pile per hour. Given the piles and <code>h</code> total hours, return the <b>minimum</b> integer speed <code>k</code> that finishes every pile within h hours.</p>",
     "inputFormat": "Line 1: n. Line 2: n integers (pile sizes). Line 3: h.",
     "outputFormat": "The minimum eating speed k.",
@@ -2562,7 +2562,7 @@ const PROBLEMS = [
     "title": "The kth Factor of n",
     "diff": "Medium",
     "pattern": "Math / Number Theory",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Return the <code>k</code>-th smallest positive integer that divides <code>n</code>, or <code>-1</code> if n has fewer than k divisors.</p>",
     "inputFormat": "Line 1: n k.",
     "outputFormat": "The kth factor of n, or -1.",
@@ -2601,7 +2601,7 @@ const PROBLEMS = [
     "title": "Fraction to Recurring Decimal",
     "diff": "Medium",
     "pattern": "Hash Table / Math",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given the numerator and denominator of a fraction, return the value as a string. If the fractional part repeats, enclose the repeating block in parentheses. E.g. <code>4/333</code> &rarr; <code>0.(012)</code>.</p>",
     "inputFormat": "Line 1: numerator denominator.",
     "outputFormat": "The decimal string.",
@@ -2640,7 +2640,7 @@ const PROBLEMS = [
     "title": "Kth Smallest Element in a Sorted Matrix",
     "diff": "Medium",
     "pattern": "Binary Search / Heap",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Given an <code>n x n</code> matrix whose rows and columns are each sorted ascending, return the <code>k</code>-th smallest element (in overall sorted order, counting duplicates).</p>",
     "inputFormat": "Line 1: n. Next n lines: n integers each. Last line: k.",
     "outputFormat": "The kth smallest element.",
@@ -2679,7 +2679,7 @@ const PROBLEMS = [
     "title": "Rank Teams by Votes",
     "diff": "Medium",
     "pattern": "Array / Hash Table / Sorting",
-    "week": 18,
+    "week": 19,
     "statement": "<p>Each voter ranks all teams (letters) in order of preference. Rank the teams by number of first-place votes, breaking ties by second-place votes, and so on; if still tied, order alphabetically. Return the final ranking.</p>",
     "inputFormat": "Line 1: V (number of votes). Next V lines: a ranking string (a permutation of the team letters).",
     "outputFormat": "The final team ranking as a string.",
@@ -2991,7 +2991,7 @@ const PROBLEMS = [
     "title": "Meeting Rooms II",
     "diff": "Medium",
     "pattern": "Heap / Sweep",
-    "week": 20,
+    "week": 2,
     "statement": "<p>Given meeting intervals, return the minimum number of conference rooms required so no two overlapping meetings share a room. A meeting ending at time t frees the room for one starting at t.</p>",
     "inputFormat": "Line 1: n. Next n lines: start end.",
     "outputFormat": "The minimum number of rooms.",
@@ -3735,6 +3735,2684 @@ const PROBLEMS = [
     "starter": {
       "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    q = int(data[0])\n    # TODO: main stack + parallel stack of running minimums\n\nmain()\n",
       "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    // TODO: stack of values + parallel stack of running minimums\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "diff": "Easy",
+    "pattern": "Arrays / Hashing",
+    "week": 1,
+    "statement": "<p>Decide whether any value appears at least twice. The whole point is the <b>hash set</b>: trade O(n) memory for O(n) time instead of the O(n log n) sort or the O(n&sup2;) double loop. Add as you scan and stop the moment a value is already present.</p>",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "'true' if any value repeats, else 'false'.",
+    "tests": [
+      {
+        "input": "4\n1 2 3 1\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "10\n1 1 1 3 3 4 3 2 4 2\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "1\n5\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "3\n-1 0 -1\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: scan with a set; print 'true' on the first repeat\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: unordered_set; print \"true\" on the first repeat\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "best-time-buy-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "diff": "Easy",
+    "pattern": "Arrays / Greedy",
+    "week": 2,
+    "statement": "<p>One buy and one later sell \u2014 return the maximum profit, or 0 if no profitable trade exists. The reflex: keep the <b>minimum price seen so far</b> and, at every day, ask what selling today would earn. One pass, O(1) memory; no need to look ahead.</p>",
+    "inputFormat": "Line 1: n. Line 2: n prices.",
+    "outputFormat": "The maximum profit (0 if none).",
+    "tests": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "expected": "5\n",
+        "sample": true
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "1\n3\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "5\n2 4 1 7 0\n",
+        "expected": "6\n",
+        "sample": false
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "expected": "0\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    prices = list(map(int, data[1:1+n]))\n    # TODO: track the running minimum price and the best profit\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> p(n);\n    for (auto& x : p) cin >> x;\n    // TODO: track the running minimum price and the best profit\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "diff": "Medium",
+    "pattern": "DP / Kadane",
+    "week": 2,
+    "statement": "<p>Return the largest product of a contiguous subarray. Kadane's sum trick breaks here: a negative number flips a big negative into a big positive, so you must carry <b>both</b> the running maximum and the running minimum and swap roles as you go. Zeros reset both.</p>",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "The maximum product.",
+    "tests": [
+      {
+        "input": "4\n2 3 -2 4\n",
+        "expected": "6\n",
+        "sample": true
+      },
+      {
+        "input": "3\n-2 0 -1\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "5\n-2 3 -4 1 2\n",
+        "expected": "48\n",
+        "sample": false
+      },
+      {
+        "input": "1\n-5\n",
+        "expected": "-5\n",
+        "sample": false
+      },
+      {
+        "input": "6\n2 -5 -2 -4 3 0\n",
+        "expected": "24\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: carry running max AND running min (negatives swap them)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: carry running max AND running min (negatives swap them)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "diff": "Medium",
+    "pattern": "Binary Search",
+    "week": 2,
+    "statement": "<p>A sorted array of <b>distinct</b> values was rotated an unknown number of times; find its minimum in O(log n). Compare <code>a[mid]</code> against <code>a[hi]</code>: if it is larger, the rotation point (and the minimum) is strictly to the right; otherwise the minimum is at <code>mid</code> or left of it. That single comparison is the whole problem.</p>",
+    "inputFormat": "Line 1: n. Line 2: the n rotated values.",
+    "outputFormat": "The minimum value.",
+    "tests": [
+      {
+        "input": "5\n3 4 5 1 2\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "7\n4 5 6 7 0 1 2\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n2 1\n",
+        "expected": "1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: binary search comparing a[mid] with a[hi]\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: binary search comparing a[mid] with a[hi]\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "container-with-most-water",
+    "title": "Container With Most Water",
+    "diff": "Medium",
+    "pattern": "Two Pointers",
+    "week": 2,
+    "statement": "<p>Each value is a vertical line; pick two lines so the water they hold \u2014 <code>(j - i) * min(h[i], h[j])</code> \u2014 is maximal. Start at the two ends and always move the <b>shorter</b> line inward: the width can only shrink, so keeping the shorter side can never help. O(n) instead of O(n&sup2;).</p>",
+    "inputFormat": "Line 1: n. Line 2: n heights.",
+    "outputFormat": "The maximum area.",
+    "tests": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7\n",
+        "expected": "49\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 1\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "5\n4 3 2 1 4\n",
+        "expected": "16\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 2 1\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n1 2 4 3 5 2\n",
+        "expected": "8\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    h = list(map(int, data[1:1+n]))\n    # TODO: two pointers at the ends; always move the shorter side inward\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> h(n);\n    for (auto& x : h) cin >> x;\n    // TODO: two pointers at the ends; always move the shorter side inward\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "diff": "Easy",
+    "pattern": "Hashing / Counting",
+    "week": 1,
+    "statement": "<p>Are two lowercase strings anagrams of each other? Sorting is O(n log n); a <b>count map</b> (or a 26-slot array) is O(n) \u2014 increment on the first string, decrement on the second, and every counter must land back at zero. Different lengths are an instant 'false'.</p>",
+    "inputFormat": "Line 1: s. Line 2: t. Both lowercase letters.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "anagram\nnagaram\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "rat\ncar\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "a\nab\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "aacc\nccac\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "z\nz\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    s = lines[0].strip(); t = lines[1].strip()\n    # TODO: compare character counts (a 26-slot array is enough)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s, t; cin >> s >> t;\n    // TODO: 26-slot counts: ++ for s, -- for t, all must end at 0\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "group-anagrams",
+    "title": "Group Anagrams",
+    "diff": "Medium",
+    "pattern": "Hashing",
+    "week": 1,
+    "statement": "<p>Group words that are anagrams of one another. The move is choosing a <b>canonical key</b> for a hash map \u2014 the sorted letters (or a 26-count tuple) \u2014 so every word in a group hashes to the same bucket. O(n\u00b7k log k) with the sorted key, O(n\u00b7k) with the count key.</p><p>To make the answer unique: sort each group alphabetically, then print the groups sorted by their first word.</p>",
+    "inputFormat": "Line 1: n. Next: n lowercase words (whitespace-separated).",
+    "outputFormat": "One group per line: its words in alphabetical order, space-separated; groups sorted by first word.",
+    "tests": [
+      {
+        "input": "6\neat tea tan ate nat bat\n",
+        "expected": "ate eat tea\nbat\nnat tan\n",
+        "sample": true
+      },
+      {
+        "input": "1\na\n",
+        "expected": "a\n",
+        "sample": true
+      },
+      {
+        "input": "3\nab ba abc\n",
+        "expected": "ab ba\nabc\n",
+        "sample": false
+      },
+      {
+        "input": "4\nz z zz zzz\n",
+        "expected": "z z\nzz\nzzz\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    words = data[1:1+n]\n    # TODO: bucket by a canonical key (sorted letters), then sort for output\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<string> w(n);\n    for (auto& s : w) cin >> s;\n    // TODO: map<string(sorted), vector<string>>, then sort groups for output\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "diff": "Medium",
+    "pattern": "Hash Set",
+    "week": 1,
+    "statement": "<p>Length of the longest run of consecutive integers in an unsorted array \u2014 in <b>O(n)</b>, so sorting is off the table. Put everything in a hash set and only start walking upward from a value whose predecessor is absent (a sequence <i>head</i>). Each element is visited at most twice, which is what keeps it linear.</p>",
+    "inputFormat": "Line 1: n (n >= 0). Line 2: n integers (blank when n is 0).",
+    "outputFormat": "The length of the longest consecutive run.",
+    "tests": [
+      {
+        "input": "6\n100 4 200 1 3 2\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "10\n0 3 7 2 5 8 4 6 0 1\n",
+        "expected": "9\n",
+        "sample": true
+      },
+      {
+        "input": "0\n\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 1 1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n-3 -2 0 -1 5\n",
+        "expected": "4\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: hash set; expand only from values with no predecessor in the set\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: unordered_set; expand only from sequence heads (x-1 absent)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "diff": "Medium",
+    "pattern": "String / Design",
+    "week": 1,
+    "statement": "<p>Serialize a list of strings into one string and parse it back. Any delimiter can appear inside the data, so the only robust scheme is a <b>length prefix</b>: write <code>len#string</code> for each part, then decode by reading digits up to the <code>#</code> and slicing exactly that many characters \u2014 the payload is never scanned for delimiters.</p><p>Use exactly that format, then print the encoded string followed by the decoded parts (one per line) to prove the round trip. Parts may be empty and may themselves contain <code>#</code> and digits.</p>",
+    "inputFormat": "Line 1: n. Next n lines: the strings (possibly empty, no spaces).",
+    "outputFormat": "Line 1: the encoded string. Then n lines: the decoded parts.",
+    "tests": [
+      {
+        "input": "3\nlint\ncode\nlove\n",
+        "expected": "4#lint4#code4#love\nlint\ncode\nlove\n",
+        "sample": true
+      },
+      {
+        "input": "3\n4#hi\n\n99\n",
+        "expected": "4#4#hi0#2#99\n4#hi\n\n99\n",
+        "sample": true
+      },
+      {
+        "input": "1\n\n",
+        "expected": "0#\n\n",
+        "sample": false
+      },
+      {
+        "input": "2\n#\n##\n",
+        "expected": "1##2###\n#\n##\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    n = int(lines[0])\n    parts = [lines[1+i] for i in range(n)]\n    # TODO: encode as ''.join(f'{len(p)}#{p}'), print it, then decode and print parts\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n; cin.ignore();\n    vector<string> parts(n);\n    for (auto& s : parts) getline(cin, s);\n    // TODO: encode as len#payload, print it, then decode and print each part\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "diff": "Easy",
+    "pattern": "Bit Manipulation",
+    "week": 1,
+    "statement": "<p>Count the set bits (Hamming weight) of each unsigned 32-bit number. The loop worth knowing is <code>n &amp;= n - 1</code>, which clears the lowest set bit \u2014 so it runs once per 1-bit rather than 32 times per number.</p>",
+    "inputFormat": "Line 1: q. Line 2: q unsigned 32-bit integers.",
+    "outputFormat": "One count per line, in order.",
+    "tests": [
+      {
+        "input": "3\n11 128 4294967293\n",
+        "expected": "3\n1\n31\n",
+        "sample": true
+      },
+      {
+        "input": "1\n0\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2 3 4294967295\n",
+        "expected": "1\n1\n2\n32\n",
+        "sample": false
+      },
+      {
+        "input": "2\n7 8\n",
+        "expected": "3\n1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    q = int(data[0])\n    nums = [int(x) for x in data[1:1+q]]\n    # TODO: for each n, count set bits (n &= n - 1 clears the lowest one)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    for (int i = 0; i < q; i++) {\n        unsigned int n; cin >> n;\n        // TODO: count set bits with n &= n - 1\n    }\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "counting-bits",
+    "title": "Counting Bits",
+    "diff": "Easy",
+    "pattern": "DP / Bit Manipulation",
+    "week": 1,
+    "statement": "<p>Print the number of set bits for every value from 0 to n \u2014 in O(n) total, not O(n log n). The recurrence is the lesson: <code>bits[i] = bits[i &gt;&gt; 1] + (i &amp; 1)</code>, because shifting right drops exactly the last bit, which you then add back.</p>",
+    "inputFormat": "Line 1: n (n >= 0).",
+    "outputFormat": "n+1 counts for 0..n, space-separated.",
+    "tests": [
+      {
+        "input": "2\n",
+        "expected": "0 1 1\n",
+        "sample": true
+      },
+      {
+        "input": "5\n",
+        "expected": "0 1 1 2 1 2\n",
+        "sample": true
+      },
+      {
+        "input": "0\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "16\n",
+        "expected": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    # TODO: dp[i] = dp[i >> 1] + (i & 1)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    // TODO: dp[i] = dp[i >> 1] + (i & 1)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "missing-number",
+    "title": "Missing Number",
+    "diff": "Easy",
+    "pattern": "Math / Bit Manipulation",
+    "week": 1,
+    "statement": "<p>The array holds n distinct values drawn from <code>0..n</code>; return the one that is missing. Two O(n)-time, O(1)-space answers are worth owning: subtract the sum from <code>n(n+1)/2</code>, or XOR every index together with every value \u2014 the pairs cancel and only the missing number survives (XOR never overflows).</p>",
+    "inputFormat": "Line 1: n. Line 2: the n values.",
+    "outputFormat": "The missing number.",
+    "tests": [
+      {
+        "input": "3\n3 0 1\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "9\n9 6 4 2 3 5 7 0 1\n",
+        "expected": "8\n",
+        "sample": true
+      },
+      {
+        "input": "1\n0\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n0 1\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "5\n0 1 2 3 4\n",
+        "expected": "5\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: sum formula or XOR of indices and values\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: sum formula or XOR of indices and values\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "reverse-bits",
+    "title": "Reverse Bits",
+    "diff": "Easy",
+    "pattern": "Bit Manipulation",
+    "week": 1,
+    "statement": "<p>Reverse the bit order of an unsigned <b>32-bit</b> integer and print the result as an unsigned decimal. Shift the answer left, take the input's lowest bit, then shift the input right \u2014 exactly 32 times. The trap in Python is forgetting the fixed 32-bit width; in C++ it is using a signed type.</p>",
+    "inputFormat": "Line 1: q. Line 2: q unsigned 32-bit integers.",
+    "outputFormat": "One reversed value per line, as an unsigned decimal.",
+    "tests": [
+      {
+        "input": "2\n43261596 4294967293\n",
+        "expected": "964176192\n3221225471\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expected": "2147483648\n",
+        "sample": true
+      },
+      {
+        "input": "3\n0 4294967295 2147483648\n",
+        "expected": "0\n4294967295\n1\n",
+        "sample": false
+      },
+      {
+        "input": "1\n8\n",
+        "expected": "268435456\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    q = int(data[0])\n    nums = [int(x) for x in data[1:1+q]]\n    # TODO: 32 iterations of: r = (r << 1) | (n & 1); n >>= 1\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    for (int i = 0; i < q; i++) {\n        unsigned int n; cin >> n;\n        // TODO: build the reversed value over exactly 32 iterations\n    }\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "diff": "Medium",
+    "pattern": "Bit Manipulation",
+    "week": 1,
+    "statement": "<p>Add two 32-bit signed integers <b>without <code>+</code> or <code>-</code></b>. XOR gives the sum ignoring carries, AND-then-shift gives the carries; repeat until no carry is left. Negative numbers are two's-complement, so in Python you must mask to 32 bits each round and convert the result back to a signed value at the end.</p>",
+    "inputFormat": "Line 1: q. Next: q pairs 'a b' (32-bit signed).",
+    "outputFormat": "One sum per line.",
+    "tests": [
+      {
+        "input": "2\n1 2\n2 3\n",
+        "expected": "3\n5\n",
+        "sample": true
+      },
+      {
+        "input": "2\n-1 1\n-2 -3\n",
+        "expected": "0\n-5\n",
+        "sample": true
+      },
+      {
+        "input": "3\n0 0\n-7 3\n2147483647 -1\n",
+        "expected": "0\n-4\n2147483646\n",
+        "sample": false
+      },
+      {
+        "input": "1\n-2147483648 1\n",
+        "expected": "-2147483647\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    q = int(data[0])\n    pairs = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(q)]\n    # TODO: loop carry = (x & y) << 1; x = x ^ y \u2014 mask to 32 bits, then re-sign\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    for (int i = 0; i < q; i++) {\n        int a, b; cin >> a >> b;\n        // TODO: while (b) { unsigned carry = (unsigned)(a & b) << 1; a ^= b; b = carry; }\n    }\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "diff": "Easy",
+    "pattern": "Linked List",
+    "week": 1,
+    "statement": "<p>Splice two sorted linked lists into one sorted list. Build the nodes and merge by <b>relinking</b>, not by copying values into an array \u2014 that pointer walk is the exercise, and a <b>dummy head</b> removes every 'is this the first node?' special case. O(n+m), O(1) extra space.</p>",
+    "inputFormat": "Line 1: n. Line 2: the n values of list 1, ascending (blank if n is 0). Line 3: m. Line 4: the m values of list 2, ascending (blank if m is 0).",
+    "outputFormat": "The merged values, space-separated (blank line if both lists are empty).",
+    "tests": [
+      {
+        "input": "3\n1 2 4\n3\n1 3 4\n",
+        "expected": "1 1 2 3 4 4\n",
+        "sample": true
+      },
+      {
+        "input": "0\n\n0\n\n",
+        "expected": "\n",
+        "sample": true
+      },
+      {
+        "input": "1\n5\n0\n\n",
+        "expected": "5\n",
+        "sample": false
+      },
+      {
+        "input": "3\n-9 -3 0\n2\n-5 7\n",
+        "expected": "-9 -5 -3 0 7\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 1\n2\n1 1\n",
+        "expected": "1 1 1 1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    m = int(data[1+n])\n    b = list(map(int, data[2+n:2+n+m]))\n    # TODO: build both lists, merge with a dummy head, print the result\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    int m; cin >> m;\n    vector<int> b(m);\n    for (auto& x : b) cin >> x;\n    // TODO: build both lists, merge with a dummy head, print the result\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "diff": "Easy",
+    "pattern": "Linked List / Two Pointers",
+    "week": 1,
+    "statement": "<p>Detect whether a linked list has a cycle, using <b>O(1) memory</b> (so no visited set). Floyd's tortoise-and-hare: a slow pointer moves one step, a fast pointer two; if a loop exists the fast one laps the slow one and they meet, otherwise the fast one falls off the end.</p><p>Build the list from the values, then link the tail to index <code>pos</code> (0-based) \u2014 or leave it null when <code>pos</code> is -1 \u2014 and run the detection on the list you built.</p>",
+    "inputFormat": "Line 1: n (n >= 0). Line 2: the n values (blank when n is 0). Line 3: pos, the index the tail links back to, or -1.",
+    "outputFormat": "'true' if the list has a cycle, else 'false'.",
+    "tests": [
+      {
+        "input": "4\n3 2 0 -4\n1\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 2\n-1\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n0\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "0\n\n-1\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 2 3 4 5\n4\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    vals = list(map(int, data[1:1+n]))\n    pos = int(data[1+n])\n    # TODO: build the list, link tail -> node[pos] when pos >= 0\n    # then detect the cycle with slow/fast pointers\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (auto& x : vals) cin >> x;\n    int pos; cin >> pos;\n    // TODO: build the list, close the cycle if pos >= 0, then slow/fast detect\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "remove-nth-node-from-end",
+    "title": "Remove Nth Node From End of List",
+    "diff": "Medium",
+    "pattern": "Linked List / Two Pointers",
+    "week": 1,
+    "statement": "<p>Delete the kth node counted from the end, in <b>one pass</b>. Send a lead pointer k steps ahead, then advance both until it hits the end \u2014 the trailing pointer now sits just before the victim. A dummy head is what makes deleting the actual head fall out of the same code.</p><p>Guaranteed <code>1 &lt;= k &lt;= n</code>.</p>",
+    "inputFormat": "Line 1: n. Line 2: the n values. Line 3: k.",
+    "outputFormat": "The remaining values, space-separated (blank line if the list becomes empty).",
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n2\n",
+        "expected": "1 2 3 5\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n1\n",
+        "expected": "\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 2\n2\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 2\n1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "6\n7 -1 3 3 9 0\n6\n",
+        "expected": "-1 3 3 9 0\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    vals = list(map(int, data[1:1+n]))\n    k = int(data[1+n])\n    # TODO: dummy head; lead pointer k ahead; advance both; unlink the victim\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (auto& x : vals) cin >> x;\n    int k; cin >> k;\n    // TODO: dummy head; lead pointer k ahead; advance both; unlink the victim\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "reorder-list",
+    "title": "Reorder List",
+    "diff": "Medium",
+    "pattern": "Linked List",
+    "week": 1,
+    "statement": "<p>Reorder <code>L0 L1 \u2026 Ln-1</code> into <code>L0 Ln-1 L1 Ln-2 \u2026</code> without changing any node's value. Three classic steps, each worth knowing on its own: find the middle with slow/fast pointers, <b>reverse the second half</b> in place, then weave the two halves together. O(n) time, O(1) space \u2014 indexing into an array is not the exercise.</p>",
+    "inputFormat": "Line 1: n (n >= 1). Line 2: the n values.",
+    "outputFormat": "The reordered values, space-separated.",
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "expected": "1 4 2 3\n",
+        "sample": true
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "expected": "1 5 2 4 3\n",
+        "sample": true
+      },
+      {
+        "input": "1\n9\n",
+        "expected": "9\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 2\n",
+        "expected": "1 2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n",
+        "expected": "1 6 2 5 3 4\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    vals = list(map(int, data[1:1+n]))\n    # TODO: build the list; find the middle; reverse the second half; weave\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> vals(n);\n    for (auto& x : vals) cin >> x;\n    // TODO: build the list; find the middle; reverse the second half; weave\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "diff": "Easy",
+    "pattern": "Tree / DFS",
+    "week": 1,
+    "statement": "<p>Return the number of nodes on the longest root-to-leaf path. This is the template every other tree recursion is built from: solve the children, combine, add one \u2014 <code>depth(node) = 1 + max(depth(left), depth(right))</code>, with the empty tree as the base case.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child (a blank line is the empty tree).",
+    "outputFormat": "The maximum depth.",
+    "tests": [
+      {
+        "input": "3 9 20 null null 15 7\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1 null 2\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 3 4 null null 5 6\n",
+        "expected": "4\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: build the tree; return 1 + max(depth(left), depth(right))\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: parse the level-order tokens; recurse 1 + max(left, right)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "same-tree",
+    "title": "Same Tree",
+    "diff": "Easy",
+    "pattern": "Tree / DFS",
+    "week": 1,
+    "statement": "<p>Are two binary trees structurally identical <i>and</i> equal node by node? Recurse in lockstep: both empty is true, one empty is false, values differ is false, otherwise compare both pairs of children. Note that structure matters \u2014 <code>[1,2]</code> and <code>[1,null,2]</code> are different trees.</p>",
+    "inputFormat": "Line 1: level-order of tree p. Line 2: level-order of tree q. 'null' for a missing child; a blank line is the empty tree.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "1 2 3\n1 2 3\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "1 2\n1 null 2\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "\n\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 1\n1 1 2\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "5 3 8 1\n5 3 8 1\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    p_tokens = lines[0].split(); q_tokens = lines[1].split()\n    # TODO: build both trees; recurse in lockstep comparing value + structure\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string a, b; getline(cin, a); getline(cin, b);\n    // TODO: parse both level-order lines; recurse in lockstep\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "diff": "Easy",
+    "pattern": "Tree / DFS",
+    "week": 1,
+    "statement": "<p>Mirror the tree: swap every node's children, top to bottom. Two lines of recursion \u2014 swap, then recurse into both sides (or push children onto a stack/queue for the iterative version).</p><p>Print the result in the same level-order format, with trailing <code>null</code>s trimmed.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child.",
+    "outputFormat": "The inverted tree in level-order, 'null' for missing children, trailing nulls trimmed.",
+    "tests": [
+      {
+        "input": "4 2 7 1 3 6 9\n",
+        "expected": "4 7 2 9 6 3 1\n",
+        "sample": true
+      },
+      {
+        "input": "2 1 3\n",
+        "expected": "2 3 1\n",
+        "sample": true
+      },
+      {
+        "input": "\n",
+        "expected": "\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 null 3\n",
+        "expected": "1 null 2 null 3\n",
+        "sample": false
+      },
+      {
+        "input": "1 null 2 null 3\n",
+        "expected": "1 2 null 3\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: build the tree, swap children recursively, print level-order\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: parse, swap children recursively, print level-order (trim trailing nulls)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "diff": "Easy",
+    "pattern": "Tree / DFS",
+    "week": 1,
+    "statement": "<p>Does <code>root</code> contain a subtree that is <i>identical</i> to <code>sub</code> \u2014 same structure, same values, and taken all the way down to the leaves? At every node, run the same-tree check; that nesting of one recursion inside another is the pattern to recognize. O(n\u00b7m) worst case.</p>",
+    "inputFormat": "Line 1: level-order of root. Line 2: level-order of sub. 'null' for a missing child.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "3 4 5 1 2\n4 1 2\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "3 4 5 1 2 null null null null 0\n4 1 2\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "1 1\n1\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 3\n1 2 3\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 3\n4\n",
+        "expected": "false\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    root_tokens = lines[0].split(); sub_tokens = lines[1].split()\n    # TODO: at every node of root, run an exact same-tree check against sub\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string a, b; getline(cin, a); getline(cin, b);\n    // TODO: at every node of root, run an exact same-tree check against sub\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "diff": "Medium",
+    "pattern": "Tree / BFS",
+    "week": 1,
+    "statement": "<p>Print the values level by level, one line per level. BFS with a queue gives you the order for free; the trick that separates the levels is to <b>snapshot the queue's size</b> before draining exactly that many nodes \u2014 everything left afterwards belongs to the next level.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child (a blank line is the empty tree).",
+    "outputFormat": "One line per level: that level's values, left to right (a blank line for the empty tree).",
+    "tests": [
+      {
+        "input": "3 9 20 null null 15 7\n",
+        "expected": "3\n9 20\n15 7\n",
+        "sample": true
+      },
+      {
+        "input": "1\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "\n",
+        "expected": "\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 3 4 5 null 7\n",
+        "expected": "1\n2 3\n4 5 7\n",
+        "sample": false
+      },
+      {
+        "input": "1 null 2 null 3\n",
+        "expected": "1\n2\n3\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: BFS; drain len(queue) nodes per level to keep levels separate\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: BFS; drain queue.size() nodes per level to keep levels separate\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "diff": "Hard",
+    "pattern": "Tree / DFS",
+    "week": 1,
+    "statement": "<p>A path is any node-to-node route through the tree (it need not touch the root). Return the maximum sum of values along one.</p><p>The idea to internalize: each node <b>returns</b> the best downward path through it (value + the better child, clamped at 0 so a negative branch is dropped) while <b>recording</b> the best path that turns at it (value + both children). Two different quantities \u2014 one for the parent, one for the answer.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child (at least one node).",
+    "outputFormat": "The maximum path sum.",
+    "tests": [
+      {
+        "input": "1 2 3\n",
+        "expected": "6\n",
+        "sample": true
+      },
+      {
+        "input": "-10 9 20 null null 15 7\n",
+        "expected": "42\n",
+        "sample": true
+      },
+      {
+        "input": "-3\n",
+        "expected": "-3\n",
+        "sample": false
+      },
+      {
+        "input": "2 -1\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "5 4 8 11 null 13 4 7 2 null null null 1\n",
+        "expected": "48\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: post-order; return value + max(0, best child), record value + both children\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: post-order; return value + max(0, best child), record value + both\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "diff": "Hard",
+    "pattern": "Tree / Design",
+    "week": 1,
+    "statement": "<p>Turn a tree into a string and rebuild it exactly. The scheme that makes decoding trivial is <b>pre-order with explicit null markers</b>: every node writes its value, then its left subtree, then its right \u2014 and a missing child writes a marker. Reading the tokens back in the same order reconstructs the tree with no extra bookkeeping, because each null tells you precisely where a branch ended.</p><p>Use exactly that format: pre-order, comma-separated, <code>#</code> for null. Print the serialization, then the rebuilt tree in level-order to prove the round trip.</p>",
+    "inputFormat": "Line 1: level-order tree, space-separated, 'null' for a missing child (a blank line is the empty tree).",
+    "outputFormat": "Line 1: the pre-order serialization ('#' for null, comma-separated). Line 2: the rebuilt tree in level-order (blank if empty).",
+    "tests": [
+      {
+        "input": "1 2 3 null null 4 5\n",
+        "expected": "1,2,#,#,3,4,#,#,5,#,#\n1 2 3 null null 4 5\n",
+        "sample": true
+      },
+      {
+        "input": "\n",
+        "expected": "#\n\n",
+        "sample": true
+      },
+      {
+        "input": "1\n",
+        "expected": "1,#,#\n1\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 null 3 null 4\n",
+        "expected": "1,2,3,4,#,#,#,#,#\n1 2 null 3 null 4\n",
+        "sample": false
+      },
+      {
+        "input": "-1 0 1\n",
+        "expected": "-1,0,#,#,1,#,#\n-1 0 1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    tokens = sys.stdin.read().split('\\n')[0].split()\n    # TODO: build the tree; pre-order serialize with '#' for null; print it\n    # then parse that string back and print the tree in level-order\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    // TODO: pre-order serialize with '#' for null, then deserialize and re-print\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "construct-binary-tree-preorder-inorder",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "diff": "Medium",
+    "pattern": "Tree / Divide & Conquer",
+    "week": 1,
+    "statement": "<p>Rebuild the tree from its pre-order and in-order traversals (values are unique). Pre-order hands you the <b>root</b> first; in-order tells you how many nodes fall on each <b>side</b> of it. Recurse on those two slices \u2014 and pre-index the in-order positions in a hash map so each lookup is O(1) instead of a scan, making the whole build O(n).</p>",
+    "inputFormat": "Line 1: the pre-order values. Line 2: the in-order values (a blank pair of lines is the empty tree).",
+    "outputFormat": "The tree in level-order, 'null' for missing children, trailing nulls trimmed.",
+    "tests": [
+      {
+        "input": "3 9 20 15 7\n9 3 15 20 7\n",
+        "expected": "3 9 20 null null 15 7\n",
+        "sample": true
+      },
+      {
+        "input": "-1\n-1\n",
+        "expected": "-1\n",
+        "sample": true
+      },
+      {
+        "input": "\n\n",
+        "expected": "\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 3\n3 2 1\n",
+        "expected": "1 2 null 3\n",
+        "sample": false
+      },
+      {
+        "input": "1 2 4 5 3\n4 2 5 1 3\n",
+        "expected": "1 2 3 4 5\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    pre = list(map(int, lines[0].split()))\n    ino = list(map(int, lines[1].split()))\n    # TODO: index in-order positions in a dict; consume pre-order left to right\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string a, b; getline(cin, a); getline(cin, b);\n    // TODO: index in-order positions in a hash map; consume pre-order in order\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "lowest-common-ancestor-of-bst",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "diff": "Medium",
+    "pattern": "BST",
+    "week": 1,
+    "statement": "<p>Find the deepest node that has both p and q as descendants (a node counts as its own descendant). In a general tree this needs a full search \u2014 in a <b>BST</b> it is a single walk: if both values are smaller go left, if both are larger go right, and the first node that <i>splits</i> them (or equals one of them) is the answer. O(h) time, O(1) space.</p><p>Both values are present in the tree.</p>",
+    "inputFormat": "Line 1: level-order BST, space-separated, 'null' for a missing child. Line 2: p q.",
+    "outputFormat": "The value of the lowest common ancestor.",
+    "tests": [
+      {
+        "input": "6 2 8 0 4 7 9 null null 3 5\n2 8\n",
+        "expected": "6\n",
+        "sample": true
+      },
+      {
+        "input": "6 2 8 0 4 7 9 null null 3 5\n2 4\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "2 1\n2 1\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6 2 8 0 4 7 9 null null 3 5\n3 5\n",
+        "expected": "4\n",
+        "sample": false
+      },
+      {
+        "input": "6 2 8 0 4 7 9 null null 3 5\n0 5\n",
+        "expected": "2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    tokens = lines[0].split()\n    p, q = map(int, lines[1].split())\n    # TODO: walk down; go left when both < node, right when both > node, else stop\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    long long p, q; cin >> p >> q;\n    // TODO: walk down; both smaller -> left, both larger -> right, else answer\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "diff": "Easy",
+    "pattern": "Two Pointers",
+    "week": 2,
+    "statement": "<p>Is the string a palindrome once you ignore case and every non-alphanumeric character? Build the cleaned copy if you like, but the O(1)-space answer is the one interviewers want: <b>two pointers</b> walking inward, each skipping junk characters before comparing.</p>",
+    "inputFormat": "Line 1: the string s (may contain spaces, punctuation, mixed case; may be empty).",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "A man, a plan, a canal: Panama\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "race a car\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": " \n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "0P\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "ab_a\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    s = sys.stdin.readline().rstrip('\\n')\n    # TODO: two pointers inward, skipping non-alphanumerics, comparing lowercased\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; getline(cin, s);\n    // TODO: two pointers inward, skip non-alphanumerics, compare lowercased\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "diff": "Medium",
+    "pattern": "Strings / Expand Center",
+    "week": 2,
+    "statement": "<p>Return the longest palindromic substring (the leftmost one if several tie). Checking every substring is O(n&sup3;); the standard answer is <b>expand around center</b> \u2014 walk outward from each of the 2n-1 centers (n single characters plus n-1 gaps, which is how you catch even-length palindromes) for O(n&sup2;) time and O(1) space.</p>",
+    "inputFormat": "Line 1: the string s (lowercase/uppercase letters or digits).",
+    "outputFormat": "The longest palindromic substring (leftmost on ties).",
+    "tests": [
+      {
+        "input": "babad\n",
+        "expected": "bab\n",
+        "sample": true
+      },
+      {
+        "input": "cbbd\n",
+        "expected": "bb\n",
+        "sample": true
+      },
+      {
+        "input": "a\n",
+        "expected": "a\n",
+        "sample": false
+      },
+      {
+        "input": "ac\n",
+        "expected": "a\n",
+        "sample": false
+      },
+      {
+        "input": "aaaa\n",
+        "expected": "aaaa\n",
+        "sample": false
+      },
+      {
+        "input": "forgeeksskeegfor\n",
+        "expected": "geeksskeeg\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    s = sys.stdin.readline().rstrip('\\n')\n    # TODO: expand around each center (i, i) and (i, i+1); keep the longest\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; getline(cin, s);\n    // TODO: expand around each center (i,i) and (i,i+1); keep the longest\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "diff": "Medium",
+    "pattern": "Strings / Expand Center",
+    "week": 2,
+    "statement": "<p>Count how many substrings are palindromes (different positions count separately). Same expand-around-center machinery as the previous problem, but instead of tracking the longest you <b>count every successful expansion</b> \u2014 each one is a distinct palindromic substring.</p>",
+    "inputFormat": "Line 1: the string s.",
+    "outputFormat": "The number of palindromic substrings.",
+    "tests": [
+      {
+        "input": "abc\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "aaa\n",
+        "expected": "6\n",
+        "sample": true
+      },
+      {
+        "input": "a\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "abba\n",
+        "expected": "6\n",
+        "sample": false
+      },
+      {
+        "input": "aabaa\n",
+        "expected": "9\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    s = sys.stdin.readline().rstrip('\\n')\n    # TODO: expand around every center; count each successful expansion\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; getline(cin, s);\n    // TODO: expand around every center; count each successful expansion\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "diff": "Medium",
+    "pattern": "Sliding Window",
+    "week": 2,
+    "statement": "<p>You may change at most k characters; return the length of the longest substring that can be made of one repeated letter. The window is valid when <code>window_length - count_of_most_frequent_letter &lt;= k</code> \u2014 that expression is the entire problem, because the cheapest way to unify a window is to overwrite everything that is not its dominant letter. Grow on the right, shrink on the left while invalid.</p>",
+    "inputFormat": "Line 1: the string s (uppercase letters). Line 2: k.",
+    "outputFormat": "The length of the longest achievable repeating substring.",
+    "tests": [
+      {
+        "input": "ABAB\n2\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "AABABBA\n1\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "A\n0\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "ABBB\n0\n",
+        "expected": "3\n",
+        "sample": false
+      },
+      {
+        "input": "AAAA\n2\n",
+        "expected": "4\n",
+        "sample": false
+      },
+      {
+        "input": "ABCDE\n1\n",
+        "expected": "2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    s = lines[0].strip(); k = int(lines[1])\n    # TODO: sliding window; valid while (len - max_count) <= k\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; getline(cin, s);\n    long long k; cin >> k;\n    // TODO: sliding window; valid while (len - maxCount) <= k\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "diff": "Hard",
+    "pattern": "Sliding Window",
+    "week": 2,
+    "statement": "<p>Find the shortest substring of s that contains every character of t, counting duplicates (leftmost window on ties; print an empty line if none exists).</p><p>This is the sliding window at full strength: expand right until the window is <i>feasible</i>, then contract from the left while it stays feasible. A single <code>missing</code> counter \u2014 how many required characters are still unmet \u2014 turns the feasibility test into an O(1) check, giving O(n) overall.</p>",
+    "inputFormat": "Line 1: s. Line 2: t. Both non-empty strings of letters.",
+    "outputFormat": "The minimum window substring, or a blank line if there is none.",
+    "tests": [
+      {
+        "input": "ADOBECODEBANC\nABC\n",
+        "expected": "BANC\n",
+        "sample": true
+      },
+      {
+        "input": "a\naa\n",
+        "expected": "\n",
+        "sample": true
+      },
+      {
+        "input": "a\na\n",
+        "expected": "a\n",
+        "sample": false
+      },
+      {
+        "input": "ab\nb\n",
+        "expected": "b\n",
+        "sample": false
+      },
+      {
+        "input": "aaflslflsldkalskaaa\naaa\n",
+        "expected": "aaa\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    s = lines[0].strip(); t = lines[1].strip()\n    # TODO: counts of t; expand right, contract left while still feasible\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s, t; getline(cin, s); getline(cin, t);\n    // TODO: counts of t; expand right, contract left while still feasible\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "diff": "Medium",
+    "pattern": "Graph / DFS",
+    "week": 2,
+    "statement": "<p>Deep-copy a connected undirected graph \u2014 every node and every edge, sharing nothing with the original. The whole difficulty is cycles: without memoization the recursion never ends. Keep a <b>map from original node to its copy</b> and create a node's copy <i>before</i> recursing into its neighbours, so a cycle finds the copy already there.</p><p>Nodes are labelled 1..n. Build the graph, clone it, then print the <i>clone's</i> adjacency list.</p>",
+    "inputFormat": "Line 1: n m. Next m lines: 'u v', an undirected edge.",
+    "outputFormat": "n lines: node label followed by its neighbours in ascending order.",
+    "tests": [
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+        "expected": "1 2 4\n2 1 3\n3 2 4\n4 1 3\n",
+        "sample": true
+      },
+      {
+        "input": "1 0\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "2 1\n1 2\n",
+        "expected": "1 2\n2 1\n",
+        "sample": false
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n1 3\n",
+        "expected": "1 2 3\n2 1 3\n3 1 2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0]); m = int(data[1])\n    edges = [(int(data[2+2*i]), int(data[3+2*i])) for i in range(m)]\n    # TODO: build the graph, DFS with an old->new map, print the clone's adjacency\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, m; cin >> n >> m;\n    vector<vector<int>> adj(n + 1);\n    for (int i = 0; i < m; i++) { int u, v; cin >> u >> v; adj[u].push_back(v); adj[v].push_back(u); }\n    // TODO: DFS with an old->new map, then print the clone's adjacency\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "number-of-connected-components",
+    "title": "Number of Connected Components in an Undirected Graph",
+    "diff": "Medium",
+    "pattern": "Union-Find / DFS",
+    "week": 2,
+    "statement": "<p>Count the connected components of an undirected graph on nodes <code>0..n-1</code>. Two standard answers: DFS/BFS from every unvisited node (count the launches), or <b>union-find</b> \u2014 start with n components and decrement each time a union actually merges two different roots. Union-find is the one that generalizes to streaming edges.</p>",
+    "inputFormat": "Line 1: n m. Next m lines: 'u v' (0-based, undirected).",
+    "outputFormat": "The number of connected components.",
+    "tests": [
+      {
+        "input": "5 3\n0 1\n1 2\n3 4\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "5 4\n0 1\n1 2\n2 3\n3 4\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "1 0\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "4 0\n",
+        "expected": "4\n",
+        "sample": false
+      },
+      {
+        "input": "4 4\n0 1\n1 0\n2 3\n3 2\n",
+        "expected": "2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0]); m = int(data[1])\n    edges = [(int(data[2+2*i]), int(data[3+2*i])) for i in range(m)]\n    # TODO: union-find (or DFS from each unvisited node) and count components\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, m; cin >> n >> m;\n    vector<int> par(n);\n    iota(par.begin(), par.end(), 0);\n    // TODO: union each edge; count how many merges actually happened\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "diff": "Hard",
+    "pattern": "Graph / Topological Sort",
+    "week": 2,
+    "statement": "<p>Given words sorted by an unknown alphabet, recover that alphabet. Each adjacent pair of words yields exactly <b>one</b> ordering edge \u2014 from the first position where they differ \u2014 and nothing after it, which is the detail most people get wrong. Then it is a <b>topological sort</b>; a cycle (or a word that precedes its own prefix) means no valid order exists.</p><p>Several orders can be valid, so print the <b>lexicographically smallest</b> one: run Kahn's algorithm with a min-heap of the currently available letters. Print a blank line if the input is inconsistent.</p>",
+    "inputFormat": "Line 1: n. Next: n lowercase words (whitespace-separated), sorted in the alien order.",
+    "outputFormat": "The lexicographically smallest valid alphabet as one string, or a blank line if impossible.",
+    "tests": [
+      {
+        "input": "5\nwrt wrf er ett rftt\n",
+        "expected": "wertf\n",
+        "sample": true
+      },
+      {
+        "input": "2\nabc ab\n",
+        "expected": "\n",
+        "sample": true
+      },
+      {
+        "input": "3\nz x z\n",
+        "expected": "\n",
+        "sample": false
+      },
+      {
+        "input": "2\nz x\n",
+        "expected": "zx\n",
+        "sample": false
+      },
+      {
+        "input": "4\nba bc ac ab\n",
+        "expected": "\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    words = data[1:1+n]\n    # TODO: one edge per adjacent pair (first differing char); Kahn's with a min-heap\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<string> w(n);\n    for (auto& s : w) cin >> s;\n    // TODO: one edge per adjacent pair (first differing char); Kahn's with a min-heap\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "word-search",
+    "title": "Word Search",
+    "diff": "Medium",
+    "pattern": "Backtracking / Grid",
+    "week": 2,
+    "statement": "<p>Does the word exist as a path of adjacent cells (4-directionally), never reusing a cell? This is <b>backtracking on a grid</b>: mark the cell as used, recurse into the four neighbours, then <i>unmark it on the way out</i> \u2014 that undo step is what lets a later path reuse the cell, and forgetting it is the classic bug.</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: a string of cols letters. Last line: the word.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "3 4\nABCE\nSFCS\nADEE\nABCCED\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "3 4\nABCE\nSFCS\nADEE\nABCB\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "1 1\nA\nA\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "2 2\nAB\nCD\nACDB\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "3 3\nAAA\nAAA\nAAA\nAAAAAAAAA\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    rows, cols = map(int, lines[0].split())\n    g = [lines[1+i].strip() for i in range(rows)]\n    word = lines[1+rows].strip()\n    # TODO: DFS from every cell; mark visited, recurse, then UNMARK\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<string> g(rows);\n    for (auto& s : g) cin >> s;\n    string word; cin >> word;\n    // TODO: DFS from every cell; mark visited, recurse, then unmark\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "diff": "Hard",
+    "pattern": "Trie / Backtracking",
+    "week": 1,
+    "statement": "<p>Find every word from a dictionary that appears in the grid as a path of adjacent, non-reused cells. Running Word Search once per word re-walks the same prefixes over and over; instead build a <b>trie of the dictionary</b> and DFS the grid <i>once</i>, carrying a trie node alongside the position. A cell whose letter has no child in the trie prunes the entire branch \u2014 that pruning is the whole reason this scales.</p><p>Print the matched words in alphabetical order (a blank line if none).</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: a string of cols lowercase letters. Then a line with k, then a line with the k words.",
+    "outputFormat": "The matched words in alphabetical order, space-separated (blank line if none).",
+    "tests": [
+      {
+        "input": "4 4\noaan\netae\nihkr\niflv\n4\noath pea eat rain\n",
+        "expected": "eat oath\n",
+        "sample": true
+      },
+      {
+        "input": "2 2\nab\ncd\n1\nabcd\n",
+        "expected": "\n",
+        "sample": true
+      },
+      {
+        "input": "1 3\nabc\n3\na ab abc\n",
+        "expected": "a ab abc\n",
+        "sample": false
+      },
+      {
+        "input": "2 2\naa\naa\n2\naaaa aaaaa\n",
+        "expected": "aaaa\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    rows, cols = map(int, lines[0].split())\n    g = [lines[1+i].strip() for i in range(rows)]\n    words = lines[2+rows].split()\n    # TODO: build a trie of the words; one DFS over the grid carrying a trie node\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<string> g(rows);\n    for (auto& s : g) cin >> s;\n    int k; cin >> k;\n    vector<string> words(k);\n    for (auto& s : words) cin >> s;\n    // TODO: build a trie of the words; one DFS over the grid carrying a trie node\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "diff": "Medium",
+    "pattern": "Intervals",
+    "week": 2,
+    "statement": "<p>Insert a new interval into a list that is already sorted and non-overlapping, merging where needed. Because the input is sorted you never need to re-sort: sweep once in three phases \u2014 everything ending before the new interval, everything <b>overlapping</b> it (absorb into a growing min-start/max-end), then the rest. O(n).</p>",
+    "inputFormat": "Line 1: n. Next n lines: 'start end', sorted and non-overlapping. Last line: the new interval 'start end'.",
+    "outputFormat": "The resulting intervals, one 'start end' per line, in order.",
+    "tests": [
+      {
+        "input": "2\n1 3\n6 9\n2 5\n",
+        "expected": "1 5\n6 9\n",
+        "sample": true
+      },
+      {
+        "input": "5\n1 2\n3 5\n6 7\n8 10\n12 16\n4 8\n",
+        "expected": "1 2\n3 10\n12 16\n",
+        "sample": true
+      },
+      {
+        "input": "0\n5 7\n",
+        "expected": "5 7\n",
+        "sample": false
+      },
+      {
+        "input": "1\n1 5\n2 3\n",
+        "expected": "1 5\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 5\n6 8\n0 0\n",
+        "expected": "0 0\n1 5\n6 8\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    iv = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(n)]\n    ns, ne = int(data[1+2*n]), int(data[2+2*n])\n    # TODO: copy the ones ending before it, absorb overlaps, then copy the rest\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<pair<long long,long long>> iv(n);\n    for (auto& p : iv) cin >> p.first >> p.second;\n    long long ns, ne; cin >> ns >> ne;\n    // TODO: copy the ones ending before it, absorb overlaps, then copy the rest\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "diff": "Medium",
+    "pattern": "Intervals / Greedy",
+    "week": 2,
+    "statement": "<p>Remove the fewest intervals so that none overlap. Equivalently: <i>keep</i> as many as possible \u2014 the classic activity-selection greedy. Sort by <b>end</b> time and keep every interval that starts at or after the last kept end; finishing earliest always leaves the most room for what follows. Sorting by start instead is the common wrong turn.</p>",
+    "inputFormat": "Line 1: n. Next n lines: 'start end'.",
+    "outputFormat": "The minimum number of intervals to remove.",
+    "tests": [
+      {
+        "input": "4\n1 2\n2 3\n3 4\n1 3\n",
+        "expected": "1\n",
+        "sample": true
+      },
+      {
+        "input": "3\n1 2\n1 2\n1 2\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "0\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 2\n2 3\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 100\n11 22\n1 11\n2 12\n30 40\n",
+        "expected": "2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    iv = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(n)]\n    # TODO: sort by END; keep every interval starting at/after the last kept end\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<pair<long long,long long>> iv(n);\n    for (auto& p : iv) cin >> p.first >> p.second;\n    // TODO: sort by end; greedily keep compatible intervals; answer = n - kept\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "meeting-rooms",
+    "title": "Meeting Rooms",
+    "diff": "Easy",
+    "pattern": "Intervals / Sorting",
+    "week": 2,
+    "statement": "<p>Can one person attend every meeting? <b>Sort by start time</b> and check each meeting begins no earlier than the previous one ends \u2014 a single adjacent-pair scan after sorting. Touching endpoints (<code>[1,5]</code> then <code>[5,8]</code>) do not conflict; that boundary case is the whole test.</p>",
+    "inputFormat": "Line 1: n (n >= 0). Next n lines: 'start end'.",
+    "outputFormat": "'true' if all meetings can be attended, else 'false'.",
+    "tests": [
+      {
+        "input": "3\n0 30\n5 10\n15 20\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "2\n7 10\n2 4\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "0\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 5\n5 8\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "3\n5 8\n1 5\n8 9\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    iv = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(n)]\n    # TODO: sort by start; conflict iff a meeting starts before the previous ends\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<pair<long long,long long>> iv(n);\n    for (auto& p : iv) cin >> p.first >> p.second;\n    // TODO: sort by start; conflict iff iv[i].second > iv[i+1].first\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "diff": "Easy",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>You climb 1 or 2 steps at a time; how many distinct ways reach step n? The last move came from step <code>n-1</code> or <code>n-2</code>, so <code>ways(n) = ways(n-1) + ways(n-2)</code> \u2014 Fibonacci. This is the smallest complete example of a DP: state, transition, base cases, and an O(1)-space rolling pair.</p>",
+    "inputFormat": "Line 1: n (n >= 1).",
+    "outputFormat": "The number of distinct ways.",
+    "tests": [
+      {
+        "input": "2\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "3\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "10\n",
+        "expected": "89\n",
+        "sample": false
+      },
+      {
+        "input": "40\n",
+        "expected": "165580141\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    # TODO: rolling pair; ways(n) = ways(n-1) + ways(n-2)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    // TODO: rolling pair; ways(n) = ways(n-1) + ways(n-2)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "house-robber",
+    "title": "House Robber",
+    "diff": "Medium",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>Maximize the loot from a row of houses, never robbing two adjacent ones. At each house the choice is binary \u2014 <b>rob it</b> (add its value to the best total that ended two houses back) or <b>skip it</b> (carry the best so far). Two rolling variables, O(n) time, O(1) space.</p>",
+    "inputFormat": "Line 1: n (n >= 1). Line 2: n non-negative values.",
+    "outputFormat": "The maximum amount that can be robbed.",
+    "tests": [
+      {
+        "input": "4\n1 2 3 1\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "5\n2 7 9 3 1\n",
+        "expected": "12\n",
+        "sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "expected": "5\n",
+        "sample": false
+      },
+      {
+        "input": "2\n2 1\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n2 1 1 2 0 9\n",
+        "expected": "13\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: rolling take/skip pair\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: rolling take/skip pair\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "house-robber-ii",
+    "title": "House Robber II",
+    "diff": "Medium",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>Same rule, but the houses form a <b>circle</b>, so the first and last are adjacent. The trick is to reduce the new problem to the old one instead of inventing a circular DP: the optimal plan either skips the first house or skips the last, so run the linear House Robber on <code>a[1:]</code> and on <code>a[:-1]</code> and take the better. Watch the single-house case.</p>",
+    "inputFormat": "Line 1: n (n >= 1). Line 2: n non-negative values.",
+    "outputFormat": "The maximum amount that can be robbed.",
+    "tests": [
+      {
+        "input": "3\n2 3 2\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2 3 1\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "expected": "7\n",
+        "sample": false
+      },
+      {
+        "input": "2\n5 1\n",
+        "expected": "5\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 2 1 1 5\n",
+        "expected": "7\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: max(linear_rob(a[1:]), linear_rob(a[:-1])); handle n == 1\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: max(linearRob(skip first), linearRob(skip last)); handle n == 1\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "diff": "Medium",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>Letters map to numbers as A=1 \u2026 Z=26; count how many ways a digit string decodes. Same shape as Climbing Stairs \u2014 <code>ways(i) = ways(i-1)</code> if the single digit is valid, plus <code>ways(i-2)</code> if the two-digit pair lands in 10..26 \u2014 but the traps are all in the zeros: a lone <code>'0'</code> decodes to nothing, and a leading <code>'0'</code> kills the whole string.</p>",
+    "inputFormat": "Line 1: the digit string s.",
+    "outputFormat": "The number of decodings (0 if none).",
+    "tests": [
+      {
+        "input": "12\n",
+        "expected": "2\n",
+        "sample": true
+      },
+      {
+        "input": "226\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "06\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "10\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "100\n",
+        "expected": "0\n",
+        "sample": false
+      },
+      {
+        "input": "11106\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "2101\n",
+        "expected": "1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    s = sys.stdin.readline().strip()\n    # TODO: dp over positions; single digit (not '0') + valid pair in 10..26\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; cin >> s;\n    // TODO: dp over positions; single digit (not '0') + valid pair in 10..26\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "unique-paths",
+    "title": "Unique Paths",
+    "diff": "Medium",
+    "pattern": "DP / Combinatorics",
+    "week": 2,
+    "statement": "<p>Count the paths from the top-left to the bottom-right of an m\u00d7n grid moving only right or down. Every cell is reached from above or from the left, so <code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code> \u2014 and because the DP only ever reads the previous row you can collapse it to <b>one rolling row</b>, O(n) space. (Closed form: C(m+n-2, m-1).)</p>",
+    "inputFormat": "Line 1: m n.",
+    "outputFormat": "The number of unique paths.",
+    "tests": [
+      {
+        "input": "3 7\n",
+        "expected": "28\n",
+        "sample": true
+      },
+      {
+        "input": "3 2\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1 1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "1 10\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "10 10\n",
+        "expected": "48620\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    m = int(data[0]); n = int(data[1])\n    # TODO: one rolling row of counts; row[j] += row[j-1]\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int m, n; cin >> m >> n;\n    // TODO: one rolling row of counts; row[j] += row[j-1]\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "diff": "Medium",
+    "pattern": "DP / Binary Search",
+    "week": 2,
+    "statement": "<p>Length of the longest strictly increasing subsequence (elements need not be adjacent). The O(n&sup2;) DP \u2014 for each i, the best over all smaller earlier values \u2014 is the answer you should be able to write instantly. The upgrade worth knowing is O(n log n): keep <code>tails[k]</code> = the smallest possible tail of an increasing subsequence of length k+1, and binary-search each new value into it. <code>tails</code> is not a real subsequence, but its <i>length</i> is the answer.</p>",
+    "inputFormat": "Line 1: n (n >= 1). Line 2: n integers.",
+    "outputFormat": "The length of the longest strictly increasing subsequence.",
+    "tests": [
+      {
+        "input": "8\n10 9 2 5 3 7 101 18\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "6\n0 1 0 3 2 3\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "7\n7 7 7 7 7 7 7\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n5 4 3 2 1\n",
+        "expected": "1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = list(map(int, data[1:1+n]))\n    # TODO: patience/tails array + bisect_left, or the O(n^2) dp\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: tails vector + lower_bound, or the O(n^2) dp\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "diff": "Medium",
+    "pattern": "DP (2D)",
+    "week": 2,
+    "statement": "<p>Length of the longest subsequence common to two strings. The canonical <b>2D grid DP</b>: matching characters extend the diagonal (<code>dp[i-1][j-1] + 1</code>), mismatching ones take the better of dropping a character from either string. Fill row by row; only the previous row is ever read, so O(min(n,m)) space is available if you want it.</p>",
+    "inputFormat": "Line 1: the first string. Line 2: the second string.",
+    "outputFormat": "The length of the longest common subsequence.",
+    "tests": [
+      {
+        "input": "abcde\nace\n",
+        "expected": "3\n",
+        "sample": true
+      },
+      {
+        "input": "abc\ndef\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "expected": "3\n",
+        "sample": false
+      },
+      {
+        "input": "bsbininm\njmjkbkjkv\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "a\na\n",
+        "expected": "1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    a = lines[0].strip(); b = lines[1].strip()\n    # TODO: 2D dp; match -> diagonal + 1, else max(up, left)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string a, b; cin >> a >> b;\n    // TODO: 2D dp; match -> diagonal + 1, else max(up, left)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "word-break",
+    "title": "Word Break",
+    "diff": "Medium",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>Can the string be cut into a sequence of dictionary words (each reusable)? Greedy fails \u2014 the longest match first can strand the rest \u2014 so make <code>dp[i]</code> mean 'the first i characters are breakable' and try every split point j: <code>dp[j]</code> true <i>and</i> <code>s[j:i]</code> in the dictionary. Store the dictionary in a <b>hash set</b> for O(1) lookups.</p>",
+    "inputFormat": "Line 1: s. Line 2: k. Line 3: the k dictionary words, space-separated.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "leetcode\n2\nleet code\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "catsandog\n5\ncats dog sand and cat\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "applepenapple\n2\napple pen\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "a\n1\na\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "aaaaaaab\n2\na aa\n",
+        "expected": "false\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    s = lines[0].strip()\n    words = set(lines[2].split())\n    # TODO: dp[i] = any(dp[j] and s[j:i] in words)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string s; cin >> s;\n    int k; cin >> k;\n    unordered_set<string> dict;\n    for (int i = 0; i < k; i++) { string w; cin >> w; dict.insert(w); }\n    // TODO: dp[i] = any(dp[j] && s.substr(j, i-j) in dict)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "combination-sum-iv",
+    "title": "Combination Sum IV",
+    "diff": "Medium",
+    "pattern": "DP",
+    "week": 2,
+    "statement": "<p>Count the ways to reach the target by adding numbers from the list, where <b>order matters</b> ([1,2] and [2,1] are two ways) and numbers may repeat. That single word decides the loop order: put the <i>target</i> in the outer loop and the numbers inside (permutations). Swapping the loops counts each multiset once instead \u2014 which is the Coin Change II answer, and the mistake to avoid here.</p>",
+    "inputFormat": "Line 1: n. Line 2: the n distinct positive numbers. Line 3: target.",
+    "outputFormat": "The number of combinations that sum to the target.",
+    "tests": [
+      {
+        "input": "3\n1 2 3\n4\n",
+        "expected": "7\n",
+        "sample": true
+      },
+      {
+        "input": "1\n9\n3\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 2\n1\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n4 2 1\n32\n",
+        "expected": "39882198\n",
+        "sample": false
+      },
+      {
+        "input": "2\n2 3\n0\n",
+        "expected": "1\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = list(map(int, data[1:1+n]))\n    target = int(data[1+n])\n    # TODO: dp[t] = sum(dp[t-x]); target in the OUTER loop (order matters)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> nums(n);\n    for (auto& x : nums) cin >> x;\n    long long target; cin >> target;\n    // TODO: dp[t] = sum(dp[t-x]); target in the outer loop (order matters)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "pow-x-n",
+    "title": "Pow(x, n)",
+    "diff": "Medium",
+    "pattern": "Math / Divide & Conquer",
+    "week": 4,
+    "statement": "<p>Compute <code>x^n</code> for a real x and a signed integer n. Multiplying n times is O(n); <b>fast (binary) exponentiation</b> squares the base while halving the exponent, giving O(log n) \u2014 the same trick that powers matrix exponentiation and rotation composition. A negative exponent inverts the result at the end.</p><p>Print the answer with 6 decimals.</p>",
+    "inputFormat": "Line 1: x n (x is a real number, n a signed integer).",
+    "outputFormat": "x^n, printed with 6 decimals.",
+    "tests": [
+      {
+        "input": "2.0 10\n",
+        "expected": "1024.000000\n",
+        "sample": true
+      },
+      {
+        "input": "2.0 -2\n",
+        "expected": "0.250000\n",
+        "sample": true
+      },
+      {
+        "input": "2.1 3\n",
+        "expected": "9.261000\n",
+        "sample": false
+      },
+      {
+        "input": "1.0 1000\n",
+        "expected": "1.000000\n",
+        "sample": false
+      },
+      {
+        "input": "0.5 -3\n",
+        "expected": "8.000000\n",
+        "sample": false
+      },
+      {
+        "input": "3.0 0\n",
+        "expected": "1.000000\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "float",
+    "tol": 1e-05,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    x = float(data[0]); n = int(data[1])\n    # TODO: binary exponentiation; invert at the end when n < 0\n    # print with 6 decimals\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    double x; long long n; cin >> x >> n;\n    // TODO: binary exponentiation; invert when n < 0\n    // printf(\"%.6f\\n\", result);\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "sqrt-x",
+    "title": "Sqrt(x)",
+    "diff": "Easy",
+    "pattern": "Binary Search / Math",
+    "week": 4,
+    "statement": "<p>Return the integer square root \u2014 <code>floor(sqrt(x))</code> \u2014 without a library sqrt. This is <b>binary search on the answer</b>: the predicate <code>mid*mid &lt;= x</code> is monotone, so you search the value space rather than an array. The same shape reappears in Newton's method and in every 'smallest feasible parameter' interview question.</p>",
+    "inputFormat": "Line 1: q. Line 2: q non-negative integers.",
+    "outputFormat": "One integer square root per line.",
+    "tests": [
+      {
+        "input": "2\n4 8\n",
+        "expected": "2\n2\n",
+        "sample": true
+      },
+      {
+        "input": "1\n0\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2 2147395600 999999999\n",
+        "expected": "1\n1\n46340\n31622\n",
+        "sample": false
+      },
+      {
+        "input": "3\n15 16 17\n",
+        "expected": "3\n4\n4\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    q = int(data[0])\n    nums = [int(x) for x in data[1:1+q]]\n    # TODO: binary search the largest m with m*m <= x\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q; cin >> q;\n    for (int i = 0; i < q; i++) {\n        long long x; cin >> x;\n        // TODO: binary search the largest m with m*m <= x (mind overflow)\n    }\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "sparse-matrix-multiplication",
+    "title": "Sparse Matrix Multiplication",
+    "diff": "Medium",
+    "pattern": "Matrix / Math",
+    "week": 4,
+    "statement": "<p>Multiply an m\u00d7k matrix by a k\u00d7n matrix where most entries are zero. The lesson is loop order and skipping: iterate <code>i, p, j</code> and <code>continue</code> the moment <code>A[i][p]</code> is zero, so the inner loop only runs for non-zeros. Real perception code (Jacobians, pose graphs, factor matrices) is overwhelmingly sparse \u2014 exploiting that is the difference between real time and not.</p>",
+    "inputFormat": "Line 1: m k n. Next m lines: k integers (A). Next k lines: n integers (B).",
+    "outputFormat": "The m\u00d7n product, one row per line.",
+    "tests": [
+      {
+        "input": "2 3 3\n1 0 0\n-1 0 3\n7 0 0\n0 0 0\n0 0 1\n",
+        "expected": "7 0 0\n-7 0 3\n",
+        "sample": true
+      },
+      {
+        "input": "1 1 1\n0\n0\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "2 2 2\n1 2\n3 4\n5 6\n7 8\n",
+        "expected": "19 22\n43 50\n",
+        "sample": false
+      },
+      {
+        "input": "3 2 1\n0 0\n1 0\n0 2\n5\n6\n",
+        "expected": "0\n5\n12\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    m = int(data[0]); k = int(data[1]); n = int(data[2])\n    A = [[int(data[3+i*k+j]) for j in range(k)] for i in range(m)]\n    off = 3 + m*k\n    B = [[int(data[off+i*n+j]) for j in range(n)] for i in range(k)]\n    # TODO: loop i, p, j and skip when A[i][p] == 0\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int m, k, n; cin >> m >> k >> n;\n    vector<vector<long long>> A(m, vector<long long>(k)), B(k, vector<long long>(n));\n    for (auto& r : A) for (auto& x : r) cin >> x;\n    for (auto& r : B) for (auto& x : r) cin >> x;\n    // TODO: loop i, p, j and skip when A[i][p] == 0\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "transpose-matrix",
+    "title": "Transpose Matrix",
+    "diff": "Easy",
+    "pattern": "Matrix",
+    "week": 5,
+    "statement": "<p>Swap rows and columns of a (possibly non-square) matrix. Trivial with an output buffer, and worth doing deliberately: transposition is exactly what <code>R<sup>T</sup></code> means for a rotation matrix \u2014 and since rotations are orthogonal, that transpose <i>is</i> the inverse rotation. Note that in place is only possible when the matrix is square.</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
+    "outputFormat": "The transpose: cols lines of rows integers.",
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expected": "1 4 7\n2 5 8\n3 6 9\n",
+        "sample": true
+      },
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "expected": "1 4\n2 5\n3 6\n",
+        "sample": true
+      },
+      {
+        "input": "1 1\n5\n",
+        "expected": "5\n",
+        "sample": false
+      },
+      {
+        "input": "3 1\n1\n2\n3\n",
+        "expected": "1 2 3\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    rows = int(data[0]); cols = int(data[1])\n    vals = list(map(int, data[2:2+rows*cols]))\n    m = [vals[i*cols:(i+1)*cols] for i in range(rows)]\n    # TODO: print element (j, i) for each output row j\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<long long>> m(rows, vector<long long>(cols));\n    for (auto& r : m) for (auto& x : r) cin >> x;\n    // TODO: print the transpose (cols rows of rows values)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "diagonal-traverse",
+    "title": "Diagonal Traverse",
+    "diff": "Medium",
+    "pattern": "Matrix",
+    "week": 5,
+    "statement": "<p>Walk the matrix in zig-zag diagonals: up-right, then down-left, alternating. The clean way to see it is that every anti-diagonal has a constant <code>i + j</code>, so you enumerate diagonals by that sum and simply <b>reverse every other one</b> \u2014 far less error-prone than tracking a direction flag and five boundary cases.</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: cols integers each.",
+    "outputFormat": "All elements in diagonal order, space-separated on one line.",
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expected": "1 2 4 7 5 3 6 8 9\n",
+        "sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected": "1 2 3 4\n",
+        "sample": true
+      },
+      {
+        "input": "1 4\n1 2 3 4\n",
+        "expected": "1 2 3 4\n",
+        "sample": false
+      },
+      {
+        "input": "4 1\n1\n2\n3\n4\n",
+        "expected": "1 2 3 4\n",
+        "sample": false
+      },
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "expected": "1 2 4 5 3 6\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    rows = int(data[0]); cols = int(data[1])\n    vals = list(map(int, data[2:2+rows*cols]))\n    m = [vals[i*cols:(i+1)*cols] for i in range(rows)]\n    # TODO: group cells by i + j; reverse every other diagonal\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<long long>> m(rows, vector<long long>(cols));\n    for (auto& r : m) for (auto& x : r) cin >> x;\n    // TODO: group cells by i + j; reverse every other diagonal\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "minimum-area-rectangle",
+    "title": "Minimum Area Rectangle",
+    "diff": "Medium",
+    "pattern": "Geometry / Hashing",
+    "week": 5,
+    "statement": "<p>Given points in the plane, find the smallest area of an axis-aligned rectangle with all four corners among them (0 if none exists). Enumerate <b>diagonal pairs</b> \u2014 two points sharing neither x nor y \u2014 and ask a hash set whether the two implied corners exist. O(n&sup2;) with O(1) lookups, versus the O(n<sup>4</sup>) brute force.</p>",
+    "inputFormat": "Line 1: n. Next n lines: 'x y' (distinct integer points).",
+    "outputFormat": "The minimum rectangle area, or 0 if no rectangle exists.",
+    "tests": [
+      {
+        "input": "6\n1 1\n1 3\n3 1\n3 3\n2 2\n4 1\n",
+        "expected": "4\n",
+        "sample": true
+      },
+      {
+        "input": "4\n0 0\n1 1\n2 2\n3 3\n",
+        "expected": "0\n",
+        "sample": true
+      },
+      {
+        "input": "7\n1 1\n1 3\n3 1\n3 3\n4 1\n4 3\n2 2\n",
+        "expected": "2\n",
+        "sample": false
+      },
+      {
+        "input": "4\n0 0\n0 5\n5 0\n5 5\n",
+        "expected": "25\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    pts = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(n)]\n    # TODO: for every diagonal pair, check the other two corners in a set\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<pair<long long,long long>> p(n);\n    for (auto& q : p) cin >> q.first >> q.second;\n    // TODO: for every diagonal pair, check the other two corners in a hash set\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "flood-fill",
+    "title": "Flood Fill",
+    "diff": "Easy",
+    "pattern": "Grid DFS/BFS",
+    "week": 6,
+    "statement": "<p>Repaint the 4-connected region of equal values that contains <code>(sr, sc)</code> \u2014 the paint-bucket tool, and the same connected-component walk that region-growing segmentation uses. The bug to avoid: if the new color equals the starting color, the naive recursion never terminates, so check that first.</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: cols integers. Last line: sr sc newColor.",
+    "outputFormat": "The repainted grid, one row per line.",
+    "tests": [
+      {
+        "input": "3 3\n1 1 1\n1 1 0\n1 0 1\n1 1 2\n",
+        "expected": "2 2 2\n2 2 0\n2 0 1\n",
+        "sample": true
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n0 0 0\n",
+        "expected": "0 0\n0 0\n",
+        "sample": true
+      },
+      {
+        "input": "1 1\n5\n0 0 7\n",
+        "expected": "7\n",
+        "sample": false
+      },
+      {
+        "input": "3 4\n1 2 1 1\n1 1 1 2\n2 2 1 1\n0 0 9\n",
+        "expected": "9 2 9 9\n9 9 9 2\n2 2 9 9\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    rows = int(data[0]); cols = int(data[1])\n    vals = list(map(int, data[2:2+rows*cols]))\n    g = [vals[i*cols:(i+1)*cols] for i in range(rows)]\n    sr, sc, color = (int(x) for x in data[2+rows*cols:5+rows*cols])\n    # TODO: DFS/BFS the equal-valued region; bail out if color == g[sr][sc]\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<int>> g(rows, vector<int>(cols));\n    for (auto& r : g) for (auto& x : r) cin >> x;\n    int sr, sc, color; cin >> sr >> sc >> color;\n    // TODO: DFS/BFS the equal-valued region; bail out if color == g[sr][sc]\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "zero-one-matrix",
+    "title": "01 Matrix",
+    "diff": "Medium",
+    "pattern": "Multi-source BFS",
+    "week": 6,
+    "statement": "<p>For every cell, print its distance to the nearest <code>0</code> (4-connected). Running a BFS per cell is O((rc)&sup2;); instead seed the queue with <b>every zero at once</b> and expand outward \u2014 one multi-source BFS labels the whole grid in O(rc). This is the discrete distance transform, the same primitive behind obstacle clearance maps and chamfer matching.</p>",
+    "inputFormat": "Line 1: rows cols. Next rows lines: a string of cols characters ('0'/'1'). At least one '0' exists.",
+    "outputFormat": "The distance grid, one row per line, values space-separated.",
+    "tests": [
+      {
+        "input": "3 3\n010\n000\n000\n",
+        "expected": "0 1 0\n0 0 0\n0 0 0\n",
+        "sample": true
+      },
+      {
+        "input": "3 3\n010\n011\n111\n",
+        "expected": "0 1 0\n0 1 1\n1 2 2\n",
+        "sample": true
+      },
+      {
+        "input": "1 5\n10001\n",
+        "expected": "1 0 0 0 1\n",
+        "sample": false
+      },
+      {
+        "input": "4 4\n1111\n1011\n1101\n0111\n",
+        "expected": "2 1 2 3\n1 0 1 2\n1 1 0 1\n0 1 1 2\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    rows, cols = map(int, lines[0].split())\n    g = [lines[1+i].strip() for i in range(rows)]\n    # TODO: seed the BFS queue with EVERY zero, then expand outward once\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int rows, cols; cin >> rows >> cols;\n    vector<string> g(rows);\n    for (auto& s : g) cin >> s;\n    // TODO: seed the BFS queue with every zero, then expand outward once\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "redundant-connection",
+    "title": "Redundant Connection",
+    "diff": "Medium",
+    "pattern": "Union-Find",
+    "week": 9,
+    "statement": "<p>A tree on n nodes had one extra edge added, creating exactly one cycle; return the edge to delete (the <b>last</b> one in the input that closes a cycle). Process edges in order with <b>union-find</b>: the first edge whose endpoints already share a root is the culprit. This is loop-closure bookkeeping in miniature \u2014 a pose graph does the same test to decide whether a new constraint adds a cycle.</p>",
+    "inputFormat": "Line 1: n (the number of nodes and of edges). Next n lines: 'u v' (1-based).",
+    "outputFormat": "The redundant edge, as 'u v'.",
+    "tests": [
+      {
+        "input": "3\n1 2\n1 3\n2 3\n",
+        "expected": "2 3\n",
+        "sample": true
+      },
+      {
+        "input": "5\n1 2\n2 3\n3 4\n1 4\n1 5\n",
+        "expected": "1 4\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2\n2 3\n3 4\n1 4\n",
+        "expected": "1 4\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 2\n2 3\n1 3\n",
+        "expected": "1 3\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    edges = [(int(data[1+2*i]), int(data[2+2*i])) for i in range(n)]\n    # TODO: union-find in input order; report the first edge that closes a cycle\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<int> par(n + 1);\n    iota(par.begin(), par.end(), 0);\n    // TODO: union-find in input order; report the first edge that closes a cycle\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "lfu-cache",
+    "title": "LFU Cache",
+    "diff": "Hard",
+    "pattern": "Design / Hashing",
+    "week": 10,
+    "statement": "<p>A cache that evicts the <b>least frequently used</b> key, breaking ties by least recently used \u2014 every operation in O(1). LRU needs one list; LFU needs a <i>list per frequency</i>: a value map, a frequency map, buckets of keys ordered by recency within each frequency, and a running <code>minFreq</code>. A hit moves its key from bucket f to bucket f+1; an eviction pops the oldest key from the <code>minFreq</code> bucket.</p><p>Process <code>put k v</code> and <code>get k</code>; every <code>get</code> prints the value or -1.</p>",
+    "inputFormat": "Line 1: capacity q. Next q lines: 'put k v' or 'get k'.",
+    "outputFormat": "One line per 'get': the value, or -1 if absent.",
+    "tests": [
+      {
+        "input": "2 8\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nget 3\nput 4 4\nget 1\n",
+        "expected": "1\n-1\n3\n-1\n",
+        "sample": true
+      },
+      {
+        "input": "0 2\nput 0 0\nget 0\n",
+        "expected": "-1\n",
+        "sample": true
+      },
+      {
+        "input": "2 7\nput 1 1\nget 1\nget 1\nput 2 2\nput 3 3\nget 2\nget 1\n",
+        "expected": "1\n1\n-1\n1\n",
+        "sample": false
+      },
+      {
+        "input": "3 8\nput 1 1\nput 2 2\nput 3 3\nget 1\nput 4 4\nget 2\nget 3\nget 4\n",
+        "expected": "1\n-1\n3\n4\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split('\\n')\n    cap, q = map(int, data[0].split())\n    # TODO: value map + freq map + per-frequency ordered buckets + minFreq\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int cap, q; cin >> cap >> q;\n    // TODO: value map + freq map + list<int> per frequency + minFreq\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "task-scheduler",
+    "title": "Task Scheduler",
+    "diff": "Medium",
+    "pattern": "Greedy / Counting",
+    "week": 11,
+    "statement": "<p>Identical tasks must be separated by at least <code>n</code> cooldown slots; each task takes one unit of time and idle slots count. Return the minimum total time.</p><p>The schedule is dictated by the <b>most frequent task</b>: it creates <code>mx - 1</code> frames of length <code>n + 1</code>, plus one final slot per task tied at that frequency. When there are enough distinct tasks to fill the gaps, no idling happens at all and the answer is simply the task count \u2014 hence the <code>max</code>. Exactly the reasoning behind rate-limited publisher scheduling in a robotics stack.</p>",
+    "inputFormat": "Line 1: the task letters, space-separated. Line 2: n (the cooldown).",
+    "outputFormat": "The minimum number of time units.",
+    "tests": [
+      {
+        "input": "A A A B B B\n2\n",
+        "expected": "8\n",
+        "sample": true
+      },
+      {
+        "input": "A A A B B B\n0\n",
+        "expected": "6\n",
+        "sample": true
+      },
+      {
+        "input": "A\n5\n",
+        "expected": "1\n",
+        "sample": false
+      },
+      {
+        "input": "A A A A B C D E F G\n2\n",
+        "expected": "10\n",
+        "sample": false
+      },
+      {
+        "input": "A B C D A B\n1\n",
+        "expected": "6\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    lines = sys.stdin.read().split('\\n')\n    tasks = lines[0].split(); n = int(lines[1])\n    # TODO: max(len(tasks), (maxCount - 1) * (n + 1) + tiesAtMax)\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    string line; getline(cin, line);\n    long long n; cin >> n;\n    // TODO: count letters; max(total, (maxCount-1)*(n+1) + tiesAtMax)\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "sliding-window-median",
+    "title": "Sliding Window Median",
+    "diff": "Hard",
+    "pattern": "Two Heaps / Ordered Window",
+    "week": 8,
+    "statement": "<p>Print the median of every window of size k as it slides across the stream. Re-sorting each window is O(n k log k); the interview answer keeps the window <b>ordered</b> and pays only for the one element that leaves and the one that arrives \u2014 a sorted container with binary-search insert/erase, or the two-heap (max-heap of the low half, min-heap of the high half) construction with lazy deletion.</p><p>Robotics reads this as a streaming <b>median filter</b>: the estimator that shrugs off spike outliers where a moving average would not. Print each median with 5 decimals.</p>",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "The n-k+1 window medians, space-separated, 5 decimals each.",
+    "tests": [
+      {
+        "input": "8 3\n1 3 -1 -3 5 3 6 7\n",
+        "expected": "1.00000 -1.00000 -1.00000 3.00000 5.00000 6.00000\n",
+        "sample": true
+      },
+      {
+        "input": "4 4\n1 2 3 4\n",
+        "expected": "2.50000\n",
+        "sample": true
+      },
+      {
+        "input": "5 1\n5 4 3 2 1\n",
+        "expected": "5.00000 4.00000 3.00000 2.00000 1.00000\n",
+        "sample": false
+      },
+      {
+        "input": "6 2\n1 1 2 2 3 3\n",
+        "expected": "1.00000 1.50000 2.00000 2.50000 3.00000\n",
+        "sample": false
+      },
+      {
+        "input": "7 5\n7 -2 0 9 4 4 1\n",
+        "expected": "4.00000 4.00000 4.00000\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "float",
+    "tol": 1e-06,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0]); k = int(data[1])\n    a = list(map(int, data[2:2+n]))\n    # TODO: keep the window sorted (bisect) or two heaps; print each median\n    # with 5 decimals\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, k; cin >> n >> k;\n    vector<long long> a(n);\n    for (auto& x : a) cin >> x;\n    // TODO: multiset window with an iterator at the middle, or two heaps\n    // print each median with 5 decimals\n    return 0;\n}\n"
+    }
+  },
+  {
+    "id": "valid-square",
+    "title": "Valid Square",
+    "diff": "Medium",
+    "pattern": "Geometry",
+    "week": 7,
+    "statement": "<p>Do four points (in any order) form a square? Sorting the points by angle or reasoning about which pair is a diagonal is a swamp; the robust test is metric: compute all <b>six squared distances</b>, sort them, and require the four smallest to be equal and non-zero and the two largest to be equal to twice a side. Squared distances keep everything in exact integer arithmetic \u2014 no floating-point comparisons, no epsilon.</p><p>The same 'compare invariants, not coordinates' move is how you check a rigid transform preserved a shape.</p>",
+    "inputFormat": "Line 1: 8 integers \u2014 x y for each of the four points, in any order.",
+    "outputFormat": "'true' or 'false'.",
+    "tests": [
+      {
+        "input": "0 0 1 1 1 0 0 1\n",
+        "expected": "true\n",
+        "sample": true
+      },
+      {
+        "input": "0 0 1 1 1 0 0 12\n",
+        "expected": "false\n",
+        "sample": true
+      },
+      {
+        "input": "1 0 -1 0 0 1 0 -1\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "0 0 0 0 0 0 0 0\n",
+        "expected": "false\n",
+        "sample": false
+      },
+      {
+        "input": "0 0 2 0 2 2 0 2\n",
+        "expected": "true\n",
+        "sample": false
+      },
+      {
+        "input": "0 0 1 2 3 1 2 -1\n",
+        "expected": "true\n",
+        "sample": false
+      }
+    ],
+    "category": "leetcode",
+    "checker": "exact",
+    "tol": 0.0,
+    "starter": {
+      "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    p = [(int(data[2*i]), int(data[2*i+1])) for i in range(4)]\n    # TODO: sort the six squared distances; 4 equal sides + 2 equal diagonals\n\nmain()\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    vector<pair<long long,long long>> p(4);\n    for (auto& q : p) cin >> q.first >> q.second;\n    // TODO: sort the six squared distances; 4 equal sides + 2 equal diagonals\n    return 0;\n}\n"
     }
   }
 ];

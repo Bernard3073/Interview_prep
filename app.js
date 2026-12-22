@@ -5,6 +5,7 @@
   const STORE_KEY = "rp_prep_progress_v1";
   const SOLVED_KEY = "rp_prep_solved";
   const THEME_KEY = "rp_prep_theme";
+  const { t } = I18N;
   const weeksEl = document.getElementById("weeks");
 
   // Problems solved in the in-site practice page.
@@ -21,6 +22,7 @@
   function render() {
     weeksEl.innerHTML = "";
     CURRICULUM.forEach((w) => {
+      const text = I18N.weekText(w);
       const card = document.createElement("a");
       card.className = "week-card";
       card.href = w.lecture;
@@ -29,17 +31,17 @@
       const nProblems = weekProblems(w).length;
       const nTopics = (w.topics || []).length;
       const meta = [
-        nTopics ? `${nTopics} topic${nTopics === 1 ? "" : "s"}` : "",
-        nProblems ? `${nProblems} problem${nProblems === 1 ? "" : "s"}` : "",
+        nTopics ? t(`${nTopics} topic${nTopics === 1 ? "" : "s"}`, `${nTopics} 個主題`) : "",
+        nProblems ? t(`${nProblems} problem${nProblems === 1 ? "" : "s"}`, `${nProblems} 題`) : "",
       ].filter(Boolean).join(" · ");
 
       const head = document.createElement("div");
       head.className = "week-head";
       head.innerHTML = `
-        <span class="week-num">Week ${w.week}</span>
+        <span class="week-num">${I18N.week(w.week)}</span>
         <div style="flex:1">
-          <h2>${w.title}</h2>
-          <p class="week-goal">${w.goal}</p>
+          <h2>${text.title}</h2>
+          <p class="week-goal">${text.goal}</p>
           ${meta ? `<p class="week-meta">${meta}</p>` : ""}
         </div>
         <span class="week-pct" data-pct>0%</span>
@@ -89,7 +91,9 @@
     applyTheme(cur);
   });
   document.getElementById("reset-btn").addEventListener("click", () => {
-    if (confirm("Reset ALL progress? This clears which problems are marked solved (your saved code is kept). This cannot be undone.")) {
+    if (confirm(t(
+      "Reset ALL progress? This clears which problems are marked solved (your saved code is kept). This cannot be undone.",
+      "要重設所有進度嗎？這會清除已解出的標記（保留你儲存的程式碼），而且無法復原。"))) {
       localStorage.removeItem(STORE_KEY);
       localStorage.removeItem(SOLVED_KEY);
       update();

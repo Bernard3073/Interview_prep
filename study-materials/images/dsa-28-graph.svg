@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="system-ui, sans-serif">
+  <rect width="760" height="380" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Graph representations and BFS layers</text>
+  <line x1="106.9" y1="113.8" x2="183.1" y2="86.2" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="105.2" y1="129.7" x2="184.8" y2="180.3" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="216.9" y1="86.2" x2="293.1" y2="113.8" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="215.2" y1="180.3" x2="294.8" y2="129.7" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="215.8" y1="198.6" x2="294.2" y2="241.4" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="325.2" y1="129.7" x2="404.8" y2="180.3" stroke="#2b3350" stroke-width="1.8"/>
+  <line x1="325.8" y1="241.4" x2="404.2" y2="198.6" stroke="#2b3350" stroke-width="1.8"/>
+  <circle cx="90.0" cy="120.0" r="18" fill="#1c2236" stroke="#22d3a6" stroke-width="2.2"/>
+  <text x="90.0" y="125.0" fill="#e8ecf6" font-size="14" text-anchor="middle">0</text>
+  <text x="90.0" y="96.0" fill="#22d3a6" font-size="11" text-anchor="middle" font-weight="bold">d=0</text>
+  <circle cx="200.0" cy="80.0" r="18" fill="#1c2236" stroke="#5b9dff" stroke-width="2.2"/>
+  <text x="200.0" y="85.0" fill="#e8ecf6" font-size="14" text-anchor="middle">1</text>
+  <text x="200.0" y="56.0" fill="#5b9dff" font-size="11" text-anchor="middle" font-weight="bold">d=1</text>
+  <circle cx="200.0" cy="190.0" r="18" fill="#1c2236" stroke="#5b9dff" stroke-width="2.2"/>
+  <text x="200.0" y="195.0" fill="#e8ecf6" font-size="14" text-anchor="middle">2</text>
+  <text x="200.0" y="166.0" fill="#5b9dff" font-size="11" text-anchor="middle" font-weight="bold">d=1</text>
+  <circle cx="310.0" cy="120.0" r="18" fill="#1c2236" stroke="#ff8a4c" stroke-width="2.2"/>
+  <text x="310.0" y="125.0" fill="#e8ecf6" font-size="14" text-anchor="middle">3</text>
+  <text x="310.0" y="96.0" fill="#ff8a4c" font-size="11" text-anchor="middle" font-weight="bold">d=2</text>
+  <circle cx="310.0" cy="250.0" r="18" fill="#1c2236" stroke="#ff8a4c" stroke-width="2.2"/>
+  <text x="310.0" y="255.0" fill="#e8ecf6" font-size="14" text-anchor="middle">4</text>
+  <text x="310.0" y="226.0" fill="#ff8a4c" font-size="11" text-anchor="middle" font-weight="bold">d=2</text>
+  <circle cx="420.0" cy="190.0" r="18" fill="#1c2236" stroke="#b18cff" stroke-width="2.2"/>
+  <text x="420.0" y="195.0" fill="#e8ecf6" font-size="14" text-anchor="middle">5</text>
+  <text x="420.0" y="166.0" fill="#b18cff" font-size="11" text-anchor="middle" font-weight="bold">d=3</text>
+  <text x="60.0" y="300.0" fill="#e8ecf6" font-size="12" text-anchor="start">BFS from 0: layer d = fewest edges from the source</text>
+  <rect x="60.0" y="312.0" width="14.0" height="14.0" rx="0" fill="#22d3a6" stroke="#22d3a6" stroke-width="1"/>
+  <text x="80.0" y="324.0" fill="#22d3a6" font-size="12" text-anchor="start">layer 0</text>
+  <rect x="160.0" y="312.0" width="14.0" height="14.0" rx="0" fill="#5b9dff" stroke="#5b9dff" stroke-width="1"/>
+  <text x="180.0" y="324.0" fill="#5b9dff" font-size="12" text-anchor="start">layer 1</text>
+  <rect x="260.0" y="312.0" width="14.0" height="14.0" rx="0" fill="#ff8a4c" stroke="#ff8a4c" stroke-width="1"/>
+  <text x="280.0" y="324.0" fill="#ff8a4c" font-size="12" text-anchor="start">layer 2</text>
+  <rect x="360.0" y="312.0" width="14.0" height="14.0" rx="0" fill="#b18cff" stroke="#b18cff" stroke-width="1"/>
+  <text x="380.0" y="324.0" fill="#b18cff" font-size="12" text-anchor="start">layer 3</text>
+  <text x="500.0" y="66.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">adjacency list  O(V + E)</text>
+  <rect x="500.0" y="80.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="98.7" fill="#9aa6c2" font-size="13" text-anchor="middle">0</text>
+  <rect x="546.0" y="80.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="98.3" fill="#e8ecf6" font-size="12" text-anchor="middle">1</text>
+  <rect x="580.0" y="80.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="98.3" fill="#e8ecf6" font-size="12" text-anchor="middle">2</text>
+  <line x1="534.0" y1="94.0" x2="541.0" y2="94.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,94.0 540.0,91.5 540.0,96.5" fill="#9aa6c2"/>
+  <rect x="500.0" y="114.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="132.7" fill="#9aa6c2" font-size="13" text-anchor="middle">1</text>
+  <rect x="546.0" y="114.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="132.3" fill="#e8ecf6" font-size="12" text-anchor="middle">0</text>
+  <rect x="580.0" y="114.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="132.3" fill="#e8ecf6" font-size="12" text-anchor="middle">3</text>
+  <line x1="534.0" y1="128.0" x2="541.0" y2="128.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,128.0 540.0,125.5 540.0,130.5" fill="#9aa6c2"/>
+  <rect x="500.0" y="148.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="166.7" fill="#9aa6c2" font-size="13" text-anchor="middle">2</text>
+  <rect x="546.0" y="148.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="166.3" fill="#e8ecf6" font-size="12" text-anchor="middle">0</text>
+  <rect x="580.0" y="148.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="166.3" fill="#e8ecf6" font-size="12" text-anchor="middle">3</text>
+  <rect x="614.0" y="148.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="629.0" y="166.3" fill="#e8ecf6" font-size="12" text-anchor="middle">4</text>
+  <line x1="534.0" y1="162.0" x2="541.0" y2="162.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,162.0 540.0,159.5 540.0,164.5" fill="#9aa6c2"/>
+  <rect x="500.0" y="182.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="200.7" fill="#9aa6c2" font-size="13" text-anchor="middle">3</text>
+  <rect x="546.0" y="182.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="200.3" fill="#e8ecf6" font-size="12" text-anchor="middle">1</text>
+  <rect x="580.0" y="182.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="200.3" fill="#e8ecf6" font-size="12" text-anchor="middle">2</text>
+  <rect x="614.0" y="182.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="629.0" y="200.3" fill="#e8ecf6" font-size="12" text-anchor="middle">5</text>
+  <line x1="534.0" y1="196.0" x2="541.0" y2="196.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,196.0 540.0,193.5 540.0,198.5" fill="#9aa6c2"/>
+  <rect x="500.0" y="216.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="234.7" fill="#9aa6c2" font-size="13" text-anchor="middle">4</text>
+  <rect x="546.0" y="216.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="234.3" fill="#e8ecf6" font-size="12" text-anchor="middle">2</text>
+  <rect x="580.0" y="216.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="234.3" fill="#e8ecf6" font-size="12" text-anchor="middle">5</text>
+  <line x1="534.0" y1="230.0" x2="541.0" y2="230.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,230.0 540.0,227.5 540.0,232.5" fill="#9aa6c2"/>
+  <rect x="500.0" y="250.0" width="34.0" height="28.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="517.0" y="268.7" fill="#9aa6c2" font-size="13" text-anchor="middle">5</text>
+  <rect x="546.0" y="250.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="561.0" y="268.3" fill="#e8ecf6" font-size="12" text-anchor="middle">3</text>
+  <rect x="580.0" y="250.0" width="30.0" height="28.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="595.0" y="268.3" fill="#e8ecf6" font-size="12" text-anchor="middle">4</text>
+  <line x1="534.0" y1="264.0" x2="541.0" y2="264.0" stroke="#9aa6c2" stroke-width="1.2"/>
+  <polygon points="545.0,264.0 540.0,261.5 540.0,266.5" fill="#9aa6c2"/>
+  <text x="500.0" y="302.0" fill="#9aa6c2" font-size="12" text-anchor="start">matrix: O(V²) space,</text>
+  <text x="500.0" y="320.0" fill="#9aa6c2" font-size="12" text-anchor="start">O(1) "is u–v an edge?"</text>
+  <text x="500.0" y="346.0" fill="#9aa6c2" font-size="12" text-anchor="start">list: O(V + E) space,</text>
+  <text x="500.0" y="364.0" fill="#9aa6c2" font-size="12" text-anchor="start">fast neighbour loops</text>
+</svg>

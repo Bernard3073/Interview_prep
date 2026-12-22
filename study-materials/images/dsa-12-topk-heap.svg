@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" font-family="system-ui, sans-serif">
+  <rect width="720" height="320" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Top-3 largest from a stream — keep a min-heap of size k = 3</text>
+  <text x="20.0" y="60.0" fill="#9aa6c2" font-size="12" text-anchor="start">stream:</text>
+  <rect x="80.0" y="44.0" width="40.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="100.0" y="63.7" fill="#e8ecf6" font-size="13" text-anchor="middle">7</text>
+  <rect x="120.0" y="44.0" width="40.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="140.0" y="63.7" fill="#e8ecf6" font-size="13" text-anchor="middle">3</text>
+  <rect x="160.0" y="44.0" width="40.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="63.7" fill="#e8ecf6" font-size="13" text-anchor="middle">12</text>
+  <rect x="200.0" y="44.0" width="40.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="220.0" y="63.7" fill="#e8ecf6" font-size="13" text-anchor="middle">5</text>
+  <line x1="91.1" y1="155.6" x2="68.9" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="108.9" y1="155.6" x2="131.1" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="100.0" cy="140.0" r="18" fill="#3a2a1f" stroke="#ff8a4c" stroke-width="1.5"/>
+  <text x="100.0" y="145.0" fill="#e8ecf6" font-size="14" text-anchor="middle">5</text>
+  <circle cx="60.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="60.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">8</text>
+  <circle cx="140.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="140.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">9</text>
+  <text x="100.0" y="260.0" fill="#e8ecf6" font-size="12" text-anchor="middle">heap top = 5 (smallest of top-3)</text>
+  <line x1="200.0" y1="175.0" x2="243.6" y2="175.0" stroke="#9aa6c2" stroke-width="1.6"/>
+  <polygon points="250.0,175.0 242.0,171.0 242.0,179.0" fill="#9aa6c2"/>
+  <text x="225.0" y="165.0" fill="#ff8a4c" font-size="13" text-anchor="middle" font-weight="bold">7</text>
+  <line x1="321.1" y1="155.6" x2="298.9" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="338.9" y1="155.6" x2="361.1" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="330.0" cy="140.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="330.0" y="145.0" fill="#e8ecf6" font-size="14" text-anchor="middle">7</text>
+  <circle cx="290.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="290.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">8</text>
+  <circle cx="370.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="370.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">9</text>
+  <text x="330.0" y="260.0" fill="#e8ecf6" font-size="12" text-anchor="middle">7 &gt; 5: replace top, sift down</text>
+  <line x1="430.0" y1="175.0" x2="473.6" y2="175.0" stroke="#9aa6c2" stroke-width="1.6"/>
+  <polygon points="480.0,175.0 472.0,171.0 472.0,179.0" fill="#9aa6c2"/>
+  <text x="455.0" y="165.0" fill="#ff5c7a" font-size="13" text-anchor="middle" font-weight="bold">3</text>
+  <line x1="551.1" y1="155.6" x2="528.9" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="568.9" y1="155.6" x2="591.1" y2="194.4" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="560.0" cy="140.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="560.0" y="145.0" fill="#e8ecf6" font-size="14" text-anchor="middle">7</text>
+  <circle cx="520.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="520.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">8</text>
+  <circle cx="600.0" cy="210.0" r="18" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="600.0" y="215.0" fill="#e8ecf6" font-size="14" text-anchor="middle">9</text>
+  <text x="560.0" y="260.0" fill="#e8ecf6" font-size="12" text-anchor="middle">3 &lt; 7: ignore</text>
+  <text x="20.0" y="296.0" fill="#9aa6c2" font-size="12" text-anchor="start">n items, heap of k → O(n log k) time, O(k) memory.  For top-k SMALLEST use a max-heap.</text>
+</svg>

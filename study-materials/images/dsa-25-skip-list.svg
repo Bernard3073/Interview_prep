@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="system-ui, sans-serif">
+  <rect width="760" height="380" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Skip list — search(40)</text>
+  <text x="18.0" y="305.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">L0</text>
+  <line x1="112.0" y1="300.0" x2="153.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="158.0,300.0 152.0,297.0 152.0,303.0" fill="#4a5270"/>
+  <line x1="202.0" y1="300.0" x2="223.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="228.0,300.0 222.0,297.0 222.0,303.0" fill="#4a5270"/>
+  <line x1="272.0" y1="300.0" x2="293.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="298.0,300.0 292.0,297.0 292.0,303.0" fill="#4a5270"/>
+  <line x1="342.0" y1="300.0" x2="363.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="368.0,300.0 362.0,297.0 362.0,303.0" fill="#4a5270"/>
+  <line x1="412.0" y1="300.0" x2="433.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="438.0,300.0 432.0,297.0 432.0,303.0" fill="#4a5270"/>
+  <line x1="482.0" y1="300.0" x2="503.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="508.0,300.0 502.0,297.0 502.0,303.0" fill="#4a5270"/>
+  <line x1="552.0" y1="300.0" x2="573.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="578.0,300.0 572.0,297.0 572.0,303.0" fill="#4a5270"/>
+  <line x1="622.0" y1="300.0" x2="643.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="648.0,300.0 642.0,297.0 642.0,303.0" fill="#4a5270"/>
+  <line x1="692.0" y1="300.0" x2="725.2" y2="300.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="730.0,300.0 724.0,297.0 724.0,303.0" fill="#4a5270"/>
+  <text x="18.0" y="241.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">L1</text>
+  <line x1="112.0" y1="236.0" x2="223.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="228.0,236.0 222.0,233.0 222.0,239.0" fill="#4a5270"/>
+  <line x1="272.0" y1="236.0" x2="293.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="298.0,236.0 292.0,233.0 292.0,239.0" fill="#4a5270"/>
+  <line x1="342.0" y1="236.0" x2="433.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="438.0,236.0 432.0,233.0 432.0,239.0" fill="#4a5270"/>
+  <line x1="482.0" y1="236.0" x2="573.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="578.0,236.0 572.0,233.0 572.0,239.0" fill="#4a5270"/>
+  <line x1="622.0" y1="236.0" x2="643.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="648.0,236.0 642.0,233.0 642.0,239.0" fill="#4a5270"/>
+  <line x1="692.0" y1="236.0" x2="725.2" y2="236.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="730.0,236.0 724.0,233.0 724.0,239.0" fill="#4a5270"/>
+  <text x="18.0" y="177.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">L2</text>
+  <line x1="112.0" y1="172.0" x2="293.2" y2="172.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="298.0,172.0 292.0,169.0 292.0,175.0" fill="#4a5270"/>
+  <line x1="342.0" y1="172.0" x2="573.2" y2="172.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="578.0,172.0 572.0,169.0 572.0,175.0" fill="#4a5270"/>
+  <line x1="622.0" y1="172.0" x2="725.2" y2="172.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="730.0,172.0 724.0,169.0 724.0,175.0" fill="#4a5270"/>
+  <text x="18.0" y="113.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">L3</text>
+  <line x1="112.0" y1="108.0" x2="573.2" y2="108.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="578.0,108.0 572.0,105.0 572.0,111.0" fill="#4a5270"/>
+  <line x1="622.0" y1="108.0" x2="725.2" y2="108.0" stroke="#4a5270" stroke-width="1.2"/>
+  <polygon points="730.0,108.0 724.0,105.0 724.0,111.0" fill="#4a5270"/>
+  <rect x="68.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="90.0" y="304.0" fill="#9aa6c2" font-size="11" text-anchor="middle">head</text>
+  <rect x="158.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">5</text>
+  <rect x="228.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="250.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <rect x="298.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="320.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <rect x="368.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="390.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <rect x="438.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="460.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">35</text>
+  <rect x="508.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1d3b33" stroke="#22d3a6" stroke-width="1"/>
+  <text x="530.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">40</text>
+  <rect x="578.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="600.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">50</text>
+  <rect x="648.0" y="284.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="670.0" y="305.0" fill="#e8ecf6" font-size="14" text-anchor="middle">70</text>
+  <rect x="68.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="90.0" y="240.0" fill="#9aa6c2" font-size="11" text-anchor="middle"></text>
+  <rect x="228.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="250.0" y="241.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <rect x="298.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="320.0" y="241.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <rect x="438.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="460.0" y="241.0" fill="#e8ecf6" font-size="14" text-anchor="middle">35</text>
+  <rect x="578.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="600.0" y="241.0" fill="#e8ecf6" font-size="14" text-anchor="middle">50</text>
+  <rect x="648.0" y="220.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="670.0" y="241.0" fill="#e8ecf6" font-size="14" text-anchor="middle">70</text>
+  <rect x="68.0" y="156.0" width="44.0" height="32.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="90.0" y="176.0" fill="#9aa6c2" font-size="11" text-anchor="middle"></text>
+  <rect x="298.0" y="156.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="320.0" y="177.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <rect x="578.0" y="156.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="600.0" y="177.0" fill="#e8ecf6" font-size="14" text-anchor="middle">50</text>
+  <rect x="68.0" y="92.0" width="44.0" height="32.0" rx="0" fill="#262c44" stroke="#2b3350" stroke-width="1"/>
+  <text x="90.0" y="112.0" fill="#9aa6c2" font-size="11" text-anchor="middle"></text>
+  <rect x="578.0" y="92.0" width="44.0" height="32.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="600.0" y="113.0" fill="#e8ecf6" font-size="14" text-anchor="middle">50</text>
+  <line x1="116.0" y1="110.0" x2="116.0" y2="148.4" stroke="#ff8a4c" stroke-width="2.2"/>
+  <polygon points="116.0,154.0 119.5,147.0 112.5,147.0" fill="#ff8a4c"/>
+  <line x1="104.0" y1="150.0" x2="300.4" y2="150.0" stroke="#ff8a4c" stroke-width="2.2"/>
+  <polygon points="306.0,150.0 299.0,146.5 299.0,153.5" fill="#ff8a4c"/>
+  <line x1="346.0" y1="174.0" x2="346.0" y2="212.4" stroke="#ff8a4c" stroke-width="2.2"/>
+  <polygon points="346.0,218.0 349.5,211.0 342.5,211.0" fill="#ff8a4c"/>
+  <line x1="334.0" y1="214.0" x2="440.4" y2="214.0" stroke="#ff8a4c" stroke-width="2.2"/>
+  <polygon points="446.0,214.0 439.0,210.5 439.0,217.5" fill="#ff8a4c"/>
+  <line x1="486.0" y1="238.0" x2="486.0" y2="276.4" stroke="#ff8a4c" stroke-width="2.2"/>
+  <polygon points="486.0,282.0 489.5,275.0 482.5,275.0" fill="#ff8a4c"/>
+  <line x1="486.0" y1="278.0" x2="510.4" y2="278.0" stroke="#22d3a6" stroke-width="2.2"/>
+  <polygon points="516.0,278.0 509.0,274.5 509.0,281.5" fill="#22d3a6"/>
+  <text x="20.0" y="344.0" fill="#ff8a4c" font-size="12" text-anchor="start">orange = search path: at each level go right while next &lt; 40, else drop down.  Expected O(log n).</text>
+  <text x="20.0" y="364.0" fill="#9aa6c2" font-size="12" text-anchor="start">Insert records the last node per level (update[]) on this same walk, then splices in at a random height.</text>
+</svg>

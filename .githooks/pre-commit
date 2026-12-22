@@ -2,7 +2,7 @@
 # Repo pre-commit hook. Independent checks, each gated on what's staged so
 # unrelated commits aren't slowed down. Each markdown tree feeds its own build;
 # the regenerated output is staged so generated files never go stale in history:
-#   study-materials/*.md (top level)            -> build_lectures.cjs  -> lectures-data.js
+#   study-materials/*.md, study-materials/zh/   -> build_lectures.cjs  -> lectures-data.js
 #   study-materials/leetcode-topics/*.md        -> build_topics.cjs    -> topics-data.js
 #   study-materials/data-structure-topics/*.md  -> build_ds_topics.cjs -> ds-topics-data.js
 # Plus: validate the gen_problems.py <-> problems.js <-> curriculum.js contract.
@@ -32,10 +32,11 @@ rebuild() {
 # 1. Auto-rebuild rendered pages when their source markdown changes. Gate each
 #    build on its own tree so an edit only rebuilds the file it actually feeds.
 #    leetcode-topics/ and data-structure-topics/ are matched (and excluded) first
-#    so the lectures pattern picks up only top-level study-materials/*.md.
+#    so the lectures pattern picks up only top-level study-materials/*.md
+#    and their translations in study-materials/zh/.
 rebuild '^study-materials/leetcode-topics/.*\.md$'       build_topics.cjs    topics-data.js
 rebuild '^study-materials/data-structure-topics/.*\.md$' build_ds_topics.cjs ds-topics-data.js
-rebuild '^study-materials/[^/]*\.md$'                     build_lectures.cjs  lectures-data.js
+rebuild '^study-materials/\(zh/\)\{0,1\}[^/]*\.md$'     build_lectures.cjs  lectures-data.js
 
 # 2. Validate problems/curriculum consistency.
 if echo "$changed" | grep -Eq '^(gen_problems\.py|problems\.js|curriculum\.js)$'; then
@@ -44,6 +45,15 @@ if echo "$changed" | grep -Eq '^(gen_problems\.py|problems\.js|curriculum\.js)$'
         echo "" >&2
         echo "pre-commit: validation failed; commit aborted." >&2
         echo "  Fix gen_problems.py (and rerun it), or commit with --no-verify to bypass." >&2
+        exit 1
+    fi
+fi
+
+# 3. Validate the Traditional Chinese translations.
+if echo "$changed" | grep -Eq '^(problems|curriculum)(-zh)?\.js$|^study-materials/.*\.md$'; then
+    echo "pre-commit: checking zh translations..."
+    if ! node check_i18n.cjs; then
+        echo "pre-commit: zh translation incomplete; commit aborted (--no-verify to bypass)." >&2
         exit 1
     fi
 fi

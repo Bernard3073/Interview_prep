@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" font-family="system-ui, sans-serif">
+  <rect width="640" height="430" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">Infix → postfix (shunting-yard):  a + b * ( c − d )</text>
+  <text x="30.0" y="66.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">token</text>
+  <text x="110.0" y="66.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">action</text>
+  <text x="290.0" y="66.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">operator stack</text>
+  <text x="440.0" y="66.0" fill="#9aa6c2" font-size="12" text-anchor="start" font-weight="bold">output</text>
+  <rect x="20.0" y="73.0" width="600.0" height="30.0" rx="0" fill="#141a2b" stroke="none" stroke-width="1"/>
+  <text x="30.0" y="92.0" fill="#e8ecf6" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">a</text>
+  <text x="110.0" y="92.0" fill="#e8ecf6" font-size="12" text-anchor="start">output</text>
+  <text x="290.0" y="92.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace"></text>
+  <text x="440.0" y="92.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">a</text>
+  <text x="30.0" y="122.0" fill="#ff8a4c" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">+</text>
+  <text x="110.0" y="122.0" fill="#e8ecf6" font-size="12" text-anchor="start">push</text>
+  <text x="290.0" y="122.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+</text>
+  <text x="440.0" y="122.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">a</text>
+  <rect x="20.0" y="133.0" width="600.0" height="30.0" rx="0" fill="#141a2b" stroke="none" stroke-width="1"/>
+  <text x="30.0" y="152.0" fill="#e8ecf6" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">b</text>
+  <text x="110.0" y="152.0" fill="#e8ecf6" font-size="12" text-anchor="start">output</text>
+  <text x="290.0" y="152.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+</text>
+  <text x="440.0" y="152.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">ab</text>
+  <text x="30.0" y="182.0" fill="#ff8a4c" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">*</text>
+  <text x="110.0" y="182.0" fill="#e8ecf6" font-size="12" text-anchor="start">push</text>
+  <text x="290.0" y="182.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*</text>
+  <text x="440.0" y="182.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">ab</text>
+  <rect x="20.0" y="193.0" width="600.0" height="30.0" rx="0" fill="#141a2b" stroke="none" stroke-width="1"/>
+  <text x="30.0" y="212.0" fill="#ff8a4c" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">(</text>
+  <text x="110.0" y="212.0" fill="#e8ecf6" font-size="12" text-anchor="start">push</text>
+  <text x="290.0" y="212.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*(</text>
+  <text x="440.0" y="212.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">ab</text>
+  <text x="30.0" y="242.0" fill="#e8ecf6" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">c</text>
+  <text x="110.0" y="242.0" fill="#e8ecf6" font-size="12" text-anchor="start">output</text>
+  <text x="290.0" y="242.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*(</text>
+  <text x="440.0" y="242.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">abc</text>
+  <rect x="20.0" y="253.0" width="600.0" height="30.0" rx="0" fill="#141a2b" stroke="none" stroke-width="1"/>
+  <text x="30.0" y="272.0" fill="#ff8a4c" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">-</text>
+  <text x="110.0" y="272.0" fill="#e8ecf6" font-size="12" text-anchor="start">push</text>
+  <text x="290.0" y="272.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*(-</text>
+  <text x="440.0" y="272.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">abc</text>
+  <text x="30.0" y="302.0" fill="#e8ecf6" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">d</text>
+  <text x="110.0" y="302.0" fill="#e8ecf6" font-size="12" text-anchor="start">output</text>
+  <text x="290.0" y="302.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*(-</text>
+  <text x="440.0" y="302.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">abcd</text>
+  <rect x="20.0" y="313.0" width="600.0" height="30.0" rx="0" fill="#141a2b" stroke="none" stroke-width="1"/>
+  <text x="30.0" y="332.0" fill="#ff8a4c" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">)</text>
+  <text x="110.0" y="332.0" fill="#e8ecf6" font-size="12" text-anchor="start">pop until (</text>
+  <text x="290.0" y="332.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">+*</text>
+  <text x="440.0" y="332.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">abcd-</text>
+  <text x="30.0" y="362.0" fill="#e8ecf6" font-size="14" text-anchor="start" font-weight="bold" font-family="ui-monospace, Menlo, monospace">end</text>
+  <text x="110.0" y="362.0" fill="#e8ecf6" font-size="12" text-anchor="start">pop all</text>
+  <text x="290.0" y="362.0" fill="#5b9dff" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace"></text>
+  <text x="440.0" y="362.0" fill="#22d3a6" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, monospace">abcd-*+</text>
+  <text x="30.0" y="398.0" fill="#22d3a6" font-size="13" text-anchor="start" font-weight="bold">Result: a b c d - * +   — then evaluate it with the stack above.</text>
+</svg>

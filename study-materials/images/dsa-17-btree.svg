@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="system-ui, sans-serif">
+  <rect width="760" height="430" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">B-tree and B+ tree</text>
+  <text x="20.0" y="62.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">B-tree of order 3 (≤ 2 keys per node): insert 30 into [10 | 20]</text>
+  <rect x="40.0" y="90.0" width="36.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="58.0" y="109.7" fill="#e8ecf6" font-size="13" text-anchor="middle">10</text>
+  <rect x="76.0" y="90.0" width="36.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="94.0" y="109.7" fill="#e8ecf6" font-size="13" text-anchor="middle">20</text>
+  <text x="130.0" y="110.0" fill="#ff8a4c" font-size="13" text-anchor="start">+30 →</text>
+  <rect x="190.0" y="90.0" width="36.0" height="30.0" rx="0" fill="#3a2430" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="208.0" y="109.7" fill="#e8ecf6" font-size="13" text-anchor="middle">10</text>
+  <rect x="226.0" y="90.0" width="36.0" height="30.0" rx="0" fill="#3a2430" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="244.0" y="109.7" fill="#e8ecf6" font-size="13" text-anchor="middle">20</text>
+  <rect x="262.0" y="90.0" width="36.0" height="30.0" rx="0" fill="#3a2430" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="280.0" y="109.7" fill="#e8ecf6" font-size="13" text-anchor="middle">30</text>
+  <text x="190.0" y="140.0" fill="#ff5c7a" font-size="11" text-anchor="start">overflow (3 keys)</text>
+  <text x="320.0" y="110.0" fill="#ff8a4c" font-size="13" text-anchor="start">split →</text>
+  <rect x="470.0" y="76.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#22d3a6" stroke-width="2"/>
+  <text x="488.0" y="95.7" fill="#e8ecf6" font-size="13" text-anchor="middle">20</text>
+  <rect x="400.0" y="146.0" width="36.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="418.0" y="165.7" fill="#e8ecf6" font-size="13" text-anchor="middle">10</text>
+  <rect x="540.0" y="146.0" width="36.0" height="30.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="558.0" y="165.7" fill="#e8ecf6" font-size="13" text-anchor="middle">30</text>
+  <line x1="478.0" y1="106.0" x2="418.0" y2="146.0" stroke="#9aa6c2" stroke-width="1.5"/>
+  <line x1="498.0" y1="106.0" x2="558.0" y2="146.0" stroke="#9aa6c2" stroke-width="1.5"/>
+  <text x="600.0" y="92.0" fill="#9aa6c2" font-size="12" text-anchor="start">middle key moves up;</text>
+  <text x="600.0" y="110.0" fill="#9aa6c2" font-size="12" text-anchor="start">tree grows at the root,</text>
+  <text x="600.0" y="128.0" fill="#9aa6c2" font-size="12" text-anchor="start">so all leaves stay at</text>
+  <text x="600.0" y="146.0" fill="#9aa6c2" font-size="12" text-anchor="start">the same depth</text>
+  <text x="20.0" y="220.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">B+ tree: internal nodes are only an index; all records live in leaves, which form a linked list</text>
+  <rect x="300.0" y="246.0" width="36.0" height="30.0" rx="0" fill="#1c2c4a" stroke="#2b3350" stroke-width="1"/>
+  <text x="318.0" y="265.7" fill="#e8ecf6" font-size="13" text-anchor="middle">20</text>
+  <rect x="336.0" y="246.0" width="36.0" height="30.0" rx="0" fill="#1c2c4a" stroke="#2b3350" stroke-width="1"/>
+  <text x="354.0" y="265.7" fill="#e8ecf6" font-size="13" text-anchor="middle">40</text>
+  <rect x="60.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="78.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">5</text>
+  <rect x="96.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="114.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">10</text>
+  <rect x="132.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="150.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">15</text>
+  <line x1="300.0" y1="276.0" x2="114.0" y2="330.0" stroke="#9aa6c2" stroke-width="1.5"/>
+  <text x="114.0" y="378.0" fill="#9aa6c2" font-size="10" text-anchor="middle">rows…</text>
+  <rect x="290.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="308.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">20</text>
+  <rect x="326.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="344.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">30</text>
+  <line x1="336.0" y1="276.0" x2="326.0" y2="330.0" stroke="#9aa6c2" stroke-width="1.5"/>
+  <text x="326.0" y="378.0" fill="#9aa6c2" font-size="10" text-anchor="middle">rows…</text>
+  <rect x="500.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="518.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">40</text>
+  <rect x="536.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="554.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">50</text>
+  <rect x="572.0" y="330.0" width="36.0" height="30.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="590.0" y="349.7" fill="#e8ecf6" font-size="13" text-anchor="middle">60</text>
+  <line x1="372.0" y1="276.0" x2="554.0" y2="330.0" stroke="#9aa6c2" stroke-width="1.5"/>
+  <text x="554.0" y="378.0" fill="#9aa6c2" font-size="10" text-anchor="middle">rows…</text>
+  <line x1="168.0" y1="345.0" x2="281.6" y2="345.0" stroke="#22d3a6" stroke-width="1.6"/>
+  <polygon points="288.0,345.0 280.0,341.0 280.0,349.0" fill="#22d3a6"/>
+  <line x1="362.0" y1="345.0" x2="491.6" y2="345.0" stroke="#22d3a6" stroke-width="1.6"/>
+  <polygon points="498.0,345.0 490.0,341.0 490.0,349.0" fill="#22d3a6"/>
+  <text x="20.0" y="406.0" fill="#9aa6c2" font-size="12" text-anchor="start">Range query "20 ≤ k ≤ 50": descend once, then walk the leaf list.  Fanout in the hundreds → 3–4 levels = 3–4 disk reads.</text>
+</svg>

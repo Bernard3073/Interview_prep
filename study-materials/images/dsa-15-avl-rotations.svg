@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="system-ui, sans-serif">
+  <rect width="760" height="420" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">AVL rebalancing (numbers beside nodes = balance factor, height(L) − height(R))</text>
+  <text x="20.0" y="66.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">LL case (inserted into the Left child's Left subtree) → right-rotate at the unbalanced node</text>
+  <line x1="176.9" y1="110.9" x2="143.1" y2="139.1" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="116.9" y1="160.9" x2="83.1" y2="189.1" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="70.0" cy="200.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="70.0" y="205.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <text x="91.0" y="187.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="130.0" cy="150.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="130.0" y="155.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <text x="151.0" y="137.0" fill="#ffd166" font-size="11" text-anchor="start">1</text>
+  <circle cx="190.0" cy="100.0" r="17" fill="#1c2236" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="190.0" y="105.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <text x="211.0" y="87.0" fill="#ff5c7a" font-size="11" text-anchor="start">2</text>
+  <text x="240.0" y="160.0" fill="#ff8a4c" font-size="13" text-anchor="start">rightRotate(30) →</text>
+  <line x1="448.2" y1="122.2" x2="418.5" y2="152.8" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="471.8" y1="122.2" x2="501.5" y2="152.8" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="406.7" cy="165.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="406.7" y="170.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <text x="427.7" y="152.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="460.0" cy="110.0" r="17" fill="#1c2236" stroke="#22d3a6" stroke-width="2"/>
+  <text x="460.0" y="115.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <text x="481.0" y="97.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="513.3" cy="165.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="513.3" y="170.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <text x="534.3" y="152.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <text x="560.0" y="110.0" fill="#9aa6c2" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, monospace">child = node-&gt;left;</text>
+  <text x="560.0" y="128.0" fill="#9aa6c2" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, monospace">node-&gt;left = child-&gt;right;</text>
+  <text x="560.0" y="146.0" fill="#9aa6c2" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, monospace">child-&gt;right = node;</text>
+  <text x="560.0" y="164.0" fill="#9aa6c2" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, monospace">fix heights; return child;</text>
+  <text x="20.0" y="246.0" fill="#5b9dff" font-size="13" text-anchor="start" font-weight="bold">LR case (Left child's Right subtree) → left-rotate the child first, then right-rotate</text>
+  <line x1="147.9" y1="287.2" x2="72.1" y2="322.8" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="69.1" y1="341.6" x2="97.6" y2="368.4" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="56.7" cy="330.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="56.7" y="335.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <text x="77.7" y="317.0" fill="#ffd166" font-size="11" text-anchor="start">-1</text>
+  <circle cx="110.0" cy="380.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="110.0" y="385.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <text x="131.0" y="367.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="163.3" cy="280.0" r="17" fill="#1c2236" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="163.3" y="285.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <text x="184.3" y="267.0" fill="#ff5c7a" font-size="11" text-anchor="start">2</text>
+  <text x="200.0" y="330.0" fill="#ff8a4c" font-size="12" text-anchor="start">leftRotate(10) →</text>
+  <line x1="425.1" y1="292.4" x2="401.6" y2="317.6" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="378.4" y1="342.4" x2="354.9" y2="367.6" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="343.3" cy="380.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="343.3" y="385.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <text x="364.3" y="367.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="390.0" cy="330.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="390.0" y="335.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <text x="411.0" y="317.0" fill="#ffd166" font-size="11" text-anchor="start">1</text>
+  <circle cx="436.7" cy="280.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="436.7" y="285.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <text x="457.7" y="267.0" fill="#ff5c7a" font-size="11" text-anchor="start">2</text>
+  <text x="470.0" y="330.0" fill="#ff8a4c" font-size="12" text-anchor="start">rightRotate(30) →</text>
+  <line x1="659.0" y1="303.0" x2="634.3" y2="332.0" stroke="#2b3350" stroke-width="1.6"/>
+  <line x1="681.0" y1="303.0" x2="705.7" y2="332.0" stroke="#2b3350" stroke-width="1.6"/>
+  <circle cx="623.3" cy="345.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="623.3" y="350.0" fill="#e8ecf6" font-size="14" text-anchor="middle">10</text>
+  <text x="644.3" y="332.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="670.0" cy="290.0" r="17" fill="#1c2236" stroke="#22d3a6" stroke-width="2"/>
+  <text x="670.0" y="295.0" fill="#e8ecf6" font-size="14" text-anchor="middle">20</text>
+  <text x="691.0" y="277.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <circle cx="716.7" cy="345.0" r="17" fill="#1c2236" stroke="#2b3350" stroke-width="1.5"/>
+  <text x="716.7" y="350.0" fill="#e8ecf6" font-size="14" text-anchor="middle">30</text>
+  <text x="737.7" y="332.0" fill="#ffd166" font-size="11" text-anchor="start">0</text>
+  <text x="20.0" y="408.0" fill="#9aa6c2" font-size="12" text-anchor="start">Mirror cases: RR → left-rotate;  RL → right-rotate the child, then left-rotate.  Each fix is O(1); insert stays O(log n).</text>
+</svg>

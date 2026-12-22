@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="system-ui, sans-serif">
+  <rect width="760" height="380" fill="#0f1320"/>
+  <text x="20.0" y="30.0" fill="#e8ecf6" font-size="16" text-anchor="start" font-weight="bold">KMP — text "abcabcabd", pattern "abcabd"</text>
+  <text x="30.0" y="86.0" fill="#9aa6c2" font-size="12" text-anchor="start">text s</text>
+  <rect x="120.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="140.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <text x="140.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">0</text>
+  <rect x="160.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <text x="180.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">1</text>
+  <rect x="200.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="220.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">c</text>
+  <text x="220.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">2</text>
+  <rect x="240.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="260.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <text x="260.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">3</text>
+  <rect x="280.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="300.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <text x="300.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">4</text>
+  <rect x="320.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="340.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">c</text>
+  <text x="340.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">5</text>
+  <rect x="360.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="380.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <text x="380.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">6</text>
+  <rect x="400.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="420.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <text x="420.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">7</text>
+  <rect x="440.0" y="60.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="460.0" y="83.4" fill="#e8ecf6" font-size="15" text-anchor="middle">d</text>
+  <text x="460.0" y="111.0" fill="#9aa6c2" font-size="11" text-anchor="middle">8</text>
+  <text x="30.0" y="144.0" fill="#9aa6c2" font-size="12" text-anchor="start">attempt 1</text>
+  <rect x="120.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="140.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <rect x="160.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <rect x="200.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="220.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">c</text>
+  <rect x="240.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="260.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <rect x="280.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="300.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <rect x="320.0" y="118.0" width="40.0" height="36.0" rx="0" fill="#3a2430" stroke="#ff5c7a" stroke-width="2"/>
+  <text x="340.0" y="141.4" fill="#e8ecf6" font-size="15" text-anchor="middle">d</text>
+  <text x="340.0" y="172.0" fill="#ff5c7a" font-size="12" text-anchor="middle">s[5]='c' ≠ p[5]='d'</text>
+  <text x="390.0" y="136.0" fill="#e8ecf6" font-size="12" text-anchor="start">matched "abcab": longest border "ab" → j = next[5] = 2</text>
+  <text x="30.0" y="226.0" fill="#9aa6c2" font-size="12" text-anchor="start">attempt 2</text>
+  <rect x="240.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="260.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <rect x="280.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#1d3b33" stroke="#2b3350" stroke-width="1"/>
+  <text x="300.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <rect x="320.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#3a2a1f" stroke="#ff8a4c" stroke-width="2"/>
+  <text x="340.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">c</text>
+  <rect x="360.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="380.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">a</text>
+  <rect x="400.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="420.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">b</text>
+  <rect x="440.0" y="200.0" width="40.0" height="36.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="460.0" y="223.4" fill="#e8ecf6" font-size="15" text-anchor="middle">d</text>
+  <rect x="240.0" y="200.0" width="80.0" height="36.0" rx="0" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+  <text x="494.0" y="216.0" fill="#ffd166" font-size="12" text-anchor="start">yellow "ab" is known to match,</text>
+  <text x="494.0" y="234.0" fill="#ffd166" font-size="12" text-anchor="start">so i stays at 5 and we compare</text>
+  <text x="494.0" y="252.0" fill="#ffd166" font-size="12" text-anchor="start">p[2]='c' with s[5] next</text>
+  <text x="30.0" y="296.0" fill="#9aa6c2" font-size="12" text-anchor="start">next[]:</text>
+  <rect x="120.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="140.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">a</text>
+  <rect x="160.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">b</text>
+  <rect x="200.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="220.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">c</text>
+  <rect x="240.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="260.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">a</text>
+  <rect x="280.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="300.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">b</text>
+  <rect x="320.0" y="278.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="340.0" y="295.7" fill="#e8ecf6" font-size="13" text-anchor="middle">d</text>
+  <rect x="120.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="140.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">-1</text>
+  <rect x="160.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="180.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">0</text>
+  <rect x="200.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="220.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">0</text>
+  <rect x="240.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="260.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">0</text>
+  <rect x="280.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#1c2236" stroke="#2b3350" stroke-width="1"/>
+  <text x="300.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">1</text>
+  <rect x="320.0" y="304.0" width="40.0" height="26.0" rx="0" fill="#3a2a1f" stroke="#ff8a4c" stroke-width="2"/>
+  <text x="340.0" y="321.7" fill="#e8ecf6" font-size="13" text-anchor="middle">2</text>
+  <text x="390.0" y="300.0" fill="#e8ecf6" font-size="12" text-anchor="start">next[j] = length of the longest proper</text>
+  <text x="390.0" y="318.0" fill="#e8ecf6" font-size="12" text-anchor="start">prefix of p[0..j) that is also its suffix</text>
+  <text x="30.0" y="360.0" fill="#9aa6c2" font-size="12" text-anchor="start">BF would restart at s[1] with j = 0 → O(n·m).  KMP: i only moves forward → O(n + m).  Match found at index 3.</text>
+</svg>

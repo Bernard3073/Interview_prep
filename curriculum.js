@@ -7,8 +7,8 @@
 const CURRICULUM = [
   {
     week: 1,
-    title: "Core Data Structures",
-    goal: "The container toolbox every coding round assumes you already own: arrays/hash maps, stacks & queues, heaps/priority queues, linked lists, trees (BST), tries, and graphs. For each — the invariant it maintains, its operation complexities, the STL/Python type that implements it, and the tell that says 'reach for this one.' Master the structures first; next week those become the patterns (BFS needs a queue, top-k needs a heap, autocomplete needs a trie).",
+    title: "Core Data Structures — Blind 75, Part 1",
+    goal: "The container toolbox every coding round assumes you already own: arrays/hash maps, stacks & queues, heaps/priority queues, linked lists, trees (BST), tries, and graphs. For each — the invariant it maintains, its operation complexities, the STL/Python type that implements it, and the tell that says 'reach for this one.' The problem set is the structure-centric half of the Blind 75 (plus four design classics), so you drill the structures on the exact questions companies ask. Master the structures first; next week those become the patterns (BFS needs a queue, top-k needs a heap, autocomplete needs a trie).",
     lecture: "lecture.html?week=1",
     topics: [
       "Arrays, dynamic arrays & hash maps/sets — amortized O(1), load factor, when hashing breaks",
@@ -17,27 +17,69 @@ const CURRICULUM = [
       "Linked lists — singly/doubly, dummy head, fast/slow pointers, O(1) splice (LRU)",
       "Binary search trees — BST invariant, in-order = sorted, balancing (why O(log n) needs it)",
       "Tries (prefix trees) — O(L) insert/lookup, autocomplete & word dictionaries",
+      "Bit manipulation — masks, n & (n-1), XOR tricks, fixed-width two's complement",
       "Graphs — adjacency list vs matrix, and the union-find (DSU) structure",
       "Choosing the structure from the operation you must make fast (the decision table)",
     ],
     leetcode: [
+      // Arrays & hashing
+      { name: "Two Sum", pid: "two-sum", url: "https://leetcode.com/problems/two-sum/", diff: "Easy", tag: "Arrays/Hash" },
+      { name: "Contains Duplicate", pid: "contains-duplicate", url: "https://leetcode.com/problems/contains-duplicate/", diff: "Easy", tag: "Hash Set" },
+      { name: "Valid Anagram", pid: "valid-anagram", url: "https://leetcode.com/problems/valid-anagram/", diff: "Easy", tag: "Hash/Counting" },
+      { name: "Group Anagrams", pid: "group-anagrams", url: "https://leetcode.com/problems/group-anagrams/", diff: "Medium", tag: "Hashing" },
+      { name: "Product of Array Except Self", pid: "product-except-self", url: "https://leetcode.com/problems/product-of-array-except-self/", diff: "Medium", tag: "Prefix" },
+      { name: "Longest Consecutive Sequence", pid: "longest-consecutive-sequence", url: "https://leetcode.com/problems/longest-consecutive-sequence/", diff: "Medium", tag: "Hash Set" },
+      { name: "Encode and Decode Strings", pid: "encode-and-decode-strings", url: "https://leetcode.com/problems/encode-and-decode-strings/", diff: "Medium", tag: "String/Design" },
+      // Bit manipulation
+      { name: "Number of 1 Bits", pid: "number-of-1-bits", url: "https://leetcode.com/problems/number-of-1-bits/", diff: "Easy", tag: "Bits" },
+      { name: "Counting Bits", pid: "counting-bits", url: "https://leetcode.com/problems/counting-bits/", diff: "Easy", tag: "Bits/DP" },
+      { name: "Missing Number", pid: "missing-number", url: "https://leetcode.com/problems/missing-number/", diff: "Easy", tag: "Bits/Math" },
+      { name: "Reverse Bits", pid: "reverse-bits", url: "https://leetcode.com/problems/reverse-bits/", diff: "Easy", tag: "Bits" },
+      { name: "Sum of Two Integers", pid: "sum-of-two-integers", url: "https://leetcode.com/problems/sum-of-two-integers/", diff: "Medium", tag: "Bits" },
+      // Stacks & queues
       { name: "Valid Parentheses", pid: "valid-parentheses", url: "https://leetcode.com/problems/valid-parentheses/", diff: "Easy", tag: "Stack" },
+      { name: "Min Stack", pid: "min-stack", url: "https://leetcode.com/problems/min-stack/", diff: "Medium", tag: "Stack" },
       { name: "Implement Queue using Stacks", pid: "implement-queue-using-stacks", url: "https://leetcode.com/problems/implement-queue-using-stacks/", diff: "Easy", tag: "Queue/Stack" },
-      { name: "Kth Largest Element in a Stream", pid: "kth-largest-in-stream", url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/", diff: "Easy", tag: "Heap" },
+      // Linked lists
       { name: "Reverse Linked List", pid: "reverse-linked-list", url: "https://leetcode.com/problems/reverse-linked-list/", diff: "Easy", tag: "Linked List" },
+      { name: "Merge Two Sorted Lists", pid: "merge-two-sorted-lists", url: "https://leetcode.com/problems/merge-two-sorted-lists/", diff: "Easy", tag: "Linked List" },
+      { name: "Linked List Cycle", pid: "linked-list-cycle", url: "https://leetcode.com/problems/linked-list-cycle/", diff: "Easy", tag: "Fast/Slow" },
+      { name: "Remove Nth Node From End of List", pid: "remove-nth-node-from-end", url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/", diff: "Medium", tag: "Linked List" },
+      { name: "Reorder List", pid: "reorder-list", url: "https://leetcode.com/problems/reorder-list/", diff: "Medium", tag: "Linked List" },
+      // Heaps
+      { name: "Merge k Sorted Lists", pid: "merge-k-sorted-lists", url: "https://leetcode.com/problems/merge-k-sorted-lists/", diff: "Hard", tag: "Heap/D&C" },
+      { name: "Top K Frequent Elements", pid: "top-k-frequent", url: "https://leetcode.com/problems/top-k-frequent-elements/", diff: "Medium", tag: "Heap/Top-K" },
+      { name: "Find Median from Data Stream", pid: "find-median-from-data-stream", url: "https://leetcode.com/problems/find-median-from-data-stream/", diff: "Hard", tag: "Two Heaps" },
+      { name: "Kth Largest Element in a Stream", pid: "kth-largest-in-stream", url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/", diff: "Easy", tag: "Heap" },
+      // Trees
+      { name: "Maximum Depth of Binary Tree", pid: "maximum-depth-of-binary-tree", url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/", diff: "Easy", tag: "Tree/DFS" },
+      { name: "Same Tree", pid: "same-tree", url: "https://leetcode.com/problems/same-tree/", diff: "Easy", tag: "Tree/DFS" },
+      { name: "Invert Binary Tree", pid: "invert-binary-tree", url: "https://leetcode.com/problems/invert-binary-tree/", diff: "Easy", tag: "Tree/DFS" },
+      { name: "Subtree of Another Tree", pid: "subtree-of-another-tree", url: "https://leetcode.com/problems/subtree-of-another-tree/", diff: "Easy", tag: "Tree/DFS" },
+      { name: "Binary Tree Level Order Traversal", pid: "binary-tree-level-order-traversal", url: "https://leetcode.com/problems/binary-tree-level-order-traversal/", diff: "Medium", tag: "Tree/BFS" },
       { name: "Validate Binary Search Tree", pid: "validate-bst", url: "https://leetcode.com/problems/validate-binary-search-tree/", diff: "Medium", tag: "BST" },
       { name: "Kth Smallest Element in a BST", pid: "kth-smallest-in-bst", url: "https://leetcode.com/problems/kth-smallest-element-in-a-bst/", diff: "Medium", tag: "BST" },
+      { name: "Lowest Common Ancestor of a BST", pid: "lowest-common-ancestor-of-bst", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/", diff: "Medium", tag: "BST" },
+      { name: "Construct Binary Tree from Preorder and Inorder Traversal", pid: "construct-binary-tree-preorder-inorder", url: "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/", diff: "Medium", tag: "Tree/D&C" },
+      { name: "Binary Tree Maximum Path Sum", pid: "binary-tree-maximum-path-sum", url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/", diff: "Hard", tag: "Tree/DFS" },
+      { name: "Serialize and Deserialize Binary Tree", pid: "serialize-and-deserialize-binary-tree", url: "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/", diff: "Hard", tag: "Tree/Design" },
+      // Tries
       { name: "Implement Trie (Prefix Tree)", pid: "implement-trie", url: "https://leetcode.com/problems/implement-trie-prefix-tree/", diff: "Medium", tag: "Trie" },
       { name: "Design Add and Search Words Data Structure", pid: "design-add-search-words", url: "https://leetcode.com/problems/design-add-and-search-words-data-structure/", diff: "Medium", tag: "Trie" },
+      { name: "Word Search II", pid: "word-search-ii", url: "https://leetcode.com/problems/word-search-ii/", diff: "Hard", tag: "Trie/Backtracking" },
+      // Matrix
+      { name: "Set Matrix Zeroes", pid: "set-matrix-zeroes", url: "https://leetcode.com/problems/set-matrix-zeroes/", diff: "Medium", tag: "Matrix" },
+      { name: "Spiral Matrix", pid: "spiral-matrix", url: "https://leetcode.com/problems/spiral-matrix/", diff: "Medium", tag: "Matrix" },
+      { name: "Rotate Image", pid: "rotate-image", url: "https://leetcode.com/problems/rotate-image/", diff: "Medium", tag: "Matrix" },
+      // Design
       { name: "LRU Cache", pid: "lru-cache", url: "https://leetcode.com/problems/lru-cache/", diff: "Medium", tag: "Hash + DLL" },
-      { name: "Min Stack", pid: "min-stack", url: "https://leetcode.com/problems/min-stack/", diff: "Medium", tag: "Stack" },
     ],
     robotics: [],
   },
   {
     week: 2,
-    title: "LeetCode Patterns & Core Techniques",
-    goal: "The pattern cheat sheet for coding rounds: two pointers, sliding window, BFS, DFS, binary search, divide & conquer, dynamic programming, backtracking, heaps and union-find — when to reach for each, a reusable template, and the complexity. Recognize the pattern, not the problem.",
+    title: "LeetCode Patterns & Core Techniques — Blind 75, Part 2",
+    goal: "The pattern cheat sheet for coding rounds: two pointers, sliding window, BFS, DFS, binary search, divide & conquer, dynamic programming, backtracking, greedy/intervals and union-find — when to reach for each, a reusable template, and the complexity. The problem set is the algorithm-centric half of the Blind 75, grouped by pattern rather than by topic, so you train the reflex the interview actually tests: recognize the pattern, not the problem.",
     lecture: "lecture.html?week=2",
     topics: [
       "Picking the technique from the problem's shape (the decision reflex)",
@@ -46,20 +88,55 @@ const CURRICULUM = [
       "Binary search, including search-on-the-answer",
       "Divide & conquer vs. dynamic programming (overlapping subproblems)",
       "Designing a DP: state, transition, base case, fill order",
-      "Backtracking, heaps/top-k, and union-find",
+      "Backtracking, greedy & intervals, and union-find",
     ],
     leetcode: [
+      // Two pointers & sliding window
+      { name: "Best Time to Buy and Sell Stock", pid: "best-time-buy-sell-stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", diff: "Easy", tag: "Greedy/Scan" },
+      { name: "Valid Palindrome", pid: "valid-palindrome", url: "https://leetcode.com/problems/valid-palindrome/", diff: "Easy", tag: "Two Pointers" },
       { name: "3Sum", pid: "3sum", url: "https://leetcode.com/problems/3sum/", diff: "Medium", tag: "Two Pointers" },
+      { name: "Container With Most Water", pid: "container-with-most-water", url: "https://leetcode.com/problems/container-with-most-water/", diff: "Medium", tag: "Two Pointers" },
       { name: "Longest Substring Without Repeating Characters", pid: "longest-substring-no-repeat", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/", diff: "Medium", tag: "Sliding Window" },
-      { name: "Rotting Oranges", pid: "rotting-oranges", url: "https://leetcode.com/problems/rotting-oranges/", diff: "Medium", tag: "BFS" },
-      { name: "Course Schedule II", pid: "course-schedule-ii", url: "https://leetcode.com/problems/course-schedule-ii/", diff: "Medium", tag: "DFS/Topo Sort" },
+      { name: "Longest Repeating Character Replacement", pid: "longest-repeating-character-replacement", url: "https://leetcode.com/problems/longest-repeating-character-replacement/", diff: "Medium", tag: "Sliding Window" },
+      { name: "Minimum Window Substring", pid: "minimum-window-substring", url: "https://leetcode.com/problems/minimum-window-substring/", diff: "Hard", tag: "Sliding Window" },
+      // Strings / expand around center
+      { name: "Longest Palindromic Substring", pid: "longest-palindromic-substring", url: "https://leetcode.com/problems/longest-palindromic-substring/", diff: "Medium", tag: "Expand Center" },
+      { name: "Palindromic Substrings", pid: "palindromic-substrings", url: "https://leetcode.com/problems/palindromic-substrings/", diff: "Medium", tag: "Expand Center" },
+      // Binary search
+      { name: "Find Minimum in Rotated Sorted Array", pid: "find-minimum-in-rotated-sorted-array", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/", diff: "Medium", tag: "Binary Search" },
       { name: "Search in Rotated Sorted Array", pid: "search-in-rotated-sorted-array", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/", diff: "Medium", tag: "Binary Search" },
-      { name: "Merge k Sorted Lists", pid: "merge-k-sorted-lists", url: "https://leetcode.com/problems/merge-k-sorted-lists/", diff: "Hard", tag: "Divide & Conquer/Heap" },
-      { name: "Coin Change", pid: "coin-change", url: "https://leetcode.com/problems/coin-change/", diff: "Medium", tag: "DP" },
+      // Graphs: BFS / DFS / topo sort / union-find
+      { name: "Number of Islands", pid: "number-of-islands", url: "https://leetcode.com/problems/number-of-islands/", diff: "Medium", tag: "Grid BFS/DFS" },
+      { name: "Rotting Oranges", pid: "rotting-oranges", url: "https://leetcode.com/problems/rotting-oranges/", diff: "Medium", tag: "Multi-source BFS" },
+      { name: "Clone Graph", pid: "clone-graph", url: "https://leetcode.com/problems/clone-graph/", diff: "Medium", tag: "Graph/DFS" },
+      { name: "Pacific Atlantic Water Flow", pid: "pacific-atlantic", url: "https://leetcode.com/problems/pacific-atlantic-water-flow/", diff: "Medium", tag: "Grid DFS" },
+      { name: "Course Schedule", pid: "course-schedule", url: "https://leetcode.com/problems/course-schedule/", diff: "Medium", tag: "Topo Sort" },
+      { name: "Alien Dictionary", pid: "alien-dictionary", url: "https://leetcode.com/problems/alien-dictionary/", diff: "Hard", tag: "Topo Sort" },
+      { name: "Graph Valid Tree", pid: "graph-valid-tree", url: "https://leetcode.com/problems/graph-valid-tree/", diff: "Medium", tag: "Union-Find" },
+      { name: "Number of Connected Components in an Undirected Graph", pid: "number-of-connected-components", url: "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/", diff: "Medium", tag: "Union-Find" },
+      // Backtracking
       { name: "Subsets", pid: "subsets", url: "https://leetcode.com/problems/subsets/", diff: "Medium", tag: "Backtracking" },
-      { name: "Top K Frequent Elements", pid: "top-k-frequent", url: "https://leetcode.com/problems/top-k-frequent-elements/", diff: "Medium", tag: "Heap/Top-K" },
-      { name: "Number of Provinces", pid: "number-of-provinces", url: "https://leetcode.com/problems/number-of-provinces/", diff: "Medium", tag: "Union-Find" },
+      { name: "Word Search", pid: "word-search", url: "https://leetcode.com/problems/word-search/", diff: "Medium", tag: "Backtracking" },
+      // Dynamic programming
+      { name: "Climbing Stairs", pid: "climbing-stairs", url: "https://leetcode.com/problems/climbing-stairs/", diff: "Easy", tag: "DP" },
+      { name: "Maximum Subarray", pid: "maximum-subarray", url: "https://leetcode.com/problems/maximum-subarray/", diff: "Medium", tag: "DP/Kadane" },
+      { name: "Maximum Product Subarray", pid: "maximum-product-subarray", url: "https://leetcode.com/problems/maximum-product-subarray/", diff: "Medium", tag: "DP/Kadane" },
+      { name: "House Robber", pid: "house-robber", url: "https://leetcode.com/problems/house-robber/", diff: "Medium", tag: "DP" },
+      { name: "House Robber II", pid: "house-robber-ii", url: "https://leetcode.com/problems/house-robber-ii/", diff: "Medium", tag: "DP" },
+      { name: "Coin Change", pid: "coin-change", url: "https://leetcode.com/problems/coin-change/", diff: "Medium", tag: "DP" },
+      { name: "Combination Sum IV", pid: "combination-sum-iv", url: "https://leetcode.com/problems/combination-sum-iv/", diff: "Medium", tag: "DP" },
+      { name: "Longest Increasing Subsequence", pid: "longest-increasing-subsequence", url: "https://leetcode.com/problems/longest-increasing-subsequence/", diff: "Medium", tag: "DP/Binary Search" },
+      { name: "Longest Common Subsequence", pid: "longest-common-subsequence", url: "https://leetcode.com/problems/longest-common-subsequence/", diff: "Medium", tag: "DP (2D)" },
+      { name: "Word Break", pid: "word-break", url: "https://leetcode.com/problems/word-break/", diff: "Medium", tag: "DP" },
+      { name: "Decode Ways", pid: "decode-ways", url: "https://leetcode.com/problems/decode-ways/", diff: "Medium", tag: "DP" },
+      { name: "Unique Paths", pid: "unique-paths", url: "https://leetcode.com/problems/unique-paths/", diff: "Medium", tag: "DP/Grid" },
       { name: "Jump Game", pid: "jump-game", url: "https://leetcode.com/problems/jump-game/", diff: "Medium", tag: "Greedy" },
+      // Intervals
+      { name: "Insert Interval", pid: "insert-interval", url: "https://leetcode.com/problems/insert-interval/", diff: "Medium", tag: "Intervals" },
+      { name: "Merge Intervals", pid: "merge-intervals", url: "https://leetcode.com/problems/merge-intervals/", diff: "Medium", tag: "Intervals" },
+      { name: "Non-overlapping Intervals", pid: "non-overlapping-intervals", url: "https://leetcode.com/problems/non-overlapping-intervals/", diff: "Medium", tag: "Intervals/Greedy" },
+      { name: "Meeting Rooms", pid: "meeting-rooms", url: "https://leetcode.com/problems/meeting-rooms/", diff: "Easy", tag: "Intervals" },
+      { name: "Meeting Rooms II", pid: "meeting-rooms-ii", url: "https://leetcode.com/problems/meeting-rooms-ii/", diff: "Medium", tag: "Intervals/Heap" },
     ],
     robotics: [],
   },
@@ -93,9 +170,9 @@ const CURRICULUM = [
       "Gradient descent, Gauss-Newton, Levenberg-Marquardt",
     ],
     leetcode: [
-      { name: "Two Sum", pid: "two-sum", url: "https://leetcode.com/problems/two-sum/", diff: "Easy", tag: "Arrays/Hash" },
-      { name: "Maximum Subarray", pid: "maximum-subarray", url: "https://leetcode.com/problems/maximum-subarray/", diff: "Medium", tag: "DP/Kadane" },
-      { name: "Product of Array Except Self", pid: "product-except-self", url: "https://leetcode.com/problems/product-of-array-except-self/", diff: "Medium", tag: "Arrays" },
+      { name: "Pow(x, n)", pid: "pow-x-n", url: "https://leetcode.com/problems/powx-n/", diff: "Medium", tag: "Math/D&C" },
+      { name: "Sqrt(x)", pid: "sqrt-x", url: "https://leetcode.com/problems/sqrtx/", diff: "Easy", tag: "Binary Search" },
+      { name: "Sparse Matrix Multiplication", pid: "sparse-matrix-multiplication", url: "https://leetcode.com/problems/sparse-matrix-multiplication/", diff: "Medium", tag: "Matrix/Math" },
     ],
     robotics: [
       { name: "Least-Squares Line Fit", pid: "rob-least-squares-line", diff: "Easy", tag: "Linear Algebra", file: "coding-practice/robotics/w1_least_squares.py" },
@@ -116,9 +193,9 @@ const CURRICULUM = [
       "Frame conventions (body, world, camera, sensor)",
     ],
     leetcode: [
-      { name: "Rotate Image", pid: "rotate-image", url: "https://leetcode.com/problems/rotate-image/", diff: "Medium", tag: "Matrix" },
-      { name: "Spiral Matrix", pid: "spiral-matrix", url: "https://leetcode.com/problems/spiral-matrix/", diff: "Medium", tag: "Matrix" },
-      { name: "Set Matrix Zeroes", pid: "set-matrix-zeroes", url: "https://leetcode.com/problems/set-matrix-zeroes/", diff: "Medium", tag: "Matrix" },
+      { name: "Transpose Matrix", pid: "transpose-matrix", url: "https://leetcode.com/problems/transpose-matrix/", diff: "Easy", tag: "Matrix" },
+      { name: "Diagonal Traverse", pid: "diagonal-traverse", url: "https://leetcode.com/problems/diagonal-traverse/", diff: "Medium", tag: "Matrix" },
+      { name: "Minimum Area Rectangle", pid: "minimum-area-rectangle", url: "https://leetcode.com/problems/minimum-area-rectangle/", diff: "Medium", tag: "Geometry/Hash" },
     ],
     robotics: [
       { name: "Rotate a Vector by a Quaternion", pid: "rob-quaternion-rotate", diff: "Easy", tag: "3D Geometry", file: "coding-practice/robotics/w2_rotations.py" },
@@ -140,8 +217,8 @@ const CURRICULUM = [
     ],
     leetcode: [
       { name: "Image Smoother", pid: "image-smoother", url: "https://leetcode.com/problems/image-smoother/", diff: "Easy", tag: "Matrix/Conv" },
-      { name: "Number of Islands", pid: "number-of-islands", url: "https://leetcode.com/problems/number-of-islands/", diff: "Medium", tag: "BFS/DFS/CC" },
-      { name: "Pacific Atlantic Water Flow", pid: "pacific-atlantic", url: "https://leetcode.com/problems/pacific-atlantic-water-flow/", diff: "Medium", tag: "Grid DFS" },
+      { name: "Flood Fill", pid: "flood-fill", url: "https://leetcode.com/problems/flood-fill/", diff: "Easy", tag: "Grid DFS" },
+      { name: "01 Matrix", pid: "zero-one-matrix", url: "https://leetcode.com/problems/01-matrix/", diff: "Medium", tag: "Multi-source BFS" },
     ],
     robotics: [
       { name: "2D Cross-Correlation", pid: "rob-convolution-2d", diff: "Easy", tag: "Image Processing", file: "coding-practice/robotics/w3_convolution.py" },
@@ -165,7 +242,7 @@ const CURRICULUM = [
     leetcode: [
       { name: "Max Points on a Line", pid: "max-points-on-a-line", url: "https://leetcode.com/problems/max-points-on-a-line/", diff: "Hard", tag: "Geometry" },
       { name: "K Closest Points to Origin", pid: "k-closest-points", url: "https://leetcode.com/problems/k-closest-points-to-origin/", diff: "Medium", tag: "Heap" },
-      { name: "Find K Closest Elements", pid: "find-k-closest-elements", url: "https://leetcode.com/problems/find-k-closest-elements/", diff: "Medium", tag: "Binary Search" },
+      { name: "Valid Square", pid: "valid-square", url: "https://leetcode.com/problems/valid-square/", diff: "Medium", tag: "Geometry" },
     ],
     robotics: [
       { name: "RANSAC Line — Max Inliers", pid: "rob-ransac-line-inliers", diff: "Medium", tag: "Robust Fitting", file: "coding-practice/robotics/w4_ransac.py" },
@@ -188,7 +265,7 @@ const CURRICULUM = [
     leetcode: [
       { name: "Moving Average from Data Stream", pid: "moving-average", url: "https://leetcode.com/problems/moving-average-from-data-stream/", diff: "Easy", tag: "Stream" },
       { name: "Sliding Window Maximum", pid: "sliding-window-maximum", url: "https://leetcode.com/problems/sliding-window-maximum/", diff: "Hard", tag: "Deque" },
-      { name: "Find Median from Data Stream", pid: "find-median-from-data-stream", url: "https://leetcode.com/problems/find-median-from-data-stream/", diff: "Hard", tag: "Heaps" },
+      { name: "Sliding Window Median", pid: "sliding-window-median", url: "https://leetcode.com/problems/sliding-window-median/", diff: "Hard", tag: "Two Heaps" },
     ],
     robotics: [
       { name: "1D Kalman Filter (scalar)", pid: "rob-kalman-1d", diff: "Medium", tag: "State Estimation", file: "coding-practice/robotics/w5_kalman_1d.py" },
@@ -209,9 +286,9 @@ const CURRICULUM = [
       "Visual-inertial odometry (IMU preintegration idea)",
     ],
     leetcode: [
-      { name: "Course Schedule", pid: "course-schedule", url: "https://leetcode.com/problems/course-schedule/", diff: "Medium", tag: "Graph/Topo" },
+      { name: "Course Schedule II", pid: "course-schedule-ii", url: "https://leetcode.com/problems/course-schedule-ii/", diff: "Medium", tag: "Topo Sort" },
       { name: "Network Delay Time", pid: "network-delay-time", url: "https://leetcode.com/problems/network-delay-time/", diff: "Medium", tag: "Dijkstra" },
-      { name: "Graph Valid Tree", pid: "graph-valid-tree", url: "https://leetcode.com/problems/graph-valid-tree/", diff: "Medium", tag: "Union-Find" },
+      { name: "Redundant Connection", pid: "redundant-connection", url: "https://leetcode.com/problems/redundant-connection/", diff: "Medium", tag: "Union-Find" },
     ],
     robotics: [
       { name: "ICP — One Iteration (2D)", pid: "rob-icp-2d-step", diff: "Hard", tag: "SLAM / Registration", file: "coding-practice/robotics/w6_icp.py" },
@@ -234,7 +311,7 @@ const CURRICULUM = [
     leetcode: [
       { name: "Maximal Square", pid: "maximal-square", url: "https://leetcode.com/problems/maximal-square/", diff: "Medium", tag: "DP/Grid" },
       { name: "Word Ladder", pid: "word-ladder", url: "https://leetcode.com/problems/word-ladder/", diff: "Hard", tag: "BFS" },
-      { name: "LRU Cache", pid: "lru-cache", url: "https://leetcode.com/problems/lru-cache/", diff: "Medium", tag: "Design" },
+      { name: "LFU Cache", pid: "lfu-cache", url: "https://leetcode.com/problems/lfu-cache/", diff: "Hard", tag: "Design" },
     ],
     robotics: [
       { name: "IoU + Non-Max Suppression", pid: "rob-iou-nms", diff: "Medium", tag: "Detection", file: "coding-practice/robotics/w7_nms_iou.py" },
@@ -255,7 +332,7 @@ const CURRICULUM = [
       "2-3 timed mock interviews (coding + domain)",
     ],
     leetcode: [
-      { name: "Merge Intervals", pid: "merge-intervals", url: "https://leetcode.com/problems/merge-intervals/", diff: "Medium", tag: "Intervals" },
+      { name: "Task Scheduler", pid: "task-scheduler", url: "https://leetcode.com/problems/task-scheduler/", diff: "Medium", tag: "Greedy/Heap" },
       { name: "Design Circular Queue", pid: "design-circular-queue", url: "https://leetcode.com/problems/design-circular-queue/", diff: "Medium", tag: "Ring buffer" },
       { name: "Time-Based Key-Value Store", pid: "time-based-key-value-store", url: "https://leetcode.com/problems/time-based-key-value-store/", diff: "Medium", tag: "Design" },
     ],
