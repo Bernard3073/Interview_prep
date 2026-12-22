@@ -1,4 +1,4 @@
-<!-- en:ec75270246 -->
+<!-- en:01d6a88ce0 -->
 # 第 17 週 — 感測器融合與多目標追蹤（自駕卡車）
 
 > 為 **Kodiak — Senior Autonomy Engineer, Perception** 準備。此職位的內容是以 C++ 為高速公路速度的商用卡車做狀態估計 + 感測器融合 + 多目標追蹤（MOT），涵蓋相機、雷達、LiDAR、熱像儀與 IMU。濾波器基礎（KF/EKF/UKF/PF）見**[第 8 週：狀態估計](lecture.html?week=8)**；本篇是其上一層：把逐感測器的偵測轉成穩定且經評估的世界軌跡。

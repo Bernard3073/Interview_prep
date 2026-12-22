@@ -3,7 +3,7 @@
 > Prep for **Kodiak — Senior Autonomy Engineer, Perception**. The role is state
 > estimation + sensor fusion + multi-object tracking (MOT) across camera, radar,
 > lidar, thermal, and IMU, in C++, for highway-speed commercial trucks. Filter
-> fundamentals (KF/EKF/UKF/PF) live in **[06-state-estimation](06-state-estimation.md)** —
+> fundamentals (KF/EKF/UKF/PF) live in **[Week 8: State Estimation](lecture.html?week=8)** —
 > this note is the layer above: turning per-sensor detections into stable,
 > evaluated tracks of the world.
 
@@ -131,7 +131,7 @@ Fusion talking points:
 - **IMU as the prediction engine:** IMU runs at 100–1000 Hz; lidar/camera at
   10–20 Hz. Predict the state forward with IMU (or a motion model) *between*
   exteroceptive updates so tracks stay fresh at control rate. This is the same
-  predict/update split as [06-state-estimation](06-state-estimation.md).
+  predict/update split as [Week 8: State Estimation](lecture.html?week=8).
 - **Complementary weather:** lidar dies in heavy fog where radar sees; camera dies
   at night where thermal sees. Weight each sensor's `R` by conditions — even an
   online per-sensor reliability estimate.
@@ -168,7 +168,7 @@ signal is fusing the two cleanly, not picking a side.
   before feeding `R` into the filter, or the tracker goes over/underconfident.
 - **BEV & transformer fusion:** learned bird's-eye-view features fuse camera+lidar
   in a common top-down frame — a mid-level fusion representation you can still
-  track on top of. See [13-bev-transformers](13-bev-transformers.md).
+  track on top of. See [Week 15: BEV Transformers](lecture.html?week=15).
 - **End-to-end vs. modular:** end-to-end tracking (e.g. transformer track queries)
   is rising, but modular tracking-by-detection still dominates safety stacks for
   **debuggability and failure isolation** — a point worth making explicitly.
@@ -195,7 +195,7 @@ signal is fusing the two cleanly, not picking a side.
 - Report **detection quality** (precision/recall, AP) *and* **association quality**
   (IDsw, IDF1/HOTA) separately — a great detector with a bad associator still fails.
 - **Filter consistency** still applies to each track: **NEES/NIS** vs. chi-square to
-  catch over/underconfident state — see [06-state-estimation](06-state-estimation.md).
+  catch over/underconfident state — see [Week 8: State Estimation](lecture.html?week=8).
 - **Aggregate + curated:** headline metrics on a large log set, *plus* a curated
   hard-case suite (cut-ins, occlusions, night, rain, long-range) so a good average
   can't hide a dangerous tail. Beware **metric gaming** — tune to a proxy and you
@@ -231,8 +231,8 @@ Trucks are not big cars. Have these ready — they signal you understand the pro
   structure) but unforgiving on **latency and long-range reliability**.
 - **Real-time C++ on-vehicle:** the tracker runs in a hard-deadline loop — no
   allocation in the hot path, deterministic timing, lock-free/bounded queues for
-  async sensor streams. See [14-concurrency-for-robotics](14-concurrency-for-robotics.md)
-  and [10-cpp-for-robotics](10-cpp-for-robotics.md).
+  async sensor streams. See [Week 16: Concurrency for Robotics](lecture.html?week=16)
+  and [Week 12: C++ for Robotics](lecture.html?week=12).
 
 ---
 
@@ -271,4 +271,4 @@ Trace the pipeline **in order** and binary-search the failure. (1) **Detection**
 - Thrun, Burgard, Fox, *Probabilistic Robotics* — filtering foundations (Ch. 3–4).
 - HOTA paper (Luiten et al., 2021) — why detection+association need separate accounting.
 - SORT / DeepSORT papers — minimal, practical tracking-by-detection baselines.
-- Companion notes: [06-state-estimation](06-state-estimation.md), [13-bev-transformers](13-bev-transformers.md), [14-concurrency-for-robotics](14-concurrency-for-robotics.md).
+- Companion notes: [Week 8: State Estimation](lecture.html?week=8), [Week 15: BEV Transformers](lecture.html?week=15), [Week 16: Concurrency for Robotics](lecture.html?week=16).

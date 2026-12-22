@@ -455,7 +455,7 @@ const CURRICULUM = [
   {
     week: 18,
     title: "Perception Coding Drills (KF · IoU/NMS · Association · SORT)",
-    goal: "The write-the-code companion to weeks 7 and 16. The six perception coding problems that recur in sensor-fusion/MOT interviews, each with approach, a clean reference solution, complexity, and the follow-ups interviewers push on: a 1D + constant-velocity Kalman filter, IoU + NMS, greedy vs Hungarian data association, a minimal SORT tracker, Mahalanobis gating, and two-pointer time-sync of sensor streams. Prep for Kodiak — Senior Autonomy Engineer, Perception.",
+    goal: "The write-the-code companion to weeks 8 and 17. The six perception coding problems that recur in sensor-fusion/MOT interviews, each with approach, a clean reference solution, complexity, and the follow-ups interviewers push on: a 1D + constant-velocity Kalman filter, IoU + NMS, greedy vs Hungarian data association, a minimal SORT tracker, Mahalanobis gating, and two-pointer time-sync of sensor streams. Prep for Kodiak — Senior Autonomy Engineer, Perception.",
     lecture: "lecture.html?week=18",
     topics: [
       "Kalman filter from scratch: 1D then constant-velocity (Joseph-form update)",

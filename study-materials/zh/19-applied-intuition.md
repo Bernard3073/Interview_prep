@@ -1,4 +1,4 @@
-<!-- en:5cc5bfed77 -->
+<!-- en:2f49abf536 -->
 # 第 19 週 — Applied Intuition：公司題組
 
 > **Applied Intuition** 面試中被回報過的程式題（來源為 interviewsolver.com）。每一題都能在站內編輯器以 Python 或 C++ 解題，見下方 **💻 本週練習**。本頁是地圖：說明這組題目透露了什麼、如何將題目分組，以及哪三題為了讓精確比對的評測能運作而經過改編。

@@ -79,10 +79,10 @@ differs. Each problem statement flags this too.
    starting with the monotonic-stack row since it repeats three times.
 2. **Timed second pass** at ~25 min each on the Mediums and Hards; the Easies
    (Ransom Note, Merge Strings Alternately, Kth Missing) should be < 10.
-3. Any miss → open the matching [pattern deep-dive](02-leetcode-patterns.md) and do
+3. Any miss → open the matching [pattern deep-dive](lecture.html?week=2) and do
    its extra reps, then re-attempt.
 
 ## Resources
 - Source list: interviewsolver.com/interview-questions/aurora
-- Pattern reference: [02-leetcode-patterns](02-leetcode-patterns.md) and the per-pattern deep-dive subpages.
+- Pattern reference: [Week 2: LeetCode Patterns](lecture.html?week=2) and the per-pattern deep-dive subpages.
 - Solve them in-site: the **💻 Practice for this week** panel below (Python or C++, no setup).

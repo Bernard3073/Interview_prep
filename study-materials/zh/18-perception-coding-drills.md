@@ -1,4 +1,4 @@
-<!-- en:b7427a6a6e -->
+<!-- en:9f6ae25bcd -->
 # 第 18 週 — 感知程式練習（KF · IoU/NMS · 關聯 · SORT）
 
 > 感測器融合 / MOT 職位（Kodiak — Senior Autonomy Engineer, Perception）的程式面試，通常是*「實作感知系統的一小部分」*，而不是抽象的 LeetCode。本篇就是練習集：一再出現的六道題目，每題都有解法思路、乾淨的參考解答、複雜度，以及面試官會追問的延伸。理論見[狀態估計](lecture.html?week=8)與[感測器融合與多目標追蹤](lecture.html?week=17)；這篇是*動手寫程式*的搭配讀物。

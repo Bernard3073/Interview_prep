@@ -201,8 +201,8 @@ bool checkInclusion(std::string s1, std::string s2) {
 Longest run of 1s after flipping at most `k` zeros. A window is valid while it contains `≤ k`
 zeros; grow right, and when the zero count exceeds `k`, move left past one zero. **O(n)** time.
 
-**Example:** `nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2` → `6`. Flipping the two zeros at indices 3
-and 4 joins `[1,1,1,0,0,1,1,1,1]`'s middle into a run of six consecutive 1s.
+**Example:** `nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2` → `6`. Flipping the two zeros at indices 4
+and 5 joins them with the four 1s at indices 6–9 into a run of six consecutive 1s.
 
 :::solution
 ```python

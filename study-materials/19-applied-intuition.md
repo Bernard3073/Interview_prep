@@ -17,7 +17,7 @@ a couple of design problems — standard LeetCode Medium territory with a few Ea
 warmers and two Hard design questions. The signal to optimize for:
 
 - **Breadth over depth.** No single pattern dominates, so shore up your weakest
-  area rather than grinding one topic. Revisit [01-leetcode-patterns](01-leetcode-patterns.md)
+  area rather than grinding one topic. Revisit [Week 2: LeetCode Patterns](lecture.html?week=2)
   and the [pattern deep-dives](topic.html?t=binary-search).
 - **Clean coding + edge cases.** Easy/Medium problems are judged on crispness:
   off-by-one in binary search, empty inputs, angle/overflow. Say the brute force
@@ -68,10 +68,10 @@ Each problem statement flags this too.
 
 1. **Untimed first pass** for coverage — hit one problem per pattern row above.
 2. **Timed second pass** at ~25 min each on the Mediums; the Easies should be < 10.
-3. Any miss → open the matching [pattern deep-dive](01-leetcode-patterns.md) and do
+3. Any miss → open the matching [pattern deep-dive](lecture.html?week=2) and do
    its extra reps, then re-attempt.
 
 ## Resources
 - Source list: interviewsolver.com/interview-questions/applied-intuition
-- Pattern reference: [01-leetcode-patterns](01-leetcode-patterns.md) and the per-pattern deep-dive subpages.
+- Pattern reference: [Week 2: LeetCode Patterns](lecture.html?week=2) and the per-pattern deep-dive subpages.
 - Solve them in-site: the **💻 Practice for this week** panel below (Python or C++, no setup).

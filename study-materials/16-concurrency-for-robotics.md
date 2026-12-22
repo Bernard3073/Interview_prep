@@ -177,5 +177,5 @@ This is likelier to matter than raw asyncio. Same reasoning, applied to sensors.
 7. **Robotics awareness:** the real-time boundary + sensor time-sync + ROS executors.
 
 Hit 1–4 = solid. Add 5–7 = senior. See also
-[systems & ROS](09-systems-ros-interview.md) and
-[C++ for robotics](10-cpp-for-robotics.md).
+[systems & ROS](lecture.html?week=11) and
+[C++ for robotics](lecture.html?week=12).

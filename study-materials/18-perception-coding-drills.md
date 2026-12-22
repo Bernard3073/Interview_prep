@@ -5,8 +5,8 @@
 > stack,"* not abstract LeetCode. This note is the drill set: the six problems that
 > come up again and again, each with an approach, a clean reference solution, the
 > complexity, and the follow-ups interviewers push on. Theory lives in
-> [06-state-estimation](06-state-estimation.md) and
-> [15-sensor-fusion-mot-autonomous-trucking](15-sensor-fusion-mot-autonomous-trucking.md);
+> [Week 8: State Estimation](lecture.html?week=8) and
+> [Week 17: Sensor Fusion & MOT](lecture.html?week=17);
 > this is the *write-the-code* companion.
 
 ---
@@ -16,7 +16,7 @@
 - They start small (a 1D filter, box IoU) and **build up** to a mini-tracker across
   the hour. Expect "now add multiple objects," "now they can be occluded."
 - **Say the brute force + complexity out loud first**, name the bottleneck, then
-  code. Same reflex as [01-leetcode-patterns](01-leetcode-patterns.md).
+  code. Same reflex as [Week 2: LeetCode Patterns](lecture.html?week=2).
 - Numerical correctness counts: angle wrapping, symmetric covariance, empty inputs.
   Voicing these edge cases *is* the senior signal.
 - Python to move fast; be ready to discuss the **C++** version (allocation in the
@@ -131,7 +131,7 @@ so it's effectively constant.
 **Follow-ups they ask.** Why Joseph form? (stays symmetric PSD under finite
 precision). What if `R` is huge? (`K→0`, trust the model). How do you get velocity
 from position-only measurements? (observability through the motion model over time).
-Extend to EKF → linearize `f,h` with Jacobians; see [06](06-state-estimation.md).
+Extend to EKF → linearize `f,h` with Jacobians; see [Week 8](lecture.html?week=8).
 
 ---
 
@@ -302,7 +302,7 @@ Assignment greedy_match(const std::vector<std::vector<double>>& cost,
 **Follow-ups.** Why greedy can be suboptimal (a cheap early pick blocks two better
 pairs). Non-square matrix (more detections than tracks). How the **gate** removes
 impossible pairs before assignment (Mahalanobis / chi-square — see
-[15](15-sensor-fusion-mot-autonomous-trucking.md)). When to prefer JPDA/MHT (dense
+[Week 17](lecture.html?week=17)). When to prefer JPDA/MHT (dense
 clutter).
 
 ---
@@ -316,7 +316,7 @@ and death.
 **Approach.** Tracking-by-detection: predict every track's box forward, associate
 detections to tracks by IoU (via drill 3), KF-update matches, birth tracks from
 unmatched detections, and delete tracks that miss too many frames. This is the
-whole loop from [15](15-sensor-fusion-mot-autonomous-trucking.md) in ~40 lines.
+whole loop from [Week 17](lecture.html?week=17) in ~40 lines.
 
 :::solution
 ```python
@@ -416,7 +416,7 @@ private:
 
 **Follow-ups.** Where does the KF go? (per-track `predict()`/`update()` on box
 state). How do you survive **occlusion**? (coast on prediction, keep the ID, gate
-loosely on return — see [15](15-sensor-fusion-mot-autonomous-trucking.md)). Why
+loosely on return — see [Week 17](lecture.html?week=17)). Why
 `min_hits` before reporting? (suppress flicker/clutter). Add appearance embedding →
 DeepSORT. This is where most of the interview time goes — know it cold.
 
@@ -472,7 +472,7 @@ so you get gating almost for free.
 
 **Prompt.** Two sensors publish `(timestamp, value)` at different rates. For each
 message on stream A, find the nearest-in-time message on stream B within a tolerance
-(the "ApproximateTime" problem from [14](14-concurrency-for-robotics.md)).
+(the "ApproximateTime" problem from [Week 16](lecture.html?week=16)).
 
 **Approach.** Both streams are sorted by time → **two pointers**, advancing B while
 it gets closer to the current A timestamp. O(n + m), no repeated scans.
@@ -522,7 +522,7 @@ double loop.
 **Follow-ups.** Out-of-order timestamps (buffer + sort, or drop late). Why nearest-
 neighbor sync isn't enough at speed → **motion-compensate** to a common timestamp
 before fusing. Bounded buffer / backpressure if one stream lags
-([14](14-concurrency-for-robotics.md)).
+([Week 16](lecture.html?week=16)).
 
 ---
 
@@ -554,9 +554,9 @@ Brute force is an O(n·m) double loop (for each A, scan all of B). Since both st
 - SORT (Bewley et al., 2016) and DeepSORT — the reference minimal trackers to emulate.
 - `scipy.optimize.linear_sum_assignment` — Hungarian assignment in one call.
 - Roger Labbe, *Kalman and Bayesian Filters in Python* — interactive KF drills.
-- Companion notes: [06-state-estimation](06-state-estimation.md),
-  [15-sensor-fusion-mot-autonomous-trucking](15-sensor-fusion-mot-autonomous-trucking.md),
-  [14-concurrency-for-robotics](14-concurrency-for-robotics.md),
-  [10-cpp-for-robotics](10-cpp-for-robotics.md).
+- Companion notes: [Week 8: State Estimation](lecture.html?week=8),
+  [Week 17: Sensor Fusion & MOT](lecture.html?week=17),
+  [Week 16: Concurrency for Robotics](lecture.html?week=16),
+  [Week 12: C++ for Robotics](lecture.html?week=12).
 - Existing numpy references: `coding-practice/robotics/w5_kalman_1d.py`,
   `w7_nms_iou.py`, `w8_time_sync.py`, `w8_ring_buffer.py`.

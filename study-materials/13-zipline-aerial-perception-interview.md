@@ -6,10 +6,10 @@
 > the onboard autonomy stack. **Not a research role** — emphasis is on shipping
 > robust, production-grade systems at fleet scale in a safety-critical setting.
 >
-> Builds on: [03 — 3D Geometry & Transforms](03-3d-geometry-transforms.md),
-> [05 — Features & Multi-View Geometry](05-features-multiview-geometry.md),
-> [07 — SLAM & Odometry](07-slam-odometry.md),
-> [08 — Deep Learning Perception](08-deep-learning-perception.md).
+> Builds on: [Week 5: 3D Geometry & Transforms](lecture.html?week=5),
+> [Week 7: Features & Multi-View Geometry](lecture.html?week=7),
+> [Week 9: SLAM & Odometry](lecture.html?week=9),
+> [Week 10: Deep Learning Perception](lecture.html?week=10).
 
 ---
 
