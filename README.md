@@ -48,6 +48,7 @@ Interview_prep/
 ├── lectures-data.js             # lecture content as rendered HTML  ← what the site shows
 ├── practice.html / practice.js  # in-site LeetCode editor + test runner
 ├── py-runner.js                 # runs Python in the browser (Pyodide in a worker)
+├── viz.js / pattern-viz.js      # step-by-step diagrams on the pattern pages
 ├── problems.js                  # 40 problems w/ verified test cases  ← what practice shows
 ├── curriculum.js                # the curriculum data (single source of truth)
 ├── i18n.js                      # EN / 中 toggle and translation lookup, used by every page
@@ -57,6 +58,7 @@ Interview_prep/
 ├── build_lectures.cjs           # regenerates lectures-data.js from markdown source
 ├── zh_source.cjs                # loads zh/*.md for the builds (shares the English code blocks)
 ├── check_i18n.cjs               # checks that every page and problem has a translation
+├── check_viz.cjs                # runs every diagram and checks its answer
 ├── gen_problems.py              # regenerates problems.js (verifies test cases locally)
 ├── study-materials/
 │   ├── *.md                     # editable SOURCE for the notes (not shown raw)
@@ -71,6 +73,13 @@ Interview_prep/
 > `lectures-data.js`. The `study-materials/*.md` files are kept only as the
 > *editable source*. Edit them and run `node build_lectures.cjs` to regenerate the
 > rendered notes, or just edit `lectures-data.js` directly.
+
+<!-- -->
+
+> **Step-by-step diagrams.** A line `:::viz <id>` in a pattern page (English and `zh/`) shows the
+> diagram with that id from `pattern-viz.js`. Each one runs the algorithm on the page's example and
+> records a frame per step, so change the example there too if you change it on the page, then run
+> `node check_viz.cjs`. Drawing functions are described at the top of `viz.js`.
 
 <!-- -->
 

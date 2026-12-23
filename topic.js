@@ -166,6 +166,7 @@
   document.getElementById("lec-body").innerHTML = v.html;
   styleCodeBlocks();
   wireSolutionTabs();
+  Viz.mount(document.getElementById("lec-body"), t);
 
   // right TOC
   (v.toc || []).forEach((h) => {

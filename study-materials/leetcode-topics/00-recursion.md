@@ -64,6 +64,8 @@ depth `log n`.
 `10 → 5 → 2 → 1 → 0` — so only ~4 multiplications, not 10. `my_pow(2.0, -2) → 0.25` (invert
 first: `x=0.5, n=2`).
 
+:::viz pow
+
 :::solution
 ```python
 def my_pow(x: float, n: int) -> float:
@@ -104,6 +106,8 @@ between `head` and `head.next`. **O(n)** time, **O(n)** stack.
 (the new head), then on the way back up node `2` points at `1`, and node `1` points at `2` — each
 frame fixes exactly one link.
 
+:::viz reverse-list
+
 :::solution
 ```python
 class ListNode:
@@ -142,6 +146,8 @@ empty. **O(n + m)** time, O(n + m) stack.
 **Example:** `a = 1 → 3 → 5`, `b = 2 → 4` merge to `1 → 2 → 3 → 4 → 5`. Each call picks the
 smaller head (`1`, then `2`, then `3`, …) and defers the rest to a recursive call on the shorter
 remaining lists.
+
+:::viz merge-lists
 
 :::solution
 ```python
@@ -182,6 +188,8 @@ tree has O(φⁿ) nodes — exponential. Because subproblems **overlap**, cachin
 **Example:** `fib(6) → 8` (sequence `0,1,1,2,3,5,8`). Naively, `fib(6)` calls `fib(5)` and
 `fib(4)`, but `fib(4)` is also recomputed inside `fib(5)` — and `fib(3)` three times, `fib(2)`
 five times. Memoizing computes each `fib(k)` once and reuses it.
+
+:::viz fib-memo
 
 :::solution
 ```python

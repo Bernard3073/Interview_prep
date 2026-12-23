@@ -67,6 +67,8 @@ revisit). **O(V+E)** time.
 independent copy with the same structure. Cloning node 1 recurses into 2, which recurses back to
 1 — the map returns 1's existing clone instead of looping forever.
 
+:::viz clone-graph
+
 :::solution
 ```python
 class Node:
@@ -126,6 +128,8 @@ sinking cells as you count them so nothing is double-counted. **O(R·C)** time.
 **Example:** `[[1,1,0,0],[1,0,0,1],[0,0,1,1]]` → `3`. The top-left island has 3 cells and the
 bottom-right island has 3; the largest area is `3`.
 
+:::viz max-area-island
+
 :::solution
 ```python
 def max_area_of_island(grid: list[list[int]]) -> int:
@@ -174,6 +178,8 @@ intersection. **O(R·C)** time.
 **Example:** for the classic `heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],
 [5,1,1,2,4]]`, the cells reaching both oceans are `[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]`
 — the ridge cells high enough to drain toward both the top/left and bottom/right edges.
+
+:::viz pacific-atlantic
 
 :::solution
 ```python

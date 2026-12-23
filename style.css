@@ -240,6 +240,60 @@ a.logo { text-decoration: none; }
   display: block; max-width: 100%; height: auto; margin: 18px auto;
   border: 1px solid var(--border); border-radius: 10px; background: #0f1320;
 }
+
+/* step-by-step diagrams (viz.js) */
+.viz {
+  --act: var(--accent); --cur: #ff9f43; --good: var(--accent-2); --bad: var(--danger);
+  margin: 18px 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-soft); overflow: hidden;
+}
+[data-theme="light"] .viz { --cur: #d9730d; --good: #0a9d78; --bad: #d92d3f; --act: #2f6fe4; }
+.viz-head {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center;
+  padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted);
+}
+.viz-title { font-weight: 700; font-size: 13px; color: var(--text); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; background: var(--k); }
+.v-key-act { --k: var(--act); } .v-key-cur { --k: var(--cur); } .v-key-good { --k: var(--good); }
+.v-key-bad { --k: var(--bad); } .v-key-dim { --k: color-mix(in srgb, var(--muted) 45%, transparent); }
+.viz-stage { overflow-x: auto; padding: 18px 14px 6px; }
+.viz-stage svg { display: block; max-width: 100%; height: auto; margin: 0 auto; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+#lec-body .viz-caption { margin: 8px 14px 4px; font-size: 14.5px; line-height: 1.55; }
+.viz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 14px 12px; }
+.viz-btn {
+  background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.viz-btn:hover:not(:disabled) { border-color: var(--accent); }
+.viz-btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.viz-btn:disabled { opacity: .4; cursor: default; }
+.viz-controls input { flex: 1 1 90px; min-width: 70px; accent-color: var(--accent); }
+.viz-count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.viz text { fill: var(--text); font-size: 13px; }
+.viz .v-val { font-size: 15px; } .viz .v-node { font-size: 14px; } .viz .v-small { font-size: 12px; }
+.viz .v-label { font-size: 12px; fill: var(--muted); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz .v-idx { font-size: 11px; fill: var(--muted); }
+.viz .v-key { fill: var(--muted); }
+.viz .v-ptr { fill: var(--cur); } .viz .v-ptr-t { fill: var(--cur); font-size: 12px; font-weight: 600; }
+.viz .v-cell { --c: var(--border); }
+.viz .v-cell.act, .viz .v-edge.act { --c: var(--act); } .viz .v-cell.cur, .viz .v-edge.cur { --c: var(--cur); }
+.viz .v-cell.good, .viz .v-edge.good, .viz .v-area.good { --c: var(--good); }
+.viz .v-cell.bad, .viz .v-edge.bad { --c: var(--bad); }
+.viz .v-box { fill: var(--card); stroke: var(--c); stroke-width: 1.5; }
+.viz .v-cell:is(.act, .cur, .good, .bad) .v-box { fill: color-mix(in srgb, var(--c) 24%, var(--card)); stroke-width: 2; }
+.viz .v-cell.dim { opacity: .38; }
+.viz .v-empty { fill: none; stroke: var(--border); stroke-dasharray: 4 4; }
+.viz .v-edge { --c: var(--muted); }
+.viz .v-line { fill: none; stroke: var(--c); stroke-width: 1.8; } .viz .v-head { fill: var(--c); }
+.viz .v-edge.bad .v-line { stroke-dasharray: 5 4; }
+.viz .v-elabel { font-size: 12px; fill: var(--cur); font-weight: 600; }
+.viz .v-area { --c: var(--act); fill: color-mix(in srgb, var(--c) 26%, transparent); stroke: var(--c); stroke-width: 1.5; }
+.viz .v-gridline { stroke: var(--border); fill: none; opacity: .6; } .viz .v-gridline.axis { stroke: var(--muted); opacity: 1; }
+.viz .v-ray { stroke: var(--c); fill: none; stroke-dasharray: 3 3; }
+.viz .v-axis { stroke: var(--muted); fill: none; } .viz .v-mark { stroke: var(--good); fill: none; stroke-width: 1.8; stroke-dasharray: 5 4; }
+
 .lec-table-wrap { overflow-x: auto; margin: 16px 0; }
 .lec-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 .lec-table th, .lec-table td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
@@ -477,6 +531,16 @@ a.logo { text-decoration: none; }
   /* practice page: too many buttons for one row, so they go below the title */
   .practice .topbar { flex-wrap: wrap; }
   .practice .header-actions { flex-wrap: wrap; flex-shrink: 1; gap: 8px; }
+  /* lecture and pattern pages: give the width to the text and diagrams */
+  .reader-layout { padding-left: 10px; padding-right: 10px; }
+  .reader .lec-main { padding-left: 0; padding-right: 0; }
+  #lec-article { padding-left: 14px; padding-right: 14px; }
+  .viz-stage { padding: 14px 8px 4px; }
+  #lec-body .viz-caption { margin-left: 10px; margin-right: 10px; }
+  .viz-controls { padding: 8px 10px 10px; gap: 6px; }
+  .viz-btn { padding: 8px 9px; }
+  .viz-controls input { order: 1; flex-basis: 70%; }
+  .viz-count { order: 1; }
   /* tracker cards: week badge and progress on the first row, text at full width below */
   .week-head { flex-wrap: wrap; }
   .week-head > div { order: 1; flex-basis: 100% !important; }

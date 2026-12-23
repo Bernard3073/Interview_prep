@@ -38,6 +38,8 @@ when `k ≪ n`.
 **Example:** `nums = [3,2,1,5,6,4], k = 2` → `5`. The size-2 heap ends holding the two largest,
 `{5,6}`, and its root (the smaller of them) `5` is the 2nd largest.
 
+:::viz kth-largest-heap
+
 :::solution
 ```python
 import heapq
@@ -75,6 +77,8 @@ gets evicted. **O(n log k)** time.
 
 **Example:** `points = [[1,3],[-2,2]], k = 1` → `[[-2,2]]`. Distances² are `1²+3²=10` and
 `(-2)²+2²=8`; `[-2,2]` is closer, so it's the single closest point.
+
+:::viz k-closest
 
 :::solution
 ```python
@@ -117,6 +121,8 @@ half, kept balanced in size. The median is `lo`'s top (odd total) or the average
 
 **Example:** `addNum(1), addNum(2)` then `findMedian()` → `1.5` (average of the two tops);
 `addNum(3)` then `findMedian()` → `2` (odd count, `lo`'s top).
+
+:::viz median-stream
 
 :::solution
 ```python

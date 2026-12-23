@@ -63,6 +63,8 @@ matching opener — otherwise it's invalid. Valid iff the stack ends empty. **O(
 **Example:** `"()[]{}"` → `true` (each closer matches the most recent opener); `"(]"` → `false`
 (the `]` doesn't match the open `(` on top).
 
+:::viz valid-parentheses
+
 :::solution
 ```python
 def is_valid(s: str) -> bool:
@@ -106,6 +108,8 @@ when today is warmer than the top, pop and record the distance. Unresolved days 
 **Example:** `[73,74,75,71,69,72,76,73]` → `[1,1,4,2,1,1,0,0]`. Day 0 (73) waits 1 day for 74;
 day 2 (75) waits 4 days for 76; the last two days never see a warmer day, so they stay 0.
 
+:::viz daily-temperatures
+
 :::solution
 ```python
 def daily_temperatures(temps: list[int]) -> list[int]:
@@ -148,6 +152,8 @@ sentinel `0` at the end flushes the stack. **O(n)** time.
 
 **Example:** `heights = [2,1,5,6,2,3]` → `10`. The bars of height 5 and 6 (indices 2–3) span a
 width of 2 at height 5, giving the maximal rectangle `5 × 2 = 10`.
+
+:::viz largest-rectangle
 
 :::solution
 ```python
@@ -195,6 +201,8 @@ minima** alongside the data stack; each entry records the min of everything at o
 
 **Example:** `push(-2); push(0); push(-3); getMin()` → `-3`; then `pop(); getMin()` → `-2`;
 `top()` → `0`. The `mins` stack mirrors the running minimum so each query is `O(1)`.
+
+:::viz min-stack
 
 :::solution
 ```python

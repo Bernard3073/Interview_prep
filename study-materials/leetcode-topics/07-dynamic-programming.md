@@ -59,6 +59,8 @@ last two values matter, so it's `O(1)` space.
 **Example:** `[2,7,9,3,1]` → `12`. Robbing houses `2 + 9 + 1` (non-adjacent) beats the
 alternative `7 + 3 = 10`.
 
+:::viz house-robber
+
 :::solution
 ```python
 def rob(nums: list[int]) -> int:
@@ -92,6 +94,8 @@ value extends or replaces a tail. The array's length is the answer.
 
 **Example:** `[10,9,2,5,3,7,101,18]` → `4`. One longest increasing subsequence is `[2,3,7,101]`
 (also `[2,3,7,18]`), of length 4.
+
+:::viz lis
 
 :::solution
 ```python
@@ -134,6 +138,8 @@ Number of paths from top-left to bottom-right of an `m × n` grid moving only ri
 **Example:** `m = 3, n = 7` → `28`. Each cell's path count is the sum of the cell above and the
 cell to the left; the bottom-right accumulates to 28.
 
+:::viz unique-paths
+
 :::solution
 ```python
 def unique_paths(m: int, n: int) -> int:
@@ -167,6 +173,8 @@ time (with a set for `O(1)` lookups).
 **Example:** `s = "leetcode", wordDict = ["leet","code"]` → `true` (`"leet" + "code"`).
 `s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]` → `false` (no split covers
 `"…og"`).
+
+:::viz word-break
 
 :::solution
 ```python

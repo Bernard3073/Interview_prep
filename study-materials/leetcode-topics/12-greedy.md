@@ -41,6 +41,8 @@ in the stretch just covered can work — restart from the next station. **O(n)**
 **Example:** `gas = [1,2,3,4,5], cost = [3,4,5,1,2]` → `3`. Total gas (15) equals total cost, so a
 start exists; the tank only survives the loop when you begin at station 3.
 
+:::viz gas-station
+
 :::solution
 ```python
 def can_complete_circuit(gas: list[int], cost: list[int]) -> int:
@@ -81,6 +83,8 @@ the level's end, increment the jump count and start a new level. **O(n)** time �
 **Example:** `[2,3,1,1,4]` → `2`. Jump from index 0 to index 1 (value 3), then from index 1
 straight to the last index — two jumps.
 
+:::viz jump-game-ii
+
 :::solution
 ```python
 def jump(nums: list[int]) -> int:
@@ -117,6 +121,8 @@ end when the next one overlaps, otherwise start a new interval. Sorting exposes 
 
 **Example:** `[[1,3],[2,6],[8,10],[15,18]]` → `[[1,6],[8,10],[15,18]]`. `[1,3]` and `[2,6]`
 overlap and merge into `[1,6]`; the other two are disjoint and pass through unchanged.
+
+:::viz merge-intervals
 
 :::solution
 ```python
@@ -158,6 +164,8 @@ Earliest-finish-first is the provably safe greedy. **O(n log n)** time.
 
 **Example:** `[[1,2],[2,3],[3,4],[1,3]]` → `1`. Keeping `[1,2],[2,3],[3,4]` leaves no overlaps;
 only `[1,3]` (which overlaps `[2,3]`) must be removed.
+
+:::viz non-overlapping
 
 :::solution
 ```python

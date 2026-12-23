@@ -59,6 +59,8 @@ satisfy the requirement, then contract left while it stays satisfied, recording 
 `"ADOBEC"`, then keeps shrinking/sliding to smaller covering windows until `"BANC"` (length 4)
 proves smallest.
 
+:::viz min-window
+
 :::solution
 ```python
 from collections import Counter
@@ -116,6 +118,8 @@ window turns invalid, slide left by one. **O(n)** time, **O(26)** space.
 **Example:** `s = "AABABBA", k = 1` → `4`. The window `"AABA"` has 3 `A`s and one `B`; replacing
 that single `B` (within the budget `k=1`) makes four identical characters.
 
+:::viz char-replacement
+
 :::solution
 ```python
 from collections import defaultdict
@@ -161,6 +165,8 @@ each step is `O(1)`. **O(|s2|)** time.
 **Example:** `s1 = "ab", s2 = "eidbaooo"` → `true`. The length-2 window reaches `"ba"`, whose
 letter counts match `"ab"` — a permutation is present. `s1 = "ab", s2 = "eidboaoo"` → `false`.
 
+:::viz permutation-in-string
+
 :::solution
 ```python
 def check_inclusion(s1: str, s2: str) -> bool:
@@ -203,6 +209,8 @@ zeros; grow right, and when the zero count exceeds `k`, move left past one zero.
 
 **Example:** `nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2` → `6`. Flipping the two zeros at indices 4
 and 5 joins them with the four 1s at indices 6–9 into a run of six consecutive 1s.
+
+:::viz longest-ones
 
 :::solution
 ```python

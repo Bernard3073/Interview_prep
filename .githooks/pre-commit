@@ -58,4 +58,10 @@ if echo "$changed" | grep -Eq '^(problems|curriculum)(-zh)?\.js$|^study-material
     fi
 fi
 
+# 4. Run the step-by-step diagrams of the pattern pages against their expected answers.
+if echo "$changed" | grep -Eq '^(viz|pattern-viz)\.js$|^study-materials/leetcode-topics/.*\.md$'; then
+    echo "pre-commit: checking step-by-step diagrams..."
+    node check_viz.cjs || exit 1
+fi
+
 exit 0

@@ -159,6 +159,8 @@ int leveledBfs(int start) {
 Both give correct shortest distances. Use the sweep whenever a whole layer must act at once — e.g.
 **Rotting Oranges**, where each sweep = one minute and a full ring of oranges rots together:
 
+:::viz rotting-oranges
+
 ```python
 def oranges_rotting(grid: list[list[int]]) -> int:
     R, C = len(grid), len(grid[0])
@@ -225,6 +227,8 @@ current queue size, pop exactly that many nodes, and enqueue their children for 
 **Example:** tree `[3,9,20,null,null,15,7]` → `[[3],[9,20],[15,7]]`. Root `3` is level 0, its
 children `9,20` are level 1, and `20`'s children `15,7` are level 2.
 
+:::viz level-order
+
 :::solution
 ```python
 from collections import deque
@@ -285,6 +289,8 @@ distance. **O(R·C)** time.
 
 **Example:** `[[0,0,0],[0,1,0],[1,1,1]]` → `[[0,0,0],[0,1,0],[1,2,1]]`. Every 0 stays 0; the
 center 1 is one step from a 0, and the bottom-middle 1 is two steps away.
+
+:::viz matrix-01
 
 :::solution
 ```python
@@ -347,6 +353,8 @@ the minimum number of moves.
 shortest path is `0000→1000→1100→1200→1201→1202→0202`, routing around every deadend.
 
 **O(10⁴ · 8)** states.
+
+:::viz open-lock
 
 :::solution
 ```python

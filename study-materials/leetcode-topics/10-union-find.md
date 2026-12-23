@@ -61,6 +61,8 @@ false is the redundant edge. **O(n · α(n))** time.
 **Example:** `edges = [[1,2],[1,3],[2,3]]` → `[2,3]`. Unioning `1-2` and `1-3` connects all three
 nodes; the edge `2-3` then finds 2 and 3 already in the same set, so it's the redundant one.
 
+:::viz redundant-connection
+
 :::solution
 ```python
 def find_redundant_connection(edges: list[list[int]]) -> list[int]:
@@ -107,6 +109,8 @@ Count groups after unioning all edges. Start with `n` components and decrement e
 **Example:** `n = 5, edges = [[0,1],[1,2],[3,4]]` → `2`. Starting from 5 singletons, the merges
 `0-1`, `1-2`, `3-4` drop the count to 2 components: `{0,1,2}` and `{3,4}`.
 
+:::viz count-components
+
 :::solution
 ```python
 def count_components(n: int, edges: list[list[int]]) -> int:
@@ -142,6 +146,8 @@ name. Union-find handles the transitive "A shares with B, B shares with C" mergi
 **Example:** `[["John","a@x.com","b@x.com"], ["John","b@x.com","c@x.com"], ["Mary","m@x.com"]]`
 → `[["John","a@x.com","b@x.com","c@x.com"], ["Mary","m@x.com"]]`. The first two Johns share
 `b@x.com`, so they merge into one account; the unrelated Mary stays separate.
+
+:::viz accounts-merge
 
 :::solution
 ```python

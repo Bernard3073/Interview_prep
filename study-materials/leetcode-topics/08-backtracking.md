@@ -50,6 +50,8 @@ A `used` array (or swapping in place) tracks what's already placed. **O(n · n!)
 **Example:** `[1,2,3]` → `[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]` — all `3! = 6`
 orderings.
 
+:::viz permutations
+
 :::solution
 ```python
 def permute(nums: list[int]) -> list[list[int]]:
@@ -101,6 +103,8 @@ reuse; prune when the remaining target goes negative.
 **Example:** `candidates = [2,3,6,7], target = 7` → `[[2,2,3],[7]]`. `2+2+3 = 7` (reuse of 2) and
 the single `7` both reach the target; `[3,2,2]` isn't listed separately because `start` keeps
 each combination non-decreasing.
+
+:::viz combination-sum
 
 :::solution
 ```python
@@ -154,6 +158,8 @@ worst case.
 **Example:** `board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"`
 → `true`; the path snakes `A→B→C→C→E→D`. `word = "ABCB"` → `false` (the first `B` can't be
 reused).
+
+:::viz word-search
 
 :::solution
 ```python

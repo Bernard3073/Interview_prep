@@ -1,6 +1,7 @@
 /* Build per-pattern topic subpages: study-materials/leetcode-topics/*.md -> topics-data.js
    Reuses the lecture markdown renderer and adds a ":::solution [title]" ... ":::" block
-   that pairs a ```python and a ```cpp fence into a Python/C++ tabbed solution widget.
+   that pairs a ```python and a ```cpp fence into a Python/C++ tabbed solution widget,
+   and ":::viz id" for a step-by-step diagram from pattern-viz.js.
    Run: node build_topics.cjs   */
 const fs = require("fs");
 const path = require("path");
@@ -94,6 +95,10 @@ function renderBlocks(lines, toc, titleRef) {
       out.push(html);
       continue;
     }
+
+    // step-by-step diagram: ":::viz id" (drawn in the browser by viz.js / pattern-viz.js)
+    const viz = line.trim().match(/^:::viz\s+([\w-]+)$/);
+    if (viz) { out.push(`<figure class="viz" data-viz="${viz[1]}"></figure>`); i++; continue; }
 
     // Q&A collapsible
     if (line.startsWith("??? ")) {

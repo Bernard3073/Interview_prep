@@ -59,6 +59,8 @@ constant.
 **Example:** `"A man, a plan, a canal: Panama"` → `true` (reads `amanaplanacanalpanama`
 both ways); `"race a car"` → `false` (`raceacar` reversed is `racaecar`).
 
+:::viz palindrome
+
 :::solution
 ```python
 def is_palindrome(s: str) -> bool:
@@ -101,6 +103,8 @@ taller one can only ever be limited by a shorter partner, so moving it can't imp
 **Example:** `height = [1,8,6,2,5,4,8,3,7]` → `49`. The best container uses the walls at index
 `1` (height 8) and index `8` (height 7): `min(8,7) × (8−1) = 7 × 7 = 49`.
 
+:::viz container
+
 :::solution
 ```python
 def max_area(height: list[int]) -> int:
@@ -140,6 +144,8 @@ pointer (need a bigger value); too big, retreat the right.
 **Example:** `numbers = [2,7,11,15], target = 9` → `[1,2]`. Start at `2 + 15 = 17 > 9`, retreat
 right to `2 + 11 = 13`, then `2 + 7 = 9` — return the 1-based indices `[1, 2]`.
 
+:::viz two-sum-sorted
+
 :::solution
 ```python
 def two_sum(numbers: list[int], target: int) -> list[int]:
@@ -177,6 +183,8 @@ pair: `write` marks where the next non-zero goes; `read` scans. Swap on each non
 
 **Example:** `[0,1,0,3,12]` → `[1,3,12,0,0]`. The non-zeros `1,3,12` are compacted to the front
 in their original order, and the two zeros fall to the end.
+
+:::viz move-zeroes
 
 :::solution
 ```python

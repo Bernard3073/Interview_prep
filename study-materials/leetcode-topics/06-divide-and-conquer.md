@@ -50,6 +50,8 @@ The merge walks two sorted halves with two pointers.
 **Example:** `[5,2,3,1]` → `[1,2,3,5]`. Split into `[5,2]` and `[3,1]`, sort each to `[2,5]` and
 `[1,3]`, then merge the two sorted halves into `[1,2,3,5]`.
 
+:::viz merge-sort
+
 :::solution
 ```python
 def sort_array(nums: list[int]) -> list[int]:
@@ -99,6 +101,8 @@ pivot.
 
 **Example:** `nums = [3,2,1,5,6,4], k = 2` → `5`. The 2nd largest equals the element that lands
 at sorted index `6 − 2 = 4`; quickselect partitions until that slot holds `5`.
+
+:::viz quickselect
 
 :::solution
 ```python
@@ -162,6 +166,8 @@ already merged from the right is smaller than that left element — accumulate t
 
 **Example:** `[5,2,6,1]` → `[2,1,1,0]`. To the right of `5` are `2,1` (2 smaller); right of `2`
 is `1` (1 smaller); right of `6` is `1` (1 smaller); right of `1` there is nothing (0).
+
+:::viz count-smaller
 
 :::solution
 ```python
